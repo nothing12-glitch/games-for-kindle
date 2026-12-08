@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solitaire Golf</title>
+<style>
+body{font-family:Georgia,serif;text-align:center;padding:15px;background:#fff;color:#000}
+h1{font-size:26px}
+#cols{display:flex;gap:6px;justify-content:center;margin:15px 0;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:3px;width:44px}
+.card{border:2px solid #000;border-radius:5px;background:#fff;font-size:15px;padding:4px 2px;font-weight:bold}
+.col .card.top{box-shadow:2px 2px 0 #000;cursor:pointer}
+.col .card.top:active{background:#000;color:#fff}
+#mid{display:flex;gap:20px;justify-content:center;align-items:center;margin:15px 0;font-size:20px}
+#waste{border:3px solid #000;border-radius:6px;padding:10px 16px;font-size:24px;font-weight:bold;background:#fff}
+#info{font-size:18px;margin:10px}
+button.btn,a.btn{padding:12px 25px;font-size:18px;border:2px solid #000;background:#fff;color:#000;border-radius:6px;cursor:pointer;text-decoration:none;font-weight:bold;margin:5px}
+</style>
+</head>
+<body>
+<h1 id="t"></h1><p id="d"></p>
+<div id="info"></div>
+<div id="cols"></div>
+<div id="mid"><div id="waste"></div><button class="btn" id="bdraw" onclick="draw()"></button></div>
+<div><button class="btn" id="bn" onclick="init()"></button> <a class="btn" href="index.html" id="bb"></a></div>
+<script>
+const SUITS=['♠','♥','♦','♣'];
+const RN=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const L={
+en:{t:"Solitaire Golf",d:"Remove column cards that are ±1 in rank from the waste card. Clear all columns!",draw:"Draw",stock:"Stock",w:"You won!",l:"No moves left!",bn:"New Game",bb:"Menu"},
+uk:{t:"Пасьянс Golf",d:"Прибирай карти з колонок, що на ±1 за рангом від карти скиду. Очисти всі колонки!",draw:"Взяти",stock:"Колода",w:"Ти виграв!",l:"Більше немає ходів!",bn:"Нова гра",bb:"Меню"},
+de:{t:"Solitaire Golf",d:"Entferne Spaltenkarten mit Rang ±1 zur Ablage. Alle Spalten leeren!",draw:"Ziehen",stock:"Stapel",w:"Gewonnen!",l:"Keine Züge mehr!",bn:"Neues Spiel",bb:"Menü"},
+pl:{t:"Pasjans Golf",d:"Usuwaj karty z kolumn o randze ±1 od karty zrzutu. Oczyść wszystkie kolumny!",draw:"Dobierz",stock:"Talia",w:"Wygrałeś!",l:"Brak ruchów!",bn:"Nowa gra",bb:"Menu"}};
+let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+let cols,stock,waste,over;
+function init(){const deck=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)deck.push({r:r,s:s});
+for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const tmp=deck[i];deck[i]=deck[j];deck[j]=tmp;}
+cols=[];for(let c=0;c<7;c++){cols.push(deck.splice(0,5));}
+waste=[deck.pop()];stock=deck;over=false;render();}
+function label(c){return RN[c.r-1]+SUITS[c.s];}
+function canPlay(c){return Math.abs(c.r-waste[waste.length-1].r)===1;}
+function tap(ci){if(over)return;const col=cols[ci];if(!col.length)return;
+const top=col[col.length-1];if(!canPlay(top))return;
+waste.push(col.pop());
+if(cols.every(function(c){return !c.length;})){over=true;localStorage.setItem('solitaire_won','1');}
+render();}
+function draw(){if(over||!stock.length)return;waste.push(stock.pop());render();}
+function render(){const el=document.getElementById('cols');el.innerHTML='';
+cols.forEach(function(col,ci){const d=document.createElement('div');d.className='col';
+col.forEach(function(c,i){const cd=document.createElement('div');
+cd.className='card'+(i===col.length-1?' top':'');cd.textContent=label(c);
+if(i===col.length-1)cd.onclick=function(){tap(ci);};
+d.appendChild(cd);});
+el.appendChild(d);});
+document.getElementById('waste').textContent=label(waste[waste.length-1]);
+document.getElementById('bdraw').textContent=L[lang].draw+' ('+stock.length+')';
+let msg=L[lang].stock+': '+stock.length;
+if(over){msg=cols.every(function(c){return !c.length;})?L[lang].w:L[lang].l;}
+else if(!stock.length&&!cols.some(function(c){return c.length&&canPlay(c[c.length-1]);})){over=true;msg=L[lang].l;}
+document.getElementById('info').textContent=msg;}
+document.getElementById('t').textContent=L[lang].t;
+document.getElementById('d').textContent=L[lang].d;
+document.getElementById('bn').textContent=L[lang].bn;
+document.getElementById('bb').textContent=L[lang].bb;
+init();
+</script>
+</body>
+</html>
