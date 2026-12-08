@@ -7,324 +7,87 @@
     <meta name="description" content="Free browser games optimized for Amazon Kindle - Sudoku, Chess, Text Quests and more! Works on Old and New Kindle.">
     <meta name="keywords" content="kindle, games, sudoku, chess, browser games, e-ink, text quests">
     <meta name="author" content="nothing12-glitch">
-    
     <meta property="og:title" content="Kindle Games 📚">
     <meta property="og:description" content="Free browser games for Kindle - 15+ games, 4 languages, works on all Kindle models!">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://nothing12-glitch.github.io/games-for-kindle/">
-    
+    <meta name="theme-color" content="#ffffff">
+    <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
-    
     <style>
-        * {
-            box-sizing: border-box;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        
-        body {
-            font-family: Georgia, serif;
-            font-size: 24px;
-            line-height: 1.5;
-            color: #000;
-            background: #fff;
-            margin: 0;
-            padding: 30px 20px;
-            text-align: center;
-            min-height: 100vh;
-        }
-        
-        /* ===== РЕЖИМ ВЕЛИКИЙ ШРИФТ ===== */
+        * { box-sizing: border-box; transition: background-color 0.3s, color 0.3s; }
+        body { font-family: Georgia, serif; font-size: 24px; line-height: 1.5; color: #000; background: #fff; margin: 0; padding: 30px 20px; text-align: center; min-height: 100vh; }
         body.large-font { font-size: 32px; }
         body.large-font h1 { font-size: 40px; }
         body.large-font .version-btn { font-size: 32px; padding: 30px; }
         body.large-font .hint, body.large-font .daily-riddle p { font-size: 24px; }
-        
-        /* ===== ПРОГРЕС БАР ЧИТАННЯ ===== */
-        .progress-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 0%;
-            height: 4px;
-            background: currentColor;
-            z-index: 10001;
-            transition: width 0.1s;
-        }
-        
-        /* ===== ТОСТ ===== */
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(120px);
-            padding: 15px 30px;
-            border-radius: 8px;
-            background: #000;
-            color: #fff;
-            font-size: 18px;
-            font-weight: bold;
-            z-index: 10002;
-            opacity: 0;
-            transition: transform 0.3s, opacity 0.3s;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            pointer-events: none;
-            max-width: 90%;
-        }
+        .progress-bar { position: fixed; top: 0; left: 0; width: 0%; height: 4px; background: currentColor; z-index: 10001; transition: width 0.1s; }
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(120px); padding: 15px 30px; border-radius: 8px; background: #000; color: #fff; font-size: 18px; font-weight: bold; z-index: 10002; opacity: 0; transition: transform 0.3s, opacity 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.3); pointer-events: none; max-width: 90%; }
         body.dark-theme .toast { background: #fff; color: #1a1a1a; }
         body.sepia-theme .toast { background: #5b4636; color: #f4ecd8; }
         body.green-theme .toast { background: #00ff00; color: #001100; }
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
-        
-        /* ===== КОНФЕТІ ===== */
-        .confetti {
-            position: fixed;
-            width: 10px;
-            height: 10px;
-            background: #f00;
-            z-index: 10003;
-            animation: confettiFall 3s linear forwards;
-            pointer-events: none;
-        }
-        @keyframes confettiFall {
-            to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
-        }
-        
-        /* ===== 4 ТЕМИ ===== */
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .confetti { position: fixed; width: 10px; height: 10px; background: #f00; z-index: 10003; animation: confettiFall 3s linear forwards; pointer-events: none; }
+        @keyframes confettiFall { to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
         body.dark-theme { color: #fff; background: #1a1a1a; }
         body.sepia-theme { color: #5b4636; background: #f4ecd8; }
         body.green-theme { color: #00ff00; background: #001100; }
-
-        .themed-box {
-            background: #f9f9f9;
-            border: 2px solid #000;
-            color: #000;
-        }
+        .themed-box { background: #f9f9f9; border: 2px solid #000; color: #000; }
         body.dark-theme .themed-box { background: #2a2a2a; border-color: #fff; color: #fff; }
         body.sepia-theme .themed-box { background: #e8dcc4; border-color: #5b4636; color: #5b4636; }
         body.green-theme .themed-box { background: #002200; border-color: #00ff00; color: #00ff00; }
-
         body.dark-theme p, body.sepia-theme p, body.green-theme p { color: inherit; opacity: 0.9; }
-        
         h1 { font-size: 32px; margin-bottom: 10px; }
         p { margin-bottom: 40px; }
-        
-        .version-btn {
-            display: block;
-            width: 100%;
-            max-width: 400px;
-            margin: 20px auto;
-            padding: 25px;
-            font-size: 26px;
-            font-weight: bold;
-            text-decoration: none;
-            text-align: center;
-            box-shadow: 4px 4px 0px currentColor;
-            cursor: pointer;
-        }
+        .version-btn { display: block; width: 100%; max-width: 400px; margin: 20px auto; padding: 25px; font-size: 26px; font-weight: bold; text-decoration: none; text-align: center; box-shadow: 4px 4px 0px currentColor; cursor: pointer; }
         .version-btn:focus, .version-btn:hover { opacity: 0.8; }
-        
-        .hint {
-            font-size: 16px;
-            margin: 40px auto;
-            padding: 15px 20px;
-            border-radius: 8px;
-            max-width: 600px;
-            box-shadow: 3px 3px 0px currentColor;
-        }
-        
-        /* ===== ЩОДЕННА ЗАГАДКА ===== */
-        .daily-riddle {
-            margin: 40px auto;
-            padding: 25px;
-            border-radius: 10px;
-            max-width: 600px;
-            box-shadow: 4px 4px 0px currentColor;
-            text-align: center;
-        }
+        .hint { font-size: 16px; margin: 40px auto; padding: 15px 20px; border-radius: 8px; max-width: 600px; box-shadow: 3px 3px 0px currentColor; }
+        .daily-riddle { margin: 40px auto; padding: 25px; border-radius: 10px; max-width: 600px; box-shadow: 4px 4px 0px currentColor; text-align: center; }
         .daily-riddle h3 { margin: 0 0 15px 0; font-size: 22px; }
         .daily-riddle p { font-size: 20px; margin: 15px 0; font-style: italic; }
-        .show-riddle-btn {
-            padding: 12px 25px;
-            font-size: 18px;
-            background: transparent;
-            border: 2px solid currentColor;
-            color: currentColor;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-        }
+        .show-riddle-btn { padding: 12px 25px; font-size: 18px; background: transparent; border: 2px solid currentColor; color: currentColor; border-radius: 5px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; }
         .show-riddle-btn:active { opacity: 0.6; }
-        .riddle-answer {
-            display: none;
-            margin-top: 20px;
-            padding: 15px;
-            background: rgba(128,128,128,0.2);
-            border-left: 4px solid currentColor;
-            font-weight: bold;
-            font-size: 20px;
-        }
+        .show-riddle-btn:disabled { opacity: 0.5; cursor: default; }
+        .riddle-answer { display: none; margin-top: 20px; padding: 15px; background: rgba(128,128,128,0.2); border-left: 4px solid currentColor; font-weight: bold; font-size: 20px; }
         .riddle-answer.show { display: block; }
-        
-        /* ===== СЕЛЕКТОРИ ===== */
-        .language-selector, .theme-selector {
-            position: absolute;
-            top: 10px;
-            z-index: 1000;
-        }
+        .language-selector, .theme-selector { position: absolute; top: 10px; z-index: 1000; }
         .language-selector { right: 10px; }
         .theme-selector { right: 130px; }
-        
-        .language-selector select, .theme-selector select {
-            padding: 8px;
-            font-size: 14px;
-            border: 2px solid currentColor;
-            border-radius: 4px;
-            background: transparent;
-            color: currentColor;
-            cursor: pointer;
-            font-family: Georgia, serif;
-        }
-        
-        /* ===== ВИПРАВЛЕННЯ: опції списку завжди читабельні ===== */
-        .language-selector select option,
-        .theme-selector select option {
-            background: #fff;
-            color: #000;
-        }
-        
-        /* ===== КНОПКА ВЕЛИКИЙ ШРИФТ ===== */
-        .large-font-btn {
-            position: absolute;
-            top: 10px;
-            right: 250px;
-            z-index: 1000;
-            padding: 8px 12px;
-            font-size: 14px;
-            border: 2px solid currentColor;
-            border-radius: 4px;
-            background: transparent;
-            color: currentColor;
-            cursor: pointer;
-            font-weight: bold;
-        }
+        .language-selector select, .theme-selector select { padding: 8px; font-size: 14px; border: 2px solid currentColor; border-radius: 4px; background: transparent; color: currentColor; cursor: pointer; font-family: Georgia, serif; }
+        .language-selector select option, .theme-selector select option { background: #fff; color: #000; }
+        .large-font-btn { position: absolute; top: 10px; right: 250px; z-index: 1000; padding: 8px 12px; font-size: 14px; border: 2px solid currentColor; border-radius: 4px; background: transparent; color: currentColor; cursor: pointer; font-weight: bold; }
         .large-font-btn.active { background: #000; color: #fff; }
         body.dark-theme .large-font-btn.active { background: #fff; color: #1a1a1a; }
         body.sepia-theme .large-font-btn.active { background: #5b4636; color: #f4ecd8; }
         body.green-theme .large-font-btn.active { background: #00ff00; color: #001100; }
-        
-        /* ===== SCROLL TO TOP ===== */
-        .scroll-top {
-            position: fixed;
-            bottom: 100px;
-            right: 20px;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: #000;
-            color: #fff;
-            border: 2px solid #000;
-            font-size: 24px;
-            cursor: pointer;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 999;
-            box-shadow: 3px 3px 0px #666;
-        }
+        .scroll-top { position: fixed; bottom: 100px; right: 20px; width: 50px; height: 50px; border-radius: 50%; background: #000; color: #fff; border: 2px solid #000; font-size: 24px; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 999; box-shadow: 3px 3px 0px #666; }
         body.dark-theme .scroll-top { background: #fff; color: #1a1a1a; border-color: #fff; }
         body.sepia-theme .scroll-top { background: #5b4636; color: #f4ecd8; border-color: #5b4636; }
         body.green-theme .scroll-top { background: #00ff00; color: #001100; border-color: #00ff00; }
-        
-        /* ===== FOOTER ===== */
-        .footer {
-            margin-top: 60px;
-            padding: 30px 20px;
-            border-top: 2px solid currentColor;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 20px;
-            max-width: 1200px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .footer-block {
-            flex: 1;
-            min-width: 250px;
-            max-width: 350px;
-            padding: 15px;
-            text-align: left;
-        }
-        .footer-block h3 {
-            margin: 0 0 10px 0;
-            font-size: 16px;
-            border-bottom: 1px solid currentColor;
-            padding-bottom: 5px;
-        }
-        .footer-block p {
-            margin: 8px 0;
-            font-size: 13px;
-            line-height: 1.4;
-        }
+        .footer { margin-top: 60px; padding: 30px 20px; border-top: 2px solid currentColor; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; max-width: 1200px; margin-left: auto; margin-right: auto; }
+        .footer-block { flex: 1; min-width: 250px; max-width: 350px; padding: 15px; text-align: left; }
+        .footer-block h3 { margin: 0 0 10px 0; font-size: 16px; border-bottom: 1px solid currentColor; padding-bottom: 5px; }
+        .footer-block p { margin: 8px 0; font-size: 13px; line-height: 1.4; }
         .footer-block a { color: #0066cc; text-decoration: underline; word-break: break-all; }
         body.green-theme .footer-block a { color: #00ff00; }
         body.sepia-theme .footer-block a { color: #8b4513; }
-        
         .footer-center { text-align: center; }
         .footer-right { text-align: right; font-style: italic; }
         .made-by-link { cursor: pointer; user-select: none; }
         .made-by-link:hover { text-decoration: underline; }
         .visit-counter { font-weight: bold; font-size: 14px; margin-top: 10px; }
         .time-on-site { font-size: 12px; opacity: 0.7; margin-top: 5px; }
-        
-        /* ===== EASTER EGG ===== */
-        .easter-egg {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            border: 3px solid currentColor;
-            border-radius: 10px;
-            padding: 30px;
-            max-width: 400px;
-            z-index: 10000;
-            box-shadow: 0 0 20px rgba(0,0,0,0.5);
-            text-align: center;
-        }
+        .easter-egg { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 3px solid currentColor; border-radius: 10px; padding: 30px; max-width: 400px; z-index: 10000; box-shadow: 0 0 20px rgba(0,0,0,0.5); text-align: center; }
         .easter-egg.show { display: block; animation: popIn 0.3s ease-out; }
-        @keyframes popIn {
-            from { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
-            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-        }
+        @keyframes popIn { from { transform: translate(-50%, -50%) scale(0.5); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
         .easter-egg h2 { margin: 0 0 15px 0; font-size: 24px; }
         .easter-egg p { margin: 10px 0; font-size: 16px; }
-        .easter-egg button {
-            margin-top: 15px;
-            padding: 10px 20px;
-            font-size: 16px;
-            background: #000;
-            color: #fff;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
+        .easter-egg button { margin-top: 15px; padding: 10px 20px; font-size: 16px; background: #000; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
         body.dark-theme .easter-egg button { background: #fff; color: #1a1a1a; }
         body.sepia-theme .easter-egg button { background: #5b4636; color: #f4ecd8; }
         body.green-theme .easter-egg button { background: #00ff00; color: #001100; }
-        .overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.7);
-            z-index: 9999;
-        }
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; }
         .overlay.show { display: block; }
-        
-        /* ===== АДАПТИВ ===== */
         @media (max-width: 768px) {
             .footer { flex-direction: column; align-items: center; }
             .footer-block { max-width: 100%; width: 100%; }
@@ -337,11 +100,7 @@
     </style>
 </head>
 <body>
-
-    <!-- Прогрес бар читання -->
     <div class="progress-bar" id="progress-bar"></div>
-
-    <!-- Theme Selector -->
     <div class="theme-selector">
         <select onchange="changeTheme(this.value)" id="theme-select">
             <option value="light" id="theme-light">☀️ Light</option>
@@ -350,11 +109,7 @@
             <option value="green" id="theme-green">🌿 Green</option>
         </select>
     </div>
-
-    <!-- Кнопка великий шрифт -->
     <button class="large-font-btn" onclick="toggleLargeFont()" id="large-font-btn" title="Large font mode">A+</button>
-
-    <!-- Language Selector -->
     <div class="language-selector">
         <select onchange="changeLanguage(this.value)">
             <option value="en" id="lang-en" selected>English</option>
@@ -363,14 +118,9 @@
             <option value="pl" id="lang-pl">Polski</option>
         </select>
     </div>
-
-    <!-- Scroll to Top -->
     <button class="scroll-top" onclick="scrollToTop()" id="scroll-top">↑</button>
-
-    <!-- Тост-повідомлення -->
     <div class="toast" id="toast"></div>
 
-    <!-- Main Content -->
     <h1 id="title">Kindle Games</h1>
     <p id="subtitle">Choose your device version:</p>
 
@@ -378,17 +128,26 @@
         <span id="old-kindle">Old Kindle</span><br>
         <span style="font-size: 18px; font-weight: normal;" id="old-kindle-desc">(with buttons, no JavaScript)</span>
     </a>
-
     <a href="modern/index.html" class="version-btn themed-box">
         <span id="new-kindle">New Kindle</span><br>
         <span style="font-size: 18px; font-weight: normal;" id="new-kindle-desc">(touchscreen, with JavaScript)</span>
     </a>
-
     <a href="about.html" class="version-btn themed-box" style="font-size: 20px; padding: 15px;">
         <span id="about-btn">ℹ️ About this project</span>
     </a>
+    <a href="#" class="version-btn themed-box" style="font-size: 20px; padding: 15px;" id="daily-game" onclick="markDaily()">
+        <span id="gotd-label">🎯 Game of the Day:</span> <span id="daily-game-name">-</span>
+    </a>
+    <button class="version-btn themed-box" style="font-size: 20px; padding: 15px;" onclick="randomGame()" id="random-btn">🎲 Random game</button>
 
-    <!-- Daily Riddle -->
+    <!-- Щоденний челендж -->
+    <div class="daily-riddle themed-box">
+        <h3 id="chal-title">🏆 Daily Challenge:</h3>
+        <p id="chal-text">-</p>
+        <a class="show-riddle-btn" id="chal-play" href="#">Play</a>
+        <button class="show-riddle-btn" id="chal-mark" onclick="markChallenge()">Mark as done</button>
+    </div>
+
     <div class="daily-riddle themed-box" id="daily-riddle">
         <h3 id="riddle-title">🧩 Daily Riddle:</h3>
         <p id="riddle-text">Loading...</p>
@@ -396,34 +155,30 @@
         <div class="riddle-answer" id="riddle-answer"></div>
     </div>
 
-    <!-- Tip -->
     <div class="hint themed-box" id="tip">
         💡 Tip: If games don't work, enable JavaScript in Kindle browser settings (Menu → Settings → Advanced → Enable JavaScript). Keyboard shortcuts: T - theme, L - language, R - riddle.
     </div>
 
-    <!-- Footer -->
     <div class="footer">
         <div class="footer-block themed-box">
             <h3 id="project-title">Project Info:</h3>
             <p id="project-desc">This project was created for Kindle enthusiasts. Games optimized for E-Ink displays.</p>
-            <p id="project-contact"><span id="project-contact-text">Found a bug or have suggestions? Email:</span> <a href="mailto:workingnothing12.github@gmail.com">workingnothing12.github@gmail.com</a></p>
+            <p id="project-contact">Found a bug or have suggestions? Email: <a href="mailto:workingnothing12.github@gmail.com">workingnothing12.github@gmail.com</a></p>
         </div>
-
         <div class="footer-block themed-box footer-center">
             <h3>Credits:</h3>
             <p class="made-by-link" id="made-by" onclick="showEasterEgg()">Made with ❤️ for Kindle lovers</p>
             <p style="font-size: 11px; opacity: 0.7; margin-top: 10px;">(Click me! 😉)</p>
             <p class="visit-counter" id="visit-counter">You've visited this site 1 time</p>
+            <p class="visit-counter" id="streak-line">🔥 Streak: 1 days (best: 1)</p>
             <p class="time-on-site" id="time-on-site">Time on site: 0s</p>
         </div>
-
         <div class="footer-block themed-box footer-right">
             <h3 id="quote-title">Quote of the Day:</h3>
             <p id="quote-text">"Java is to JavaScript what car is to Carpet." - Chris Heilmann</p>
         </div>
     </div>
 
-    <!-- Easter Egg Modal -->
     <div class="overlay" id="overlay" onclick="hideEasterEgg()"></div>
     <div class="easter-egg themed-box" id="easter-egg">
         <h2 id="easter-title">🎉 You found the Easter Egg!</h2>
@@ -433,136 +188,86 @@
     </div>
 
     <script>
-        // ===== ПОВНІ ПЕРЕКЛАДИ (4 мови) =====
-        var translations = {
+        const translations = {
             en: {
-                title: "Kindle Games",
-                subtitle: "Choose your device version:",
-                oldKindle: "Old Kindle",
-                oldKindleDesc: "(with buttons, no JavaScript)",
-                newKindle: "New Kindle",
-                newKindleDesc: "(touchscreen, with JavaScript)",
-                aboutBtn: "ℹ️ About this project",
+                title: "Kindle Games", subtitle: "Choose your device version:",
+                oldKindle: "Old Kindle", oldKindleDesc: "(with buttons, no JavaScript)",
+                newKindle: "New Kindle", newKindleDesc: "(touchscreen, with JavaScript)",
+                aboutBtn: "ℹ️ About this project", gotd: "🎯 Game of the Day:", randomBtn: "🎲 Random game",
+                chalTitle: "🏆 Daily Challenge:", chalPlay: "Play", chalMark: "Mark as done", chalDone: "Done ✓", chalOk: "Challenge completed!",
                 tip: "💡 Tip: If games don't work, enable JavaScript in Kindle browser settings (Menu → Settings → Advanced → Enable JavaScript). Keyboard shortcuts: T - theme, L - language, R - riddle.",
-                projectTitle: "Project Info:",
-                projectDesc: "This project was created for Kindle enthusiasts. Games optimized for E-Ink displays.",
-                projectContact: "Found a bug or have suggestions? Email:",
-                madeBy: "Made with ❤️ for Kindle lovers",
-                riddleTitle: "🧩 Daily Riddle:",
-                riddleBtnShow: "Show Answer",
-                riddleBtnHide: "Hide Answer",
+                projectTitle: "Project Info:", projectDesc: "This project was created for Kindle enthusiasts. Games optimized for E-Ink displays.",
+                projectContact: "Found a bug or have suggestions? Email:", madeBy: "Made with ❤️ for Kindle lovers",
+                riddleTitle: "🧩 Daily Riddle:", riddleBtnShow: "Show Answer", riddleBtnHide: "Hide Answer",
                 quoteTitle: "Quote of the Day:",
-                easterTitle: "🎉 You found the Easter Egg!",
-                easterText: "Thanks for exploring! You're a true Kindle enthusiast.",
-                easterFact: "Fun fact: This project has 15+ games and supports 4 languages!",
-                easterBtn: "Awesome! 🚀",
-                visitCounter: "You've visited this site",
-                visitCounterTimes: "time",
-                visitCounterTimesPlural: "times",
-                timeOnSite: "Time on site:",
-                toastTheme: "Theme changed:",
-                toastLanguage: "Language changed:",
-                toastLargeFontOn: "Large font mode: ON",
-                toastLargeFontOff: "Large font mode: OFF",
+                easterTitle: "🎉 You found the Easter Egg!", easterText: "Thanks for exploring! You're a true Kindle enthusiast.",
+                easterFact: "Fun fact: This project has 20+ games and supports 4 languages!", easterBtn: "Awesome! 🚀",
+                visitCounter: "You've visited this site", visitCounterTimes: "time", visitCounterTimesPlural: "times",
+                streak: "🔥 Streak:", days: "days", best: "best",
+                timeOnSite: "Time on site:", toastTheme: "Theme changed:", toastLanguage: "Language changed:",
+                toastLargeFontOn: "Large font mode: ON", toastLargeFontOff: "Large font mode: OFF",
                 themes: { light: "☀️ Light", dark: "🌙 Dark", sepia: "📜 Sepia", green: "🌿 Green" }
             },
             uk: {
-                title: "Ігри для Kindle",
-                subtitle: "Оберіть версію пристрою:",
-                oldKindle: "Старий Kindle",
-                oldKindleDesc: "(з кнопками, без JavaScript)",
-                newKindle: "Новий Kindle",
-                newKindleDesc: "(сенсорний, з JavaScript)",
-                aboutBtn: "ℹ️ Про проект",
+                title: "Ігри для Kindle", subtitle: "Оберіть версію пристрою:",
+                oldKindle: "Старий Kindle", oldKindleDesc: "(з кнопками, без JavaScript)",
+                newKindle: "Новий Kindle", newKindleDesc: "(сенсорний, з JavaScript)",
+                aboutBtn: "ℹ️ Про проект", gotd: "🎯 Гра дня:", randomBtn: "🎲 Випадкова гра",
+                chalTitle: "🏆 Щоденний челендж:", chalPlay: "Грати", chalMark: "Позначити виконаним", chalDone: "Виконано ✓", chalOk: "Челендж виконано!",
                 tip: "💡 Порада: Якщо ігри не працюють, увімкніть JavaScript у налаштуваннях браузера Kindle (Menu → Settings → Advanced → Enable JavaScript). Клавіші: T - тема, L - мова, R - загадка.",
-                projectTitle: "Про проект:",
-                projectDesc: "Цей проект створено для любителів Kindle. Ігри оптимізовані для E-Ink дисплеїв.",
-                projectContact: "Знайшли помилку або маєте пропозиції? Пишіть:",
-                madeBy: "Створено з ❤️ для любителів Kindle",
-                riddleTitle: "🧩 Щоденна загадка:",
-                riddleBtnShow: "Показати відповідь",
-                riddleBtnHide: "Сховати відповідь",
+                projectTitle: "Про проект:", projectDesc: "Цей проект створено для любителів Kindle. Ігри оптимізовані для E-Ink дисплеїв.",
+                projectContact: "Знайшли помилку або маєте пропозиції? Пишіть:", madeBy: "Створено з ❤️ для любителів Kindle",
+                riddleTitle: "🧩 Щоденна загадка:", riddleBtnShow: "Показати відповідь", riddleBtnHide: "Сховати відповідь",
                 quoteTitle: "Цитата дня:",
-                easterTitle: "🎉 Ви знайшли Easter Egg!",
-                easterText: "Дякуємо за дослідження! Ви справжній фанат Kindle.",
-                easterFact: "Цікавий факт: Цей проект має 15+ ігор та підтримує 4 мови!",
-                easterBtn: "Круто! 🚀",
-                visitCounter: "Ви відвідали цей сайт",
-                visitCounterTimes: "раз",
-                visitCounterTimesPlural: "разів",
-                timeOnSite: "Час на сайті:",
-                toastTheme: "Тему змінено:",
-                toastLanguage: "Мову змінено:",
-                toastLargeFontOn: "Режим великий шрифт: УВІМК",
-                toastLargeFontOff: "Режим великий шрифт: ВИМК",
+                easterTitle: "🎉 Ви знайшли Easter Egg!", easterText: "Дякуємо за дослідження! Ви справжній фанат Kindle.",
+                easterFact: "Цікавий факт: Цей проект має 20+ ігор та підтримує 4 мови!", easterBtn: "Круто! 🚀",
+                visitCounter: "Ви відвідали цей сайт", visitCounterTimes: "раз", visitCounterTimesPlural: "разів",
+                streak: "🔥 Стрик:", days: "дн", best: "рекорд",
+                timeOnSite: "Час на сайті:", toastTheme: "Тему змінено:", toastLanguage: "Мову змінено:",
+                toastLargeFontOn: "Режим великий шрифт: УВІМК", toastLargeFontOff: "Режим великий шрифт: ВИМК",
                 themes: { light: "☀️ Світла", dark: "🌙 Темна", sepia: "📜 Сепія", green: "🌿 Зелена" }
             },
             de: {
-                title: "Kindle Spiele",
-                subtitle: "Wählen Sie Ihre Geräteversion:",
-                oldKindle: "Alter Kindle",
-                oldKindleDesc: "(mit Tasten, kein JavaScript)",
-                newKindle: "Neuer Kindle",
-                newKindleDesc: "(Touchscreen, mit JavaScript)",
-                aboutBtn: "ℹ️ Über dieses Projekt",
+                title: "Kindle Spiele", subtitle: "Wählen Sie Ihre Geräteversion:",
+                oldKindle: "Alter Kindle", oldKindleDesc: "(mit Tasten, kein JavaScript)",
+                newKindle: "Neuer Kindle", newKindleDesc: "(Touchscreen, mit JavaScript)",
+                aboutBtn: "ℹ️ Über dieses Projekt", gotd: "🎯 Spiel des Tages:", randomBtn: "🎲 Zufälliges Spiel",
+                chalTitle: "🏆 Tages-Challenge:", chalPlay: "Spielen", chalMark: "Als erledigt markieren", chalDone: "Erledigt ✓", chalOk: "Challenge geschafft!",
                 tip: "💡 Tipp: Wenn Spiele nicht funktionieren, aktivieren Sie JavaScript in den Kindle-Browsereinstellungen (Menü → Einstellungen → Erweitert → JavaScript aktivieren). Tasten: T - Thema, L - Sprache, R - Rätsel.",
-                projectTitle: "Projekt Info:",
-                projectDesc: "Dieses Projekt wurde für Kindle-Liebhaber erstellt. Spiele optimiert für E-Ink-Displays.",
-                projectContact: "Fehler gefunden oder Vorschläge? Email:",
-                madeBy: "Gemacht mit ❤️ für Kindle-Liebhaber",
-                riddleTitle: "🧩 Rätsel des Tages:",
-                riddleBtnShow: "Antwort zeigen",
-                riddleBtnHide: "Antwort verstecken",
+                projectTitle: "Projekt Info:", projectDesc: "Dieses Projekt wurde für Kindle-Liebhaber erstellt. Spiele optimiert für E-Ink-Displays.",
+                projectContact: "Fehler gefunden oder Vorschläge? Email:", madeBy: "Gemacht mit ❤️ für Kindle-Liebhaber",
+                riddleTitle: "🧩 Rätsel des Tages:", riddleBtnShow: "Antwort zeigen", riddleBtnHide: "Antwort verstecken",
                 quoteTitle: "Zitat des Tages:",
-                easterTitle: "🎉 Du hast das Easter Egg gefunden!",
-                easterText: "Danke fürs Erkunden! Du bist ein echter Kindle-Fan.",
-                easterFact: "Fun Fact: Dieses Projekt hat 15+ Spiele und unterstützt 4 Sprachen!",
-                easterBtn: "Cool! 🚀",
-                visitCounter: "Du hast diese Seite besucht",
-                visitCounterTimes: "Mal",
-                visitCounterTimesPlural: "Mal",
-                timeOnSite: "Zeit auf der Seite:",
-                toastTheme: "Thema geändert:",
-                toastLanguage: "Sprache geändert:",
-                toastLargeFontOn: "Große Schrift: AN",
-                toastLargeFontOff: "Große Schrift: AUS",
+                easterTitle: "🎉 Du hast das Easter Egg gefunden!", easterText: "Danke fürs Erkunden! Du bist ein echter Kindle-Fan.",
+                easterFact: "Fun Fact: Dieses Projekt hat 20+ Spiele und unterstützt 4 Sprachen!", easterBtn: "Cool! 🚀",
+                visitCounter: "Du hast diese Seite besucht", visitCounterTimes: "Mal", visitCounterTimesPlural: "Mal",
+                streak: "🔥 Serie:", days: "Tage", best: "Best",
+                timeOnSite: "Zeit auf der Seite:", toastTheme: "Thema geändert:", toastLanguage: "Sprache geändert:",
+                toastLargeFontOn: "Große Schrift: AN", toastLargeFontOff: "Große Schrift: AUS",
                 themes: { light: "☀️ Hell", dark: "🌙 Dunkel", sepia: "📜 Sepia", green: "🌿 Grün" }
             },
             pl: {
-                title: "Gry Kindle",
-                subtitle: "Wybierz wersję urządzenia:",
-                oldKindle: "Stary Kindle",
-                oldKindleDesc: "(z przyciskami, bez JavaScript)",
-                newKindle: "Nowy Kindle",
-                newKindleDesc: "(dotykowy, z JavaScript)",
-                aboutBtn: "ℹ️ O tym projekcie",
+                title: "Gry Kindle", subtitle: "Wybierz wersję urządzenia:",
+                oldKindle: "Stary Kindle", oldKindleDesc: "(z przyciskami, bez JavaScript)",
+                newKindle: "Nowy Kindle", newKindleDesc: "(dotykowy, z JavaScript)",
+                aboutBtn: "ℹ️ O tym projekcie", gotd: "🎯 Gra dnia:", randomBtn: "🎲 Losowa gra",
+                chalTitle: "🏆 Wyzwanie dnia:", chalPlay: "Graj", chalMark: "Oznacz jako wykonane", chalDone: "Wykonano ✓", chalOk: "Wyzwanie ukończone!",
                 tip: "💡 Wskazówka: Jeśli gry nie działają, włącz JavaScript w ustawieniach przeglądarki Kindle (Menu → Ustawienia → Zaawansowane → Włącz JavaScript). Klawisze: T - motyw, L - język, R - zagadka.",
-                projectTitle: "Info o projekcie:",
-                projectDesc: "Ten projekt został stworzony dla miłośników Kindle. Gry zoptymalizowane dla wyświetlaczy E-Ink.",
-                projectContact: "Znalazłeś błąd lub masz sugestie? Email:",
-                madeBy: "Stworzone z ❤️ dla miłośników Kindle",
-                riddleTitle: "🧩 Zagadka dnia:",
-                riddleBtnShow: "Pokaż odpowiedź",
-                riddleBtnHide: "Ukryj odpowiedź",
+                projectTitle: "Info o projekcie:", projectDesc: "Ten projekt został stworzony dla miłośników Kindle. Gry zoptymalizowane dla wyświetlaczy E-Ink.",
+                projectContact: "Znalazłeś błąd lub masz sugestie? Email:", madeBy: "Stworzone z ❤️ dla miłośników Kindle",
+                riddleTitle: "🧩 Zagadka dnia:", riddleBtnShow: "Pokaż odpowiedź", riddleBtnHide: "Ukryj odpowiedź",
                 quoteTitle: "Cytat dnia:",
-                easterTitle: "🎉 Znalazłeś Easter Egg!",
-                easterText: "Dzięki za eksplorację! Jesteś prawdziwym fanem Kindle.",
-                easterFact: "Ciekawostka: Ten projekt ma 15+ gier i obsługuje 4 języki!",
-                easterBtn: "Super! 🚀",
-                visitCounter: "Odwiedziłeś tę stronę",
-                visitCounterTimes: "raz",
-                visitCounterTimesPlural: "razy",
-                timeOnSite: "Czas na stronie:",
-                toastTheme: "Zmieniono motyw:",
-                toastLanguage: "Zmieniono język:",
-                toastLargeFontOn: "Duża czcionka: WŁ",
-                toastLargeFontOff: "Duża czcionka: WYŁ",
+                easterTitle: "🎉 Znalazłeś Easter Egg!", easterText: "Dzięki za eksplorację! Jesteś prawdziwym fanem Kindle.",
+                easterFact: "Ciekawostka: Ten projekt ma 20+ gier i obsługuje 4 języki!", easterBtn: "Super! 🚀",
+                visitCounter: "Odwiedziłeś tę stronę", visitCounterTimes: "raz", visitCounterTimesPlural: "razy",
+                streak: "🔥 Seria:", days: "dni", best: "rekord",
+                timeOnSite: "Czas na stronie:", toastTheme: "Zmieniono motyw:", toastLanguage: "Zmieniono język:",
+                toastLargeFontOn: "Duża czcionka: WŁ", toastLargeFontOff: "Duża czcionka: WYŁ",
                 themes: { light: "☀️ Jasny", dark: "🌙 Ciemny", sepia: "📜 Sepia", green: "🌿 Zielony" }
             }
         };
 
-        // ===== 8 ЦИТАТ =====
-        var quotes = [
+        const quotes = [
             { en: '"Java is to JavaScript what car is to Carpet." - Chris Heilmann', uk: '"Java відноситься до JavaScript як килим до автомобіля." - Chris Heilmann', de: '"Java ist zu JavaScript, was Teppich zu Auto ist." - Chris Heilmann', pl: '"Java ma się do JavaScript jak dywan do samochodu." - Chris Heilmann' },
             { en: '"The only way to do great work is to love what you do." - Steve Jobs', uk: '"Єдиний спосіб робити великі справи - любити те, що робиш." - Steve Jobs', de: '"Der einzige Weg, großartige Arbeit zu leisten, ist zu lieben, was man tut." - Steve Jobs', pl: '"Jedyny sposób na wykonanie wielkiej pracy to kochać to, co się robi." - Steve Jobs' },
             { en: '"Code is like humor. When you have to explain it, it\'s bad." - Cory House', uk: '"Код як гумор. Якщо треба пояснювати - він поганий." - Cory House', de: '"Code ist wie Humor. Wenn man ihn erklären muss, ist er schlecht." - Cory House', pl: '"Kod jest jak humor. Kiedy trzeba go wyjaśniać, jest zły." - Cory House' },
@@ -573,8 +278,7 @@
             { en: '"In order to be irreplaceable, one must always be different." - Coco Chanel', uk: '"Щоб бути незамінним, треба завжди бути іншим." - Coco Chanel', de: '"Um unersetzlich zu sein, muss man immer anders sein." - Coco Chanel', pl: '"Aby być niezastąpionym, trzeba zawsze być innym." - Coco Chanel' }
         ];
 
-        // ===== 10 ЩОДЕННИХ ЗАГАДОК =====
-        var dailyRiddles = [
+        const dailyRiddles = [
             { en: "I have cities, but no houses. I have mountains, but no trees. I have water, but no fish. What am I?", uk: "У мене є міста, але немає будинків. Гори, але немає дерев. Вода, але немає риби. Що я?", de: "Ich habe Städte, aber keine Häuser. Berge, aber keine Bäume. Wasser, aber keine Fische. Was bin ich?", pl: "Mam miasta, ale nie mam domów. Góry, ale nie mam drzew. Wodę, ale nie mam ryb. Czym jestem?", answer: { en: "A map", uk: "Карта", de: "Eine Landkarte", pl: "Mapa" }},
             { en: "The more you take, the more you leave behind. What am I?", uk: "Чим більше береш, тим більше залишаєш позаду. Що я?", de: "Je mehr du nimmst, desto mehr lässt du zurück. Was bin ich?", pl: "Im więcej bierzesz, tym więcej zostawiasz za sobą. Czym jestem?", answer: { en: "Footsteps", uk: "Сліди", de: "Fußspuren", pl: "Ślady stóp" }},
             { en: "I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?", uk: "Я говорю без рота і чую без вух. У мене немає тіла, але я оживаю з вітром. Що я?", de: "Ich spreche ohne Mund und höre ohne Ohren. Ich habe keinen Körper, aber ich werde mit Wind lebendig. Was bin ich?", pl: "Mówię bez ust i słyszę bez uszu. Nie mam ciała, ale ożywam z wiatrem. Czym jestem?", answer: { en: "An echo", uk: "Луна", de: "Ein Echo", pl: "Echo" }},
@@ -587,63 +291,119 @@
             { en: "I'm not alive, but I grow; I don't have lungs, but I need air; water kills me. What am I?", uk: "Я не живий, але росту; немає легень, але потрібне повітря; вода вбиває мене. Що я?", de: "Ich bin nicht lebendig, aber ich wachse; keine Lungen, aber brauche Luft; Wasser tötet mich. Was bin ich?", pl: "Nie jestem żywy, ale rosnę; nie mam płuc, ale potrzebuję powietrza; woda mnie zabija. Czym jestem?", answer: { en: "Fire", uk: "Вогонь", de: "Feuer", pl: "Ogień" }}
         ];
 
-        var currentLang = 'en';
-        var startTime = Date.now();
-        var uiReady = false;
+        const allGames = [
+            { url: "modern/sudoku.html", name: { en: "Sudoku", uk: "Судоку", de: "Sudoku", pl: "Sudoku" } },
+            { url: "modern/minesweeper.html", name: { en: "Minesweeper", uk: "Сапер", de: "Minesweeper", pl: "Saper" } },
+            { url: "modern/game2048.html", name: { en: "2048", uk: "2048", de: "2048", pl: "2048" } },
+            { url: "modern/tetris.html", name: { en: "Tetris", uk: "Тетріс", de: "Tetris", pl: "Tetris" } },
+            { url: "modern/snake.html", name: { en: "Snake", uk: "Змійка", de: "Snake", pl: "Wąż" } },
+            { url: "modern/chess.html", name: { en: "Chess", uk: "Шахи", de: "Schach", pl: "Szachy" } },
+            { url: "modern/connect4.html", name: { en: "Connect 4", uk: "Чотири поспіль", de: "Vier gewinnt", pl: "Czwórki" } },
+            { url: "modern/simon.html", name: { en: "Simon", uk: "Саймон", de: "Simon", pl: "Simon" } },
+            { url: "modern/lightsout.html", name: { en: "Lights Out", uk: "Вимкнути світло", de: "Lichter aus", pl: "Zgaś światła" } },
+            { url: "modern/hanoi.html", name: { en: "Tower of Hanoi", uk: "Ханойська вежа", de: "Türme von Hanoi", pl: "Wieża Hanoi" } },
+            { url: "modern/mastermind.html", name: { en: "Mastermind", uk: "Mastermind", de: "Mastermind", pl: "Mastermind" } },
+            { url: "modern/pong.html", name: { en: "Pong", uk: "Понг", de: "Pong", pl: "Pong" } },
+            { url: "modern/wordle.html", name: { en: "Word Guess", uk: "Вгадай слово", de: "Wort-Raten", pl: "Zgadnij słowo" } },
+            { url: "classic/lighthouse.html", name: { en: "Lighthouse Mystery", uk: "Таємниця маяка", de: "Leuchtturm-Mystery", pl: "Tajemnica latarni" } },
+            { url: "classic/train.html", name: { en: "Train No. 7", uk: "Поїзд №7", de: "Zug Nr. 7", pl: "Pociąg nr 7" } },
+            { url: "classic/detective.html", name: { en: "Detective Case #47", uk: "Справа №47", de: "Detektivfall #47", pl: "Sprawa #47" } },
+            { url: "classic/riddles.html", name: { en: "Book of Riddles", uk: "Книга загадок", de: "Rätselbuch", pl: "Księga zagadek" } }
+        ];
 
-        // Old Kindle WebKit has no reliable classList, so classes are handled as strings.
-        function trimSpace(s) { return s.replace(/^\s+/, '').replace(/\s+$/, ''); }
-        function classListOf(el) {
-            var s = trimSpace(el.className);
-            return s === '' ? [] : s.split(/\s+/);
-        }
-        function hasCls(el, name) {
-            if (!el) return false;
-            var list = classListOf(el);
-            for (var i = 0; i < list.length; i++) { if (list[i] === name) return true; }
-            return false;
-        }
-        function addCls(el, name) { if (el && !hasCls(el, name)) el.className = classListOf(el).concat([name]).join(' '); }
-        function delCls(el, name) {
-            if (!el) return;
-            var list = classListOf(el), keep = [];
-            for (var i = 0; i < list.length; i++) { if (list[i] !== name) keep.push(list[i]); }
-            el.className = keep.join(' ');
-        }
-        function togCls(el, name) { if (hasCls(el, name)) { delCls(el, name); } else { addCls(el, name); } }
+        const challenges = [
+            { url: "modern/tictactoe.html", en: "Win a Tic-Tac-Toe game", uk: "Виграй у Хрестики-нулики", de: "Gewinne ein Tic-Tac-Toe", pl: "Wygraj w Kółko i krzyżyk" },
+            { url: "modern/simon.html", en: "Reach level 5 in Simon", uk: "Досягни рівня 5 у Саймоні", de: "Erreiche Level 5 in Simon", pl: "Osiągnij poziom 5 w Simon" },
+            { url: "modern/lightsout.html", en: "Solve Lights Out", uk: "Пройди гру Вимкнути світло", de: "Löse Lichter aus", pl: "Ukończ Zgaś światła" },
+            { url: "modern/connect4.html", en: "Win Connect 4", uk: "Виграй у Чотири поспіль", de: "Gewinne Vier gewinnt", pl: "Wygraj w Czwórki" },
+            { url: "modern/tetris.html", en: "Clear 3 lines in Tetris", uk: "Прибери 3 лінії у Тетрісі", de: "Baue 3 Reihen in Tetris ab", pl: "Usuń 3 linie w Tetris" },
+            { url: "modern/hanoi.html", en: "Solve Tower of Hanoi (4 discs)", uk: "Розв'яжи Ханойську вежу (4 диски)", de: "Löse Türme von Hanoi (4 Scheiben)", pl: "Rozwiąż Wieżę Hanoi (4 krążki)" },
+            { url: "modern/wordle.html", en: "Guess the word in Wordle", uk: "Вгадай слово у Wordle", de: "Errate das Wort in Wort-Raten", pl: "Zgadnij słowo w Wordle" },
+            { url: "classic/train.html", en: "Read one quest chapter", uk: "Прочитай розділ квесту", de: "Lies ein Quest-Kapitel", pl: "Przeczytaj rozdział questu" },
+            { url: "modern/game2048.html", en: "Score 100+ in 2048", uk: "Набери 100+ у 2048", de: "Erreiche 100+ in 2048", pl: "Zdobądź 100+ w 2048" },
+            { url: "classic/riddles.html", en: "Solve 5 riddles", uk: "Розгадай 5 загадок", de: "Löse 5 Rätsel", pl: "Rozwiąż 5 zagadek" }
+        ];
 
-        // ===== ТОСТ =====
+        let currentLang = 'en';
+        let startTime = Date.now();
+        let uiReady = false;
+
+        function todayStr() { return new Date().toISOString().slice(0, 10); }
+
         function showToast(message) {
             if (!uiReady) return;
-            var toast = document.getElementById('toast');
+            const toast = document.getElementById('toast');
             toast.textContent = message;
-            addCls(toast, 'show');
-            setTimeout(function () { delCls(toast, 'show'); }, 2000);
-        }
-
-        // ===== КОНФЕТІ =====
-        function dropConfetti(node) {
-            setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 3500);
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
         }
 
         function showConfetti() {
-            var colors = ['#f00', '#0f0', '#00f', '#ff0', '#f0f', '#0ff'];
-            for (var i = 0; i < 50; i++) {
-                var confetti = document.createElement('div');
+            const colors = ['#f00', '#0f0', '#00f', '#ff0', '#f0f', '#0ff'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
                 confetti.className = 'confetti';
                 confetti.style.left = Math.random() * 100 + 'vw';
                 confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
                 confetti.style.animationDelay = Math.random() * 0.5 + 's';
                 document.body.appendChild(confetti);
-                dropConfetti(confetti);
+                setTimeout(() => confetti.remove(), 3500);
             }
         }
 
-        // ===== ЗМІНА МОВИ =====
+        function pickDaily() {
+            const d = Math.floor(Date.now() / 86400000);
+            return allGames[d % allGames.length];
+        }
+        function updateDaily() {
+            const g = pickDaily();
+            document.getElementById('daily-game').href = g.url;
+            document.getElementById('daily-game-name').textContent = g.name[currentLang] || g.name.en;
+        }
+        function markDaily() { localStorage.setItem('played_daily', '1'); }
+        function randomGame() {
+            localStorage.setItem('used_random', '1');
+            location.href = allGames[Math.floor(Math.random() * allGames.length)].url;
+        }
+
+        function updateStreak() {
+            const ds = todayStr();
+            const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+            let last = localStorage.getItem('streak_last');
+            let count = +(localStorage.getItem('streak_count') || 0);
+            let best = +(localStorage.getItem('streak_best') || 0);
+            if (last !== ds) {
+                count = (last === y) ? count + 1 : 1;
+                localStorage.setItem('streak_last', ds);
+                localStorage.setItem('streak_count', '' + count);
+                if (count > best) { best = count; localStorage.setItem('streak_best', '' + best); }
+            }
+            const t = translations[currentLang];
+            document.getElementById('streak-line').textContent = t.streak + ' ' + count + ' ' + t.days + ' (' + t.best + ': ' + best + ')';
+        }
+
+        function updateChallenge() {
+            const t = translations[currentLang];
+            const d = Math.floor(Date.now() / 86400000);
+            const c = challenges[d % challenges.length];
+            document.getElementById('chal-title').textContent = t.chalTitle;
+            document.getElementById('chal-text').textContent = c[currentLang] || c.en;
+            document.getElementById('chal-play').href = c.url;
+            document.getElementById('chal-play').textContent = t.chalPlay;
+            const done = localStorage.getItem('chal_' + todayStr());
+            const mk = document.getElementById('chal-mark');
+            mk.disabled = !!done;
+            mk.textContent = done ? t.chalDone : t.chalMark;
+        }
+        function markChallenge() {
+            localStorage.setItem('chal_' + todayStr(), '1');
+            updateChallenge();
+            showToast(translations[currentLang].chalOk);
+        }
+
         function changeLanguage(lang) {
             currentLang = lang;
-            var t = translations[lang];
-            
+            const t = translations[lang];
             document.getElementById('title').textContent = t.title;
             document.getElementById('subtitle').textContent = t.subtitle;
             document.getElementById('old-kindle').textContent = t.oldKindle;
@@ -651,10 +411,11 @@
             document.getElementById('new-kindle').textContent = t.newKindle;
             document.getElementById('new-kindle-desc').textContent = t.newKindleDesc;
             document.getElementById('about-btn').textContent = t.aboutBtn;
+            document.getElementById('gotd-label').textContent = t.gotd;
+            document.getElementById('random-btn').textContent = t.randomBtn;
             document.getElementById('tip').textContent = t.tip;
             document.getElementById('project-title').textContent = t.projectTitle;
             document.getElementById('project-desc').textContent = t.projectDesc;
-            document.getElementById('project-contact-text').textContent = t.projectContact;
             document.getElementById('made-by').textContent = t.madeBy;
             document.getElementById('riddle-title').textContent = t.riddleTitle;
             document.getElementById('quote-title').textContent = t.quoteTitle;
@@ -662,186 +423,138 @@
             document.getElementById('easter-text').textContent = t.easterText;
             document.getElementById('easter-fact').textContent = t.easterFact;
             document.getElementById('easter-btn').textContent = t.easterBtn;
-            
             updateRiddleButton();
             loadDailyRiddle();
+            updateDaily();
+            updateStreak();
+            updateChallenge();
             updateVisitCounter();
-            
-            var dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24)) % quotes.length;
+            const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24)) % quotes.length;
             document.getElementById('quote-text').textContent = quotes[dayIndex][lang];
-            
             document.getElementById('lang-en').selected = (lang === 'en');
             document.getElementById('lang-uk').selected = (lang === 'uk');
             document.getElementById('lang-de').selected = (lang === 'de');
             document.getElementById('lang-pl').selected = (lang === 'pl');
-            
             localStorage.setItem('language', lang);
             showToast(t.toastLanguage + ' ' + lang.toUpperCase());
         }
 
-        // ===== ЗМІНА ТЕМИ =====
         function changeTheme(theme) {
-            delCls(document.body, 'dark-theme');
-            delCls(document.body, 'sepia-theme');
-            delCls(document.body, 'green-theme');
-            if (theme !== 'light') {
-                addCls(document.body, theme + '-theme');
-            }
+            document.body.classList.remove('dark-theme', 'sepia-theme', 'green-theme');
+            if (theme !== 'light') document.body.classList.add(theme + '-theme');
             localStorage.setItem('theme', theme);
-            
-            var t = translations[currentLang].themes;
+            const t = translations[currentLang].themes;
             document.getElementById('theme-light').textContent = t.light;
             document.getElementById('theme-dark').textContent = t.dark;
             document.getElementById('theme-sepia').textContent = t.sepia;
             document.getElementById('theme-green').textContent = t.green;
-            
             showToast(translations[currentLang].toastTheme + ' ' + t[theme]);
         }
 
-        // ===== РЕЖИМ ВЕЛИКИЙ ШРИФТ =====
         function toggleLargeFont() {
-            var body = document.body;
-            var btn = document.getElementById('large-font-btn');
-            var isLarge = !hasCls(body, 'large-font');
-            if (isLarge) { addCls(body, 'large-font'); addCls(btn, 'active'); }
-            else { delCls(body, 'large-font'); delCls(btn, 'active'); }
+            const isLarge = document.body.classList.toggle('large-font');
+            document.getElementById('large-font-btn').classList.toggle('active', isLarge);
             localStorage.setItem('largeFont', isLarge ? 'on' : 'off');
             showToast(isLarge ? translations[currentLang].toastLargeFontOn : translations[currentLang].toastLargeFontOff);
         }
 
-        // ===== ЩОДЕННА ЗАГАДКА =====
         function toggleRiddle() {
-            togCls(document.getElementById('riddle-answer'), 'show');
+            document.getElementById('riddle-answer').classList.toggle('show');
             updateRiddleButton();
         }
-
         function updateRiddleButton() {
-            var isShown = hasCls(document.getElementById('riddle-answer'), 'show');
+            const isShown = document.getElementById('riddle-answer').classList.contains('show');
             document.getElementById('riddle-btn').textContent = isShown ? translations[currentLang].riddleBtnHide : translations[currentLang].riddleBtnShow;
         }
-
         function loadDailyRiddle() {
-            var dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24)) % dailyRiddles.length;
-            var riddle = dailyRiddles[dayIndex];
+            const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24)) % dailyRiddles.length;
+            const riddle = dailyRiddles[dayIndex];
             document.getElementById('riddle-text').textContent = riddle[currentLang] || riddle.en;
             document.getElementById('riddle-answer').textContent = (riddle.answer[currentLang] || riddle.answer.en);
         }
 
-        // ===== ЛІЧИЛЬНИК ВІДВІДУВАНЬ =====
-        var visitCounted = false;
         function updateVisitCounter() {
-            // changeLanguage calls this too, so only the first call per page load counts a visit.
-            if (!visitCounted) {
-                visitCounted = true;
-                localStorage.setItem('visits', parseInt(localStorage.getItem('visits') || '0', 10) + 1);
-            }
-            var visits = parseInt(localStorage.getItem('visits') || '0', 10);
-            var t = translations[currentLang];
-            var timesWord = visits === 1 ? t.visitCounterTimes : t.visitCounterTimesPlural;
+            let visits = parseInt(localStorage.getItem('visits') || '0', 10) + 1;
+            localStorage.setItem('visits', visits);
+            const t = translations[currentLang];
+            const timesWord = visits === 1 ? t.visitCounterTimes : t.visitCounterTimesPlural;
             document.getElementById('visit-counter').textContent = t.visitCounter + ' ' + visits + ' ' + timesWord;
         }
 
-        // ===== ЛІЧИЛЬНИК ЧАСУ =====
         function updateTimeOnSite() {
-            var seconds = Math.floor((Date.now() - startTime) / 1000);
-            var minutes = Math.floor(seconds / 60);
-            var secs = seconds % 60;
+            const seconds = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const secs = seconds % 60;
             document.getElementById('time-on-site').textContent = translations[currentLang].timeOnSite + ' ' + (minutes > 0 ? minutes + 'm ' : '') + secs + 's';
         }
         setInterval(updateTimeOnSite, 1000);
 
-        // ===== КЛАВІАТУРНІ ШОРТКАТИ =====
-        function keyName(e) {
-            if (e.key) return String(e.key).toLowerCase();
-            var legacy = { 84: 't', 76: 'l', 82: 'r' };
-            return legacy[e.keyCode] || '';
-        }
-
         document.addEventListener('keydown', function(e) {
-            var tag = e.target && e.target.tagName;
-            if (tag === 'SELECT' || tag === 'INPUT') return;
-            
-            var key = keyName(e);
+            if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+            const key = e.key.toLowerCase();
             if (key === 't') {
-                var themes = ['light', 'dark', 'sepia', 'green'];
-                var current = localStorage.getItem('theme') || 'light';
-                var nextTheme = themes[(themes.indexOf(current) + 1) % themes.length];
-                changeTheme(nextTheme);
-                document.getElementById('theme-select').value = nextTheme;
+                const themes = ['light', 'dark', 'sepia', 'green'];
+                const current = localStorage.getItem('theme') || 'light';
+                const next = themes[(themes.indexOf(current) + 1) % themes.length];
+                changeTheme(next);
+                document.getElementById('theme-select').value = next;
             } else if (key === 'l') {
-                var langs = ['en', 'uk', 'de', 'pl'];
-                var nextLang = langs[(langs.indexOf(currentLang) + 1) % langs.length];
-                changeLanguage(nextLang);
+                const langs = ['en', 'uk', 'de', 'pl'];
+                changeLanguage(langs[(langs.indexOf(currentLang) + 1) % langs.length]);
             } else if (key === 'r') {
                 toggleRiddle();
             }
         });
 
-        // ===== ДОПОМІЖНІ =====
-        function scrollToTop() {
-            window.scrollTo(0, 0);
-        }
-
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
         function showEasterEgg() {
-            addCls(document.getElementById('overlay'), 'show');
-            addCls(document.getElementById('easter-egg'), 'show');
+            document.getElementById('overlay').classList.add('show');
+            document.getElementById('easter-egg').classList.add('show');
             localStorage.setItem('egg_found', '1');
             showConfetti();
         }
-
         function hideEasterEgg() {
-            delCls(document.getElementById('overlay'), 'show');
-            delCls(document.getElementById('easter-egg'), 'show');
+            document.getElementById('overlay').classList.remove('show');
+            document.getElementById('easter-egg').classList.remove('show');
         }
 
-        // ===== SCROLL: прогрес бар + кнопка вгору =====
         window.onscroll = function() {
-            var btn = document.getElementById('scroll-top');
-            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-                btn.style.display = 'flex';
-            } else {
-                btn.style.display = 'none';
-            }
-            
-            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            var scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-            document.getElementById('progress-bar').style.width = scrolled + '%';
+            const btn = document.getElementById('scroll-top');
+            btn.style.display = (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) ? 'flex' : 'none';
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById('progress-bar').style.width = (height > 0 ? (winScroll / height) * 100 : 0) + '%';
         };
 
-        // ===== АВТО ТЕМНА ТЕМА ВНОЧІ =====
         function autoThemeByTime() {
-            var hour = new Date().getHours();
-            var savedTheme = localStorage.getItem('theme');
-            if (!savedTheme && (hour >= 20 || hour < 6)) {
-                addCls(document.body, 'dark-theme');
+            const hour = new Date().getHours();
+            if (!localStorage.getItem('theme') && (hour >= 20 || hour < 6)) {
+                document.body.classList.add('dark-theme');
                 document.getElementById('theme-select').value = 'dark';
                 localStorage.setItem('theme', 'dark');
             }
         }
 
-        // ===== ІНІЦІАЛІЗАЦІЯ =====
         window.onload = function() {
-            var savedLang = localStorage.getItem('language') || 'en';
-            var savedTheme = localStorage.getItem('theme') || 'light';
-            var savedLargeFont = localStorage.getItem('largeFont') || 'off';
-            
+            const savedLang = localStorage.getItem('language') || 'en';
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const savedLargeFont = localStorage.getItem('largeFont') || 'off';
             changeLanguage(savedLang);
             changeTheme(savedTheme);
             document.getElementById('theme-select').value = savedTheme;
-            
             if (savedLargeFont === 'on') {
-                addCls(document.body, 'large-font');
-                addCls(document.getElementById('large-font-btn'), 'active');
+                document.body.classList.add('large-font');
+                document.getElementById('large-font-btn').classList.add('active');
             }
-            
             autoThemeByTime();
             updateTimeOnSite();
-            
-            var dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24)) % quotes.length;
+            const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24)) % quotes.length;
             document.getElementById('quote-text').textContent = quotes[dayIndex][savedLang];
-            
             uiReady = true;
+            // PWA: реєстрація Service Worker
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('sw.js').catch(function() {});
+            }
         };
     </script>
 </body>
