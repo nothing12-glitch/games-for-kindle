@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Records & Player Stats</title>
+<style>
+body{font-family:Georgia,serif;padding:20px;background:#fff;color:#000;max-width:600px;margin:0 auto;line-height:1.6}
+h1{font-size:28px;border-bottom:2px solid #000;padding-bottom:10px}
+h2{font-size:22px;margin-top:30px}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+td,th{border:2px solid #000;padding:10px;font-size:16px;text-align:left}
+th{background:#eee}
+.stat{margin:10px 0;padding:12px;border:2px solid #000;border-radius:8px;background:#f9f9f9;font-size:17px}
+a.btn{display:inline-block;margin-top:25px;padding:12px 25px;background:#ddd;border:2px solid #000;text-decoration:none;color:#000;font-weight:bold;border-radius:6px}
+.none{color:#777;font-style:italic}
+</style>
+</head>
+<body>
+<h1 id="t"></h1>
+<h2 id="h-rec"></h2>
+<div id="rectable"></div>
+<h2 id="h-stats"></h2>
+<div id="statsblock"></div>
+<a href="index.html" class="btn" id="bb"></a>
+<script>
+const L={
+en:{t:"Records & Player Stats",rec:"High Scores",st:"Player Statistics",bb:"Home",none:"No records yet - go play!",opened:"Games opened",fav:"Favorite game",recs:"Records set",plays:"Total game launches",
+games:{lightsout:"Lights Out (min moves)",simon:"Simon (level)",hanoi:"Tower of Hanoi (min moves)",mastermind:"Mastermind (min tries)",yahtzee:"Dice (best score)",bowling:"Bowling (best score)",melody:"Melody (level)",c4:"Connect 4 (wins)",reversi:"Reversi (wins)",pong:"Pong (wins)"}},
+uk:{t:"Рекорди та статистика",rec:"Таблиця рекордів",st:"Статистика гравця",bb:"На головну",none:"Ще немає рекордів - йди грати!",opened:"Ігор відкрито",fav:"Улюблена гра",recs:"Рекордів встановлено",plays:"Всього запусків ігор",
+games:{lightsout:"Вимкнути світло (мін ходів)",simon:"Саймон (рівень)",hanoi:"Ханойська вежа (мін ходів)",mastermind:"Mastermind (мін спроб)",yahtzee:"Кості (найкращийscore)",bowling:"Боулінг (найкращий рахунок)",melody:"Мелодія (рівень)",c4:"Чотири поспіль (перемог)",reversi:"Реверсі (перемог)",pong:"Понг (перемог)"}},
+de:{t:"Rekorde & Spielerstatistik",rec:"Bestenliste",st:"Spielerstatistik",bb:"Start",none:"Noch keine Rekorde - spiel los!",opened:"Spiele geöffnet",fav:"Lieblingsspiel",recs:"Rekorde aufgestellt",plays:"Spielstarts gesamt",
+games:{lightsout:"Lichter aus (min Züge)",simon:"Simon (Level)",hanoi:"Türme von Hanoi (min Züge)",mastermind:"Mastermind (min Versuche)",yahtzee:"Würfel (Bestwert)",bowling:"Bowling (Bestwert)",melody:"Melodie (Level)",c4:"Vier gewinnt (Siege)",reversi:"Reversi (Siege)",pong:"Pong (Siege)"}},
+pl:{t:"Rekordy i statystyki",rec:"Tabela rekordów",st:"Statystyki gracza",bb:"Start",none:"Brak rekordów - graj!",opened:"Otwarte gry",fav:"Ulubiona gra",recs:"Ustanowione rekordy",plays:"Łączne uruchomienia gier",
+games:{lightsout:"Zgaś światła (min ruchów)",simon:"Simon (poziom)",hanoi:"Wieża Hanoi (min ruchów)",mastermind:"Mastermind (min prób)",yahtzee:"Kości (najlepszy wynik)",bowling:"Kręgle (najlepszy wynik)",melody:"Melodia (poziom)",c4:"Czwórki (wygrane)",reversi:"Reversi (wygrane)",pong:"Pong (wygrane)"}}};
+let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+const KEYS={lightsout:'best_lightsout',simon:'best_simon',hanoi:'best_hanoi_4',mastermind:'best_mastermind',yahtzee:'best_yahtzee',bowling:'best_bowling',melody:'best_melody',c4:'stats_c4_wins',reversi:'stats_reversi_wins',pong:'stats_pong_wins'};
+let rows='';let recCount=0;
+for(const k in KEYS){const v=localStorage.getItem(KEYS[k]);
+if(v){recCount++;rows+='<tr><td>'+L[lang].games[k]+'</td><td><b>'+v+'</b></td></tr>';}}
+document.getElementById('rectable').innerHTML=rows?'<table><tr><th>'+L[lang].rec+'</th><th>★</th></tr>'+rows+'</table>':'<p class="none">'+L[lang].none+'</p>';
+let plays=0,opened=0,fav='',favN=0;
+for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+if(k.indexOf('play_')===0){opened++;const n=+localStorage.getItem(k);plays+=n;if(n>favN){favN=n;fav=k.slice(5);}}}
+document.getElementById('statsblock').innerHTML=
+'<div class="stat">'+L[lang].plays+': <b>'+plays+'</b></div>'+
+'<div class="stat">'+L[lang].opened+': <b>'+opened+'</b></div>'+
+'<div class="stat">'+L[lang].fav+': <b>'+(fav||'-')+'</b></div>'+
+'<div class="stat">'+L[lang].recs+': <b>'+recCount+'</b></div>';
+document.getElementById('t').textContent=L[lang].t;
+document.getElementById('h-rec').textContent=L[lang].rec;
+document.getElementById('h-stats').textContent=L[lang].st;
+document.getElementById('bb').textContent=L[lang].bb;
+</script>
+</body>
+</html>
