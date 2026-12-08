@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mastermind</title>
+<style>
+body{font-family:Georgia,serif;text-align:center;padding:20px;background:#fff;color:#000}
+h1{font-size:28px}
+#hist{max-width:320px;margin:10px auto;text-align:left}
+.row{display:flex;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #999;font-size:22px}
+.row .fb{letter-spacing:4px}
+#cur{display:flex;gap:10px;justify-content:center;margin:15px 0}
+.slot{width:50px;height:50px;border:2px solid #000;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px}
+#pal{display:flex;gap:10px;justify-content:center;margin:10px 0}
+#pal button{width:56px;height:56px;font-size:26px;border:2px solid #000;border-radius:8px;background:#fff;cursor:pointer}
+#pal button:active{background:#000;color:#fff}
+#info{font-size:20px;margin:12px}
+button.btn,a.btn{padding:12px 25px;font-size:18px;border:2px solid #000;background:#fff;color:#000;border-radius:6px;cursor:pointer;text-decoration:none;font-weight:bold;margin:5px}
+</style>
+</head>
+<body>
+<h1 id="t"></h1><p id="d"></p>
+<div id="info"></div>
+<div id="hist"></div>
+<div id="cur"></div>
+<div id="pal"></div>
+<div><button class="btn" id="bok" onclick="submitGuess()"></button> <button class="btn" id="bcl" onclick="clearCur()"></button></div>
+<div><button class="btn" id="bn" onclick="init()"></button> <a class="btn" href="index.html" id="bb"></a></div>
+<script>
+const SY=['●','■','▲','◆'];
+const L={
+en:{t:"Mastermind",d:"Crack the secret code of 4 symbols. ● = right place, ○ = wrong place.",try:"Try",best:"Best",w:"Cracked!",l:"Out of tries! Code:",bn:"New Game",bb:"Menu",ok:"Submit",cl:"Clear",full:"Pick 4 symbols first!"},
+uk:{t:"Mastermind",d:"Розгадай секретний код із 4 символів. ● = своє місце, ○ = не своє місце.",try:"Спроба",best:"Рекорд",w:"Розгадано!",l:"Спроби скінчились! Код:",bn:"Нова гра",bb:"Меню",ok:"Готово",cl:"Скинути",full:"Спочатку обери 4 символи!"},
+de:{t:"Mastermind",d:"Knackle den 4-Symbol-Code. ● = richtige Stelle, ○ = falsche Stelle.",try:"Versuch",best:"Best",w:"Geknackt!",l:"Keine Versuche! Code:",bn:"Neues Spiel",bb:"Menü",ok:"OK",cl:"Leeren",full:"Wähle zuerst 4 Symbole!"},
+pl:{t:"Mastermind",d:"Złam 4-symbolowy kod. ● = dobra pozycja, ○ = zła pozycja.",try:"Próba",best:"Rekord",w:"Złamano!",l:"Koniec prób! Kod:",bn:"Nowa gra",bb:"Menu",ok:"OK",cl:"Wyczyść",full:"Najpierw wybierz 4 symbole!"}};
+let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+let code,cur,hist,over;
+function init(){code=[];for(let i=0;i<4;i++)code.push(SY[Math.floor(Math.random()*4)]);
+cur=[];hist=[];over=false;render();}
+function render(){
+document.getElementById('info').textContent=L[lang].try+': '+Math.min(hist.length+1,10)+'/10 | '+L[lang].best+': '+(localStorage.getItem('best_mastermind')||'-');
+const h=document.getElementById('hist');h.innerHTML='';
+hist.forEach(function(g){const r=document.createElement('div');r.className='row';
+r.innerHTML='<span>'+g.g.join(' ')+'</span><span class="fb">'+'●'.repeat(g.e)+'○'.repeat(g.p)+'</span>';h.appendChild(r);});
+const c=document.getElementById('cur');c.innerHTML='';
+for(let i=0;i<4;i++){const s=document.createElement('div');s.className='slot';s.textContent=cur[i]||'';c.appendChild(s);}
+const p=document.getElementById('pal');p.innerHTML='';
+SY.forEach(function(s){const b=document.createElement('button');b.textContent=s;b.onclick=function(){if(!over&&cur.length<4){cur.push(s);render();}};p.appendChild(b);});}
+function clearCur(){cur=[];render();}
+function submitGuess(){if(over)return;
+if(cur.length<4){document.getElementById('info').textContent=L[lang].full;return;}
+let e=0;const cc=code.slice(),gg=cur.slice();
+for(let i=0;i<4;i++){if(gg[i]===cc[i]){e++;cc[i]=null;gg[i]=null;}}
+let p=0;
+for(let i=0;i<4;i++){if(gg[i]){const j=cc.indexOf(gg[i]);if(j>=0){p++;cc[j]=null;}}}
+hist.push({g:cur.slice(),e:e,p:p});cur=[];
+if(e===4){over=true;localStorage.setItem('mastermind_won','1');
+const b=localStorage.getItem('best_mastermind');if(!b||hist.length<+b)localStorage.setItem('best_mastermind',''+hist.length);
+render();document.getElementById('info').textContent=L[lang].w+' '+L[lang].try+': '+hist.length;return;}
+if(hist.length>=10){over=true;render();document.getElementById('info').textContent=L[lang].l+' '+code.join(' ');return;}
+render();}
+document.getElementById('t').textContent=L[lang].t;
+document.getElementById('d').textContent=L[lang].d;
+document.getElementById('bn').textContent=L[lang].bn;
+document.getElementById('bb').textContent=L[lang].bb;
+document.getElementById('bok').textContent=L[lang].ok;
+document.getElementById('bcl').textContent=L[lang].cl;
+init();
+</script>
+</body>
+</html>
