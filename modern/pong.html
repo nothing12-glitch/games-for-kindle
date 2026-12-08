@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pong</title>
+<style>
+body{font-family:Georgia,serif;text-align:center;padding:20px;background:#fff;color:#000}
+h1{font-size:28px}
+canvas{border:3px solid #000;background:#fff;max-width:100%}
+#info{font-size:20px;margin:12px}
+#ctl button{width:90px;height:60px;font-size:26px;border:2px solid #000;border-radius:8px;background:#fff;cursor:pointer;margin:5px}
+#ctl button:active{background:#000;color:#fff}
+button.btn,a.btn{padding:12px 25px;font-size:18px;border:2px solid #000;background:#fff;color:#000;border-radius:6px;cursor:pointer;text-decoration:none;font-weight:bold;margin:5px}
+</style>
+</head>
+<body>
+<h1 id="t"></h1><p id="d"></p>
+<div id="info"></div>
+<canvas id="cv" width="300" height="400"></canvas>
+<div id="ctl"><button id="bl">◀</button><button id="br">▶</button></div>
+<div><button class="btn" id="bn" onclick="init()"></button> <a class="btn" href="index.html" id="bb"></a></div>
+<script>
+const L={
+en:{t:"Pong",d:"First to 5 points wins. Hold ◀ ▶ to move.",you:"You",ai:"CPU",w:"You won!",l:"CPU won!",bn:"New Game",bb:"Menu"},
+uk:{t:"Понг",d:"Перший до 5 очок виграє. Тримай ◀ ▶ для руху.",you:"Ти",ai:"ПК",w:"Ти виграв!",l:"ПК виграв!",bn:"Нова гра",bb:"Меню"},
+de:{t:"Pong",d:"Wer zuerst 5 Punkte hat, gewinnt. ◀ ▶ halten.",you:"Du",ai:"CPU",w:"Du hast gewonnen!",l:"CPU gewann!",bn:"Neues Spiel",bb:"Menü"},
+pl:{t:"Pong",d:"Kto pierwszy zdobędzie 5 punktów, wygrywa. Trzymaj ◀ ▶.",you:"Ty",ai:"CPU",w:"Wygrałeś!",l:"CPU wygrał!",bn:"Nowa gra",bb:"Menu"}};
+let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+let px,ax,bx,by,vx,vy,ps,as,over,loop,mv=0;
+function init(){px=115;ax=115;ps=0;as=0;over=false;serve(1);if(loop)clearInterval(loop);loop=setInterval(step,33);draw();info();}
+function serve(dir){bx=150;by=200;vx=(Math.random()<.5?2:-2);vy=3*dir;}
+function info(){document.getElementById('info').textContent=L[lang].you+': '+ps+' | '+L[lang].ai+': '+as+(over?' — '+(ps>as?L[lang].w:L[lang].l):'');}
+function step(){if(over)return;
+px+=mv*6;if(px<0)px=0;if(px>230)px=230;
+ax+=(bx-35-ax)*0.08;if(ax<0)ax=0;if(ax>230)ax=230;
+bx+=vx;by+=vy;
+if(bx<6||bx>294)vx=-vx;
+if(by<20&&by>10&&bx>ax-6&&bx<ax+76)vy=Math.abs(vy);
+if(by>380&&by<390&&bx>px-6&&bx<px+76)vy=-Math.abs(vy);
+if(by<0){ps++;point();}
+if(by>400){as++;point();}
+draw();}
+function point(){if(ps>=5||as>=5){over=true;
+if(ps>as){localStorage.setItem('pong_won','1');localStorage.setItem('stats_pong_wins',''+((+(localStorage.getItem('stats_pong_wins')||0))+1));}
+info();return;}
+serve(by<0?1:-1);info();}
+function draw(){cx.fillStyle='#fff';cx.fillRect(0,0,300,400);
+cx.fillStyle='#000';cx.fillRect(148,0,4,400);
+cx.fillRect(px,385,70,10);cx.fillRect(ax,5,70,10);
+cx.beginPath();cx.arc(bx,by,6,0,7);cx.fill();}
+function hold(el,dir){el.onpointerdown=function(){mv=dir;};el.onpointerup=function(){mv=0;};el.onpointerleave=function(){mv=0;};}
+hold(document.getElementById('bl'),-1);hold(document.getElementById('br'),1);
+document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')mv=-1;if(e.key==='ArrowRight')mv=1;});
+document.addEventListener('keyup',function(){mv=0;});
+document.getElementById('t').textContent=L[lang].t;
+document.getElementById('d').textContent=L[lang].d;
+document.getElementById('bn').textContent=L[lang].bn;
+document.getElementById('bb').textContent=L[lang].bb;
+init();
+</script>
+</body>
+</html>
