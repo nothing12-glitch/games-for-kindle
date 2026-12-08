@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melody Memory</title>
+<style>
+body{font-family:Georgia,serif;text-align:center;padding:20px;background:#fff;color:#000}
+h1{font-size:28px}
+#pads{display:grid;grid-template-columns:repeat(2,120px);gap:12px;justify-content:center;margin:20px auto}
+.pad{height:100px;border:3px solid #000;border-radius:10px;cursor:pointer;font-size:26px;font-weight:bold;background:#fff;display:flex;align-items:center;justify-content:center}
+.pad.lit{background:#000;color:#fff}
+#info{font-size:20px;margin:15px}
+button.btn,a.btn{padding:12px 25px;font-size:18px;border:2px solid #000;background:#fff;color:#000;border-radius:6px;cursor:pointer;text-decoration:none;font-weight:bold;margin:5px}
+</style>
+</head>
+<body>
+<h1 id="t"></h1><p id="d"></p>
+<div id="info"></div>
+<div id="pads"></div>
+<div><button class="btn" onclick="start()" id="bs"></button> <a class="btn" href="index.html" id="bb"></a></div>
+<script>
+const NOTES=[{n:'Do',f:261.63},{n:'Re',f:293.66},{n:'Mi',f:329.63},{n:'Fa',f:349.23}];
+const L={
+en:{t:"Melody Memory",d:"Listen to the melody, then repeat it on the pads.",lv:"Level",b:"Best",go:"Wrong note!",ready:"Listen...",go2:"Your turn!",bs:"Start",bb:"Menu"},
+uk:{t:"Музична пам'ять",d:"Прослухай мелодію, потім повтори її на кнопках.",lv:"Рівень",b:"Рекорд",go:"Фальшива нота!",ready:"Слухай...",go2:"Твоя черга!",bs:"Старт",bb:"Меню"},
+de:{t:"Melodie-Gedächtnis",d:"Höre die Melodie, dann wiederhole sie.",lv:"Level",b:"Best",go:"Falscher Ton!",ready:"Hören...",go2:"Du bist dran!",bs:"Start",bb:"Menü"},
+pl:{t:"Pamięć melodii",d:"Posłuchaj melodii, potem ją powtórz.",lv:"Poziom",b:"Rekord",go:"Fałszywa nuta!",ready:"Słuchaj...",go2:"Twoja kolej!",bs:"Start",bb:"Menu"}};
+let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+let seq=[],pos=0,accept=false,actx=null;
+const padsEl=document.getElementById('pads');
+NOTES.forEach(function(nt,i){const d=document.createElement('div');d.className='pad';d.textContent=nt.n;
+d.onclick=function(){tap(i);};padsEl.appendChild(d);});
+function beep(f){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+const o=actx.createOscillator(),g=actx.createGain();
+o.frequency.value=f;o.type='sine';g.gain.value=0.3;
+o.connect(g);g.connect(actx.destination);o.start();
+setTimeout(function(){o.stop();},280);}catch(e){}}
+function info(s){document.getElementById('info').textContent=s;}
+function start(){seq=[];next();}
+function next(){seq.push(Math.floor(Math.random()*4));pos=0;accept=false;
+info(L[lang].ready+' '+L[lang].lv+' '+seq.length);play(0);}
+function play(i){if(i>=seq.length){accept=true;info(L[lang].go2);return;}
+const p=padsEl.children[seq[i]];p.classList.add('lit');beep(NOTES[seq[i]].f);
+setTimeout(function(){p.classList.remove('lit');setTimeout(function(){play(i+1);},180);},340);}
+function tap(i){if(!accept)return;
+const p=padsEl.children[i];p.classList.add('lit');beep(NOTES[i].f);
+setTimeout(function(){p.classList.remove('lit');},200);
+if(i===seq[pos]){pos++;
+if(pos===seq.length){accept=false;
+const best=+(localStorage.getItem('best_melody')||0);
+if(seq.length>best)localStorage.setItem('best_melody',''+seq.length);
+setTimeout(next,700);}}
+else{accept=false;info(L[lang].go+' '+L[lang].b+': '+(localStorage.getItem('best_melody')||'0'));}}
+document.getElementById('t').textContent=L[lang].t;
+document.getElementById('d').textContent=L[lang].d;
+document.getElementById('bs').textContent=L[lang].bs;
+document.getElementById('bb').textContent=L[lang].bb;
+info(L[lang].d);
+</script>
+</body>
+</html>
