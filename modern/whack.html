@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whack-a-Mole</title>
+<style>
+:root{--ink:#000;--paper:#fff;--mid:#888;--soft:#ddd}
+*{box-sizing:border-box}
+body{font-family:Georgia,serif;text-align:center;padding:16px;background:var(--paper);color:var(--ink);margin:0}
+h1{font-size:26px;margin:6px 0}
+#hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-size:18px;font-weight:bold}
+#hud span{border:2px solid var(--ink);border-radius:6px;padding:6px 12px;background:var(--paper)}
+#timebar{width:90%;max-width:420px;height:14px;border:2px solid var(--ink);margin:8px auto;position:relative;background:var(--paper)}
+#timefill{position:absolute;inset:0;background:var(--ink);transform-origin:left;transition:transform .1s linear}
+#board{display:grid;gap:12px;justify-content:center;margin:16px auto;max-width:440px}
+.hole{position:relative;width:96px;height:96px;border:4px solid var(--ink);border-radius:50%;background:var(--soft);cursor:pointer;overflow:hidden}
+.hole::after{content:'';position:absolute;left:12%;right:12%;bottom:8%;height:16%;background:var(--ink);border-radius:50%;opacity:.25}
+.mole{position:absolute;left:14%;right:14%;bottom:-60%;height:70%;background:var(--ink);border-radius:46% 46% 40% 40%;transition:bottom .12s ease-out;display:flex;align-items:center;justify-content:center;gap:8px}
+.hole.up .mole{bottom:12%}
+.mole i{width:12px;height:12px;background:var(--paper);border-radius:50%;display:block}
+.hole.hit{animation:hitflash .18s}
+@keyframes hitflash{0%{background:var(--ink)}100%{background:var(--soft)}}
+.hole.miss{animation:missshake .18s}
+@keyframes missshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+#ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+#ctl select,#ctl button{padding:10px 14px;font-size:16px;font-family:Georgia,serif;border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);cursor:pointer;font-weight:bold}
+#ctl button:active{background:var(--ink);color:var(--paper)}
+#msg{font-size:20px;font-weight:bold;min-height:28px;margin:8px 0}
+.pop{position:fixed;font-weight:bold;font-size:22px;pointer-events:none;z-index:50;animation:rise .6s forwards}
+@keyframes rise{to{transform:translateY(-46px);opacity:0}}
+.bit{position:fixed;width:8px;height:8px;background:var(--ink);pointer-events:none;z-index:49;animation:fly .5s forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(240deg);opacity:0}}
+a.btn{display:inline-block;margin-top:10px;padding:12px 25px;background:var(--soft);border:2px solid var(--ink);text-decoration:none;color:var(--ink);font-weight:bold;border-radius:6px}
+</style>
+</head>
+<body>
+<h1 id="t">Whack-a-Mole</h1>
+<div id="hud"><span id="h-score">0</span><span id="h-combo">x0</span><span id="h-time">30</span><span id="h-best">0</span></div>
+<div id="timebar"><div id="timefill"></div></div>
+<div id="board"></div>
+<div id="msg"></div>
+<div id="ctl">
+<select id="sel-diff" onchange="setDiff(this.value)" aria-label="Difficulty">
+<option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option>
+</select>
+<select id="sel-len" onchange="setLen(this.value)" aria-label="Round length">
+<option value="30" selected>30s</option><option value="60">60s</option><option value="90">90s</option>
+</select>
+<select id="sel-grid" onchange="setGrid(this.value)" aria-label="Grid">
+<option value="3" selected>3×3</option><option value="4">4×4</option>
+</select>
+<button id="b-snd" onclick="toggleSound()" aria-label="Sound">🔊</button>
+<button id="b-re" onclick="start()">Restart</button>
+</div>
+<a class="btn" href="index.html" id="bb">Menu</a>
+<script>
+const L={
+en:{t:"Whack-a-Mole",bb:"Menu",score:"Score",combo:"Combo",time:"Time",best:"Best",over:"Time! Score:",start:"Tap a mole!",easy:"Easy",normal:"Normal",hard:"Hard"},
+uk:{t:"Whack-a-Mole",bb:"Меню",score:"Рахунок",combo:"Комбо",time:"Час",best:"Рекорд",over:"Час! Рахунок:",start:"Бий крота!",easy:"Легко",normal:"Норма",hard:"Важко"},
+de:{t:"Whack-a-Mole",bb:"Menü",score:"Punkte",combo:"Kombo",time:"Zeit",best:"Best",over:"Zeit! Punkte:",start:"Triff den Maulwurf!",easy:"Leicht",normal:"Normal",hard:"Schwer"},
+pl:{t:"Whack-a-Mole",bb:"Menu",score:"Wynik",combo:"Kombo",time:"Czas",best:"Rekord",over:"Czas! Wynik:",start:"Uderz kreta!",easy:"Łatwo",normal:"Normalnie",hard:"Trudno"}};
+let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+const DIFF={easy:{spawn:900,up:1100},normal:{spawn:650,up:800},hard:{spawn:430,up:560}};
+let diff='normal',len=30,grid=3,score=0,combo=0,timeLeft=30,running=false;
+let spawnT=null,clockT=null,holes=[],actx=null;
+const board=document.getElementById('board');
+function soundOn(){return localStorage.getItem('sound_on')!=='0'}
+function toggleSound(){localStorage.setItem('sound_on',soundOn()?'0':'1');document.getElementById('b-snd').textContent=soundOn()?'🔊':'';if(soundOn())beep(660,.08)}
+function beep(f,d){if(!soundOn())return;try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=f;g.gain.value=.18;o.connect(g);g.connect(actx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.stop(actx.currentTime+d)}catch(e){}}
+function build(){board.innerHTML='';board.style.gridTemplateColumns='repeat('+grid+',96px)';holes=[];
+for(let i=0;i<grid*grid;i++){const h=document.createElement('div');h.className='hole';h.innerHTML='<div class="mole"><i></i><i></i></div>';
+h.onclick=(function(el,idx){return function(ev){tap(el,idx,ev)}})(h,i);
+board.appendChild(h);holes.push({el:h,active:false,to:null});}}
+function clearTimers(){if(spawnT)clearInterval(spawnT);if(clockT)clearInterval(clockT);spawnT=clockT=null;
+holes.forEach(function(h){if(h.to)clearTimeout(h.to);h.to=null;h.active=false;h.el.classList.remove('up')});}
+function start(){clearTimers();build();score=0;combo=0;timeLeft=len;running=true;
+document.getElementById('msg').textContent=L[lang].start;
+spawnT=setInterval(spawn,DIFF[diff].spawn);
+clockT=setInterval(function(){timeLeft=Math.max(0,timeLeft-0.1);hud();if(timeLeft<=0)end()},100);
+hud();}
+function spawn(){const free=holes.filter(function(h){return !h.active});if(!free.length)return;
+const h=free[Math.floor(Math.random()*free.length)];h.active=true;h.el.classList.add('up');
+h.to=setTimeout(function(){h.active=false;h.el.classList.remove('up');combo=0;hud()},DIFF[diff].up);}
+function tap(el,idx,ev){if(!running)return;const h=holes[idx];
+if(h.active){if(h.to)clearTimeout(h.to);h.to=null;h.active=false;h.el.classList.remove('up');
+combo++;score+=1+Math.floor(combo/5);
+el.classList.add('hit');setTimeout(function(){el.classList.remove('hit')},200);
+burst(ev);pop(ev,'+'+(1+Math.floor(combo/5)));beep(440+combo*30,.09);hud();}
+else{combo=0;el.classList.add('miss');setTimeout(function(){el.classList.remove('miss')},200);beep(160,.06);hud();}}
+function burst(ev){if(!ev||window.innerWidth<600)return;for(let i=0;i<6;i++){const b=document.createElement('div');b.className='bit';
+b.style.left=ev.clientX+'px';b.style.top=ev.clientY+'px';
+b.style.setProperty('--dx',(Math.random()*80-40)+'px');b.style.setProperty('--dy',(Math.random()*-70-10)+'px');
+document.body.appendChild(b);setTimeout(function(){b.remove()},520);}}
+function pop(ev,txt){if(!ev)return;const p=document.createElement('div');p.className='pop';p.textContent=txt;
+p.style.left=ev.clientX+'px';p.style.top=(ev.clientY-20)+'px';document.body.appendChild(p);setTimeout(function(){p.remove()},620);}
+function hud(){document.getElementById('h-score').textContent=L[lang].score+': '+score;
+document.getElementById('h-combo').textContent=L[lang].combo+': x'+combo;
+document.getElementById('h-time').textContent=L[lang].time+': '+Math.ceil(timeLeft);
+document.getElementById('h-best').textContent=L[lang].best+': '+(localStorage.getItem('best_whack')||0);
+document.getElementById('timefill').style.transform='scaleX('+(timeLeft/len)+')';}
+function end(){running=false;clearTimers();
+const b=+(localStorage.getItem('best_whack')||0);if(score>b)localStorage.setItem('best_whack',''+score);
+if(score>=20)localStorage.setItem('whack_20','1');
+document.getElementById('msg').textContent=L[lang].over+' '+score;
+beep(523,.12);setTimeout(function(){beep(659,.12)},130);setTimeout(function(){beep(784,.2)},260);hud();}
+function setDiff(v){diff=v;if(running){clearInterval(spawnT);spawnT=setInterval(spawn,DIFF[diff].spawn)}}
+function setLen(v){len=+v;start()}
+function setGrid(v){grid=+v;start()}
+document.getElementById('t').textContent=L[lang].t;
+document.getElementById('bb').textContent=L[lang].bb;
+document.getElementById('b-re').textContent=(lang==='uk'?'Заново':lang==='de'?'Neustart':lang==='pl'?'Od nowa':'Restart');
+document.getElementById('b-snd').textContent=soundOn()?'🔊':'🔇';
+const sd=document.getElementById('sel-diff');sd.options[0].text=L[lang].easy;sd.options[1].text=L[lang].normal;sd.options[2].text=L[lang].hard;
+start();
+</script>
+</body>
+</html>
