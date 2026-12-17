@@ -22,39 +22,23 @@ a.btn{display:inline-block;margin-top:25px;padding:12px 25px;background:#ddd;bor
 <script>
 const L={
 en:{t:"Stats & Achievements",bb:"Home",
-a1:["First visit","You opened this site"],a2:["Regular guest","5+ visits"],a3:["Lights Out master","Finished Lights Out"],a4:["Memory of steel","Simon level 5+"],a5:["Tactician","Won Connect 4"],a6:["Explorer","Tried a non-English language"],a7:["Night owl","Used dark theme"],a8:["Curious","Found the Easter Egg"],
-a9:["Daily player","Opened the Game of the Day"],a10:["Lucky","Used the Random game button"],a11:["Architect","Solved Tower of Hanoi"],
-a12:["On fire","3-day visit streak"],a13:["Challenger","Completed a daily challenge"],a14:["Codebreaker","Won Mastermind"],a15:["Pong champion","Won Pong"]},
+a1:["First visit","You opened this site"],a2:["Regular guest","5+ visits"],a3:["Lights Out master","Finished Lights Out"],a4:["Memory of steel","Simon level 5+"],a5:["Tactician","Won Connect 4"],a6:["Explorer","Tried a non-English language"],a7:["Night owl","Used dark theme"],a8:["Curious","Found the Easter Egg"],a9:["Daily player","Opened the Game of the Day"],a10:["Lucky","Used the Random game button"],a11:["Architect","Solved Tower of Hanoi"],a12:["On fire","3-day visit streak"],a13:["Challenger","Completed a daily challenge"],a14:["Codebreaker","Won Mastermind"],a15:["Pong champion","Won Pong"],a16:["Retro gamer","Entered the Konami code"]},
 uk:{t:"Статистика та досягнення",bb:"На головну",
-a1:["Перший візит","Ви відкрили цей сайт"],a2:["Постійний гість","5+ візитів"],a3:["Майстер світла","Пройшли Lights Out"],a4:["Сталева пам'ять","Саймон рівень 5+"],a5:["Тактик","Перемога у Чотири поспіль"],a6:["Дослідник","Спробували не англійську мову"],a7:["Нічна сова","Темна тема"],a8:["Допитливий","Знайшли Easter Egg"],
-a9:["Гравець дня","Відкрили Гру дня"],a10:["Щасливчик","Натиснули Випадкову гру"],a11:["Архітектор","Розв'язали Ханойську вежу"],
-a12:["У вогні","Стрик 3 дні поспіль"],a13:["Челенджер","Виконав щоденний челендж"],a14:["Зламщик коду","Виграв у Mastermind"],a15:["Чемпіон понгу","Виграв у Pong"]},
+a1:["Перший візит","Ви відкрили цей сайт"],a2:["Постійний гість","5+ візитів"],a3:["Майстер світла","Пройшли Lights Out"],a4:["Сталева пам'ять","Саймон рівень 5+"],a5:["Тактик","Перемога у Чотири поспіль"],a6:["Дослідник","Спробували не англійську мову"],a7:["Нічна сова","Темна тема"],a8:["Допитливий","Знайшли Easter Egg"],a9:["Гравець дня","Відкрили Гру дня"],a10:["Щасливчик","Натиснули Випадкову гру"],a11:["Архітектор","Розв'язали Ханойську вежу"],a12:["У вогні","Стрик 3 дні поспіль"],a13:["Челенджер","Виконав щоденний челендж"],a14:["Зламщик коду","Виграв у Mastermind"],a15:["Чемпіон понгу","Виграв у Pong"],a16:["Ретро-геймер","Ввів Konami-код"]},
 de:{t:"Statistik & Erfolge",bb:"Start",
-a1:["Erster Besuch","Du hast die Seite geöffnet"],a2:["Stammgast","5+ Besuche"],a3:["Lichter-Meister","Lights Out geschafft"],a4:["Stahlgedächtnis","Simon Level 5+"],a5:["Taktiker","Vier gewinnt gewonnen"],a6:["Entdecker","Nicht-Englisch getestet"],a7:["Nachteule","Dunkles Thema"],a8:["Neugierig","Easter Egg gefunden"],
-a9:["Tagesspieler","Spiel des Tages geöffnet"],a10:["Glückspilz","Zufälliges Spiel genutzt"],a11:["Architekt","Türme von Hanoi gelöst"],
-a12:["In Flammen","3-Tage-Serie"],a13:["Herausforderer","Tages-Challenge geschafft"],a14:["Codeknacker","Mastermind gewonnen"],a15:["Pong-Champion","Pong gewonnen"]},
+a1:["Erster Besuch","Du hast die Seite geöffnet"],a2:["Stammgast","5+ Besuche"],a3:["Lichter-Meister","Lights Out geschafft"],a4:["Stahlgedächtnis","Simon Level 5+"],a5:["Taktiker","Vier gewinnt gewonnen"],a6:["Entdecker","Nicht-Englisch getestet"],a7:["Nachteule","Dunkles Thema"],a8:["Neugierig","Easter Egg gefunden"],a9:["Tagesspieler","Spiel des Tages geöffnet"],a10:["Glückspilz","Zufälliges Spiel genutzt"],a11:["Architekt","Türme von Hanoi gelöst"],a12:["In Flammen","3-Tage-Serie"],a13:["Herausforderer","Tages-Challenge geschafft"],a14:["Codeknacker","Mastermind gewonnen"],a15:["Pong-Champion","Pong gewonnen"],a16:["Retro-Gamer","Konami-Code eingegeben"]},
 pl:{t:"Statystyki i osiągnięcia",bb:"Start",
-a1:["Pierwsza wizyta","Otworzyłeś tę stronę"],a2:["Stały gość","5+ wizyt"],a3:["Mistrz świateł","Ukończono Lights Out"],a4:["Stalowa pamięć","Simon poziom 5+"],a5:["Taktyk","Wygrana w Czwórki"],a6:["Odkrywca","Wypróbowano inny język"],a7:["Nocny marek","Ciemny motyw"],a8:["Ciekawski","Znaleziono Easter Egg"],
-a9:["Gracz dnia","Otwarto Grę dnia"],a10:["Szczęściarz","Użyto Losowej gry"],a11:["Architekt","Rozwiązano Wieżę Hanoi"],
-a12:["W ogniu","Seria 3 dni"],a13:["Śmiałek","Ukończono wyzwanie dnia"],a14:["Łamacz kodów","Wygrano Mastermind"],a15:["Mistrz ponga","Wygrano Pong"]}};
+a1:["Pierwsza wizyta","Otworzyłeś tę stronę"],a2:["Stały gość","5+ wizyt"],a3:["Mistrz świateł","Ukończono Lights Out"],a4:["Stalowa pamięć","Simon poziom 5+"],a5:["Taktyk","Wygrana w Czwórki"],a6:["Odkrywca","Wypróbowano inny język"],a7:["Nocny marek","Ciemny motyw"],a8:["Ciekawski","Znaleziono Easter Egg"],a9:["Gracz dnia","Otwarto Grę dnia"],a10:["Szczęściarz","Użyto Losowej gry"],a11:["Architekt","Rozwiązano Wieżę Hanoi"],a12:["W ogniu","Seria 3 dni"],a13:["Śmiałek","Ukończono wyzwanie dnia"],a14:["Łamacz kodów","Wygrano Mastermind"],a15:["Mistrz ponga","Wygrano Pong"],a16:["Retro-gracz","Wpisano kod Konami"]}};
 let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
-const v=+(localStorage.getItem('visits')||0);
-const lo=localStorage.getItem('best_lightsout');
-const si=+(localStorage.getItem('best_simon')||0);
-const c4=+(localStorage.getItem('stats_c4_wins')||0);
-const lg=localStorage.getItem('language');
-const th=localStorage.getItem('theme');
-const ee=localStorage.getItem('egg_found');
-const pd=localStorage.getItem('played_daily');
-const ur=localStorage.getItem('used_random');
-const hw=localStorage.getItem('hanoi_won');
-const st=+(localStorage.getItem('streak_count')||0);
-let ch=false;for(let i=0;i<localStorage.length;i++){if(localStorage.key(i).indexOf('chal_')===0){ch=true;break;}}
-const mm=localStorage.getItem('mastermind_won');
-const pg=localStorage.getItem('pong_won');
-const conds={a1:v>=1,a2:v>=5,a3:!!lo,a4:si>=5,a5:c4>=1,a6:!!lg&&lg!=='en',a7:th==='dark'||th==='green',a8:!!ee,a9:!!pd,a10:!!ur,a11:!!hw,a12:st>=3,a13:ch,a14:!!mm,a15:!!pg};
+function has(k){try{return !!localStorage.getItem(k)}catch(e){return false}}
+function num(k){try{return +(localStorage.getItem(k)||0)}catch(e){return 0}}
+let ch=false;try{for(let i=0;i<localStorage.length;i++){if(localStorage.key(i).indexOf('chal_')===0){ch=true;break}}}catch(e){}
+const v=num('visits'),si=num('best_simon'),c4=num('stats_c4_wins'),st=num('streak_count');
+const th=(function(){try{return localStorage.getItem('theme')}catch(e){return null}})();
+const lg=(function(){try{return localStorage.getItem('language')}catch(e){return null}})();
+const conds={a1:v>=1,a2:v>=5,a3:has('best_lightsout'),a4:si>=5,a5:c4>=1,a6:!!lg&&lg!=='en',a7:th==='dark'||th==='green',a8:has('egg_found'),a9:has('played_daily'),a10:has('used_random'),a11:has('hanoi_won'),a12:st>=3,a13:ch,a14:has('mastermind_won'),a15:has('pong_won'),a16:has('konami_found')};
 const list=document.getElementById('list');
-['a1','a2','a3','a4','a5','a6','a7','a8','a9','a10','a11','a12','a13','a14','a15'].forEach(function(k){
+['a1','a2','a3','a4','a5','a6','a7','a8','a9','a10','a11','a12','a13','a14','a15','a16'].forEach(function(k){
 const d=document.createElement('div');
 d.className='ach '+(conds[k]?'ok':'no');
 d.innerHTML='<b>'+(conds[k]?'✓':'✗')+' '+L[lang][k][0]+'</b><span>'+L[lang][k][1]+'</span>';
