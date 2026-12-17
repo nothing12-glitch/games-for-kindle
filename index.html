@@ -246,6 +246,7 @@ const allGames=[
 {url:"modern/mastermind.html",name:{en:"Mastermind",uk:"Mastermind",de:"Mastermind",pl:"Mastermind"}},
 {url:"modern/pong.html",name:{en:"Pong",uk:"Понг",de:"Pong",pl:"Pong"}},
 {url:"modern/bowling.html",name:{en:"Bowling",uk:"Боулінг",de:"Bowling",pl:"Kręgle"}},
+{url:"modern/whack.html",name:{en:"Whack-a-Mole",uk:"Whack-a-Mole",de:"Whack-a-Mole",pl:"Whack-a-Mole"}},
 {url:"modern/solitaire.html",name:{en:"Solitaire Golf",uk:"Пасьянс Golf",de:"Solitaire Golf",pl:"Pasjans Golf"}},
 {url:"modern/wordle.html",name:{en:"Word Guess",uk:"Вгадай слово",de:"Wort-Raten",pl:"Zgadnij słowo"}},
 {url:"classic/lighthouse.html",name:{en:"Lighthouse Mystery",uk:"Таємниця маяка",de:"Leuchtturm-Mystery",pl:"Tajemnica latarni"}},
@@ -277,6 +278,8 @@ function randomGame(){storage.setItem('used_random','1');location.href=allGames[
 function updateStreak(){const ds=todayStr();const y=new Date(Date.now()-86400000).toISOString().slice(0,10);let last=storage.getItem('streak_last');let count=+(storage.getItem('streak_count')||0);let best=+(storage.getItem('streak_best')||0);if(last!==ds){count=(last===y)?count+1:1;storage.setItem('streak_last',ds);storage.setItem('streak_count',''+count);if(count>best){best=count;storage.setItem('streak_best',''+best)}}const t=translations[currentLang];document.getElementById('streak-line').textContent=t.streak+' '+count+' '+t.days+' ('+t.best+': '+best+')'}
 function updateChallenge(){const t=translations[currentLang];const c=challenges[Math.floor(Date.now()/86400000)%challenges.length];document.getElementById('chal-title').textContent=t.chalTitle;document.getElementById('chal-text').textContent=c[currentLang]||c.en;document.getElementById('chal-play').href=c.url;document.getElementById('chal-play').textContent=t.chalPlay;const done=storage.getItem('chal_'+todayStr());const mk=document.getElementById('chal-mark');mk.disabled=!!done;mk.textContent=done?t.chalDone:t.chalMark}
 function markChallenge(){storage.setItem('chal_'+todayStr(),'1');updateChallenge();showToast(translations[currentLang].chalOk)}
+function renderVisitCounter(){const v=parseInt(storage.getItem('visits')||'0',10);const t=translations[currentLang];document.getElementById('visit-counter').textContent=t.visitCounter+' '+v+' '+(v===1?t.visitCounterTimes:t.visitCounterTimesPlural)}
+function bumpVisitCounter(){const v=parseInt(storage.getItem('visits')||'0',10)+1;storage.setItem('visits',v);renderVisitCounter()}
 function changeLanguage(lang){const old=currentLang;currentLang=lang;const t=translations[lang];
 document.getElementById('title').textContent=t.title;
 document.getElementById('subtitle').textContent=t.subtitle;
@@ -300,7 +303,7 @@ document.getElementById('easter-btn').textContent=t.easterBtn;
 document.getElementById('konami-title').textContent=t.konamiTitle;
 document.getElementById('konami-text').textContent=t.konamiText;
 document.getElementById('konami-btn').textContent=t.konamiBtn;
-updateRiddleButton();loadDailyRiddle();updateDaily();updateStreak();updateChallenge();updateVisitCounter();
+updateRiddleButton();loadDailyRiddle();updateDaily();updateStreak();updateChallenge();renderVisitCounter();
 document.getElementById('quote-text').textContent=quotes[Math.floor(Date.now()/86400000)%quotes.length][lang];
 document.getElementById('lang-en').selected=(lang==='en');
 document.getElementById('lang-uk').selected=(lang==='uk');
@@ -309,12 +312,12 @@ document.getElementById('lang-pl').selected=(lang==='pl');
 storage.setItem('language',lang);
 if(!initialLoad&&old!==lang)showToast(t.toastLanguage+' '+lang.toUpperCase());
 }
-function changeTheme(theme){document.body.classList.remove('dark-theme','sepia-theme','green-theme');if(theme!=='light')document.body.classList.add(theme+'-theme');storage.setItem('theme',theme);const t=translations[currentLang].themes;document.getElementById('theme-light').textContent=t.light;document.getElementById('theme-dark').textContent=t.dark;document.getElementById('theme-sepia').textContent=t.sepia;document.getElementById('theme-green').textContent=t.green;if(!initialLoad)showToast(translations[currentLang].toastTheme+' '+t[theme])}
+function applyTheme(theme){document.body.classList.remove('dark-theme','sepia-theme','green-theme');if(theme!=='light')document.body.classList.add(theme+'-theme');const t=translations[currentLang].themes;document.getElementById('theme-light').textContent=t.light;document.getElementById('theme-dark').textContent=t.dark;document.getElementById('theme-sepia').textContent=t.sepia;document.getElementById('theme-green').textContent=t.green;document.getElementById('theme-select').value=theme;}
+function changeTheme(theme){applyTheme(theme);storage.setItem('theme',theme);if(!initialLoad)showToast(translations[currentLang].toastTheme+' '+translations[currentLang].themes[theme]);}
 function toggleLargeFont(){const on=document.body.classList.toggle('large-font');document.getElementById('large-font-btn').classList.toggle('active',on);storage.setItem('largeFont',on?'on':'off');showToast(on?translations[currentLang].toastLargeFontOn:translations[currentLang].toastLargeFontOff)}
 function toggleRiddle(){document.getElementById('riddle-answer').classList.toggle('show');updateRiddleButton()}
 function updateRiddleButton(){const on=document.getElementById('riddle-answer').classList.contains('show');document.getElementById('riddle-btn').textContent=on?translations[currentLang].riddleBtnHide:translations[currentLang].riddleBtnShow}
 function loadDailyRiddle(){const r=dailyRiddles[Math.floor(Date.now()/86400000)%dailyRiddles.length];document.getElementById('riddle-text').textContent=r[currentLang]||r.en;document.getElementById('riddle-answer').textContent=r.answer[currentLang]||r.answer.en}
-function updateVisitCounter(){let v=parseInt(storage.getItem('visits')||'0',10)+1;storage.setItem('visits',v);const t=translations[currentLang];document.getElementById('visit-counter').textContent=t.visitCounter+' '+v+' '+(v===1?t.visitCounterTimes:t.visitCounterTimesPlural)}
 function updateTimeOnSite(){const s=Math.floor((Date.now()-startTime)/1000);const m=Math.floor(s/60);document.getElementById('time-on-site').textContent=translations[currentLang].timeOnSite+' '+(m>0?m+'m ':'')+(s%60)+'s'}
 setInterval(updateTimeOnSite,1000);
 function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}
@@ -325,9 +328,10 @@ const KONAMI=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRigh
 let kIdx=0;
 document.addEventListener('keydown',function(e){
 const k=e.key.length===1?e.key.toLowerCase():e.key;
+if(kIdx>0||k==='ArrowUp'){if(KONAMI.indexOf(e.key)>=0)e.preventDefault();}
 if(k===KONAMI[kIdx]){kIdx++;if(kIdx===KONAMI.length){kIdx=0;triggerKonami();return;}}else{kIdx=(k===KONAMI[0])?1:0;}
 if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
-if(k==='t'){const themes=['light','dark','sepia','green'];const cur=storage.getItem('theme')||'light';const next=themes[(themes.indexOf(cur)+1)%themes.length];changeTheme(next);document.getElementById('theme-select').value=next;}
+if(k==='t'){const themes=['light','dark','sepia','green'];const cur=storage.getItem('theme')||'light';const next=themes[(themes.indexOf(cur)+1)%themes.length];changeTheme(next);}
 else if(k==='l'){const langs=['en','uk','de','pl'];changeLanguage(langs[(langs.indexOf(currentLang)+1)%langs.length]);}
 else if(k==='r'){toggleRiddle();}
 });
@@ -338,15 +342,16 @@ const ws=document.body.scrollTop||document.documentElement.scrollTop;
 const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
 document.getElementById('progress-bar').style.width=(h>0?(ws/h)*100:0)+'%';
 });
-function autoThemeByTime(){const hour=new Date().getHours();if(!storage.getItem('theme')&&(hour>=20||hour<6)){document.body.classList.add('dark-theme');document.getElementById('theme-select').value='dark';storage.setItem('theme','dark')}}
 function init(){
 const savedLang=storage.getItem('language')||'en';
-const savedTheme=storage.getItem('theme')||'light';
+let theme=storage.getItem('theme');
+if(!theme){const hour=new Date().getHours();theme=(hour>=20||hour<6)?'dark':'light';}
 const savedLarge=storage.getItem('largeFont')||'off';
-changeLanguage(savedLang);changeTheme(savedTheme);
-document.getElementById('theme-select').value=savedTheme;
+changeLanguage(savedLang);
+applyTheme(theme);
 if(savedLarge==='on'){document.body.classList.add('large-font');document.getElementById('large-font-btn').classList.add('active')}
-autoThemeByTime();updateTimeOnSite();
+bumpVisitCounter();
+updateTimeOnSite();
 document.getElementById('quote-text').textContent=quotes[Math.floor(Date.now()/86400000)%quotes.length][savedLang];
 initialLoad=false;uiReady=true;
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
