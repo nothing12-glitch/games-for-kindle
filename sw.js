@@ -1,4 +1,4 @@
-const CACHE = 'kindle-games-v3.4';
+const CACHE = 'kindle-games-v3.5';
 
 const CORE = [
   './', 'index.html', 'manifest.json', 'icon.svg',
@@ -34,18 +34,41 @@ self.addEventListener('activate', function(e) {
   e.waitUntil(
     caches.keys().then(function(keys) {
       return Promise.all(keys.filter(function(k) { return k !== CACHE; }).map(function(k) { return caches.delete(k); }));
-    })
+    }).then(function() { return self.clients.claim(); })
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', function(e) {
   if (e.request.method !== 'GET') return;
+  var url = new URL(e.request.url);
+  var sameOrigin = url.origin === self.location.origin;
+  var isHTML = e.request.mode === 'navigate' ||
+    (sameOrigin && (url.pathname.endsWith('.html') || url.pathname.endsWith('/')));
+
+  if (isHTML) {
+    // NETWORK-FIRST: свіжий деплой завжди видно онлайн; офлайн — кеш
+    e.respondWith(
+      fetch(e.request).then(function(resp) {
+        if (resp.ok) {
+          var clone = resp.clone();
+          caches.open(CACHE).then(function(c) { c.put(e.request, clone); });
+        }
+        return resp;
+      }).catch(function() {
+        return caches.match(e.request).then(function(r) {
+          return r || caches.match('index.html');
+        });
+      })
+    );
+    return;
+  }
+
+  // CACHE-FIRST для ассетів
   e.respondWith(
     caches.match(e.request).then(function(r) {
       if (r) return r;
       return fetch(e.request).then(function(resp) {
-        if (resp.ok) {
+        if (resp.ok && sameOrigin) {
           var clone = resp.clone();
           caches.open(CACHE).then(function(c) { c.put(e.request, clone); });
         }
