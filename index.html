@@ -26,71 +26,48 @@ body.large-font{font-size:32px}
 body.large-font h1{font-size:40px}
 body.large-font .version-btn{font-size:32px;padding:30px}
 body.large-font .hint,body.large-font .daily-riddle p{font-size:24px}
-.progress-bar{position:fixed;top:0;left:0;width:0%;height:4px;background:currentColor;z-index:10001;transition:width .1s}
+.progress-bar{position:fixed;top:0;left:0;width:0%;height:4px;background:#000;z-index:10001;transition:width .1s}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);padding:15px 30px;border-radius:8px;background:#000;color:#fff;font-size:18px;font-weight:bold;z-index:10002;opacity:0;transition:transform .3s,opacity .3s;box-shadow:0 4px 12px rgba(0,0,0,.3);pointer-events:none;max-width:90%}
-body.dark-theme .toast{background:#fff;color:#1a1a1a}
-body.sepia-theme .toast{background:#5b4636;color:#f4ecd8}
-body.green-theme .toast{background:#00ff00;color:#001100}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 .confetti{position:fixed;width:10px;height:10px;background:#000;z-index:10003;animation:confettiFall 3s linear forwards;pointer-events:none}
 @keyframes confettiFall{to{transform:translateY(100vh) rotate(720deg);opacity:0}}
-body.dark-theme{color:#fff;background:#1a1a1a}
-body.sepia-theme{color:#5b4636;background:#f4ecd8}
-body.green-theme{color:#00ff00;background:#001100}
 .themed-box{background:#f9f9f9;border:2px solid #000;color:#000}
-body.dark-theme .themed-box{background:#2a2a2a;border-color:#fff;color:#fff}
-body.sepia-theme .themed-box{background:#e8dcc4;border-color:#5b4636;color:#5b4636}
-body.green-theme .themed-box{background:#002200;border-color:#00ff00;color:#00ff00}
-body.dark-theme p,body.sepia-theme p,body.green-theme p{color:inherit;opacity:.9}
 h1{font-size:32px;margin-bottom:10px}
 p{margin-bottom:40px}
-.version-btn{display:block;width:100%;max-width:400px;margin:20px auto;padding:25px;font-size:26px;font-weight:bold;text-decoration:none;text-align:center;box-shadow:4px 4px 0 currentColor;cursor:pointer}
+.version-btn{display:block;width:100%;max-width:400px;margin:20px auto;padding:25px;font-size:26px;font-weight:bold;text-decoration:none;text-align:center;box-shadow:4px 4px 0 #000;cursor:pointer}
 .version-btn:focus,.version-btn:hover{opacity:.8}
-.hint{font-size:16px;margin:40px auto;padding:15px 20px;border-radius:8px;max-width:600px;box-shadow:3px 3px 0 currentColor}
-.daily-riddle{margin:40px auto;padding:25px;border-radius:10px;max-width:600px;box-shadow:4px 4px 0 currentColor;text-align:center}
+.hint{font-size:16px;margin:40px auto;padding:15px 20px;border-radius:8px;max-width:600px;box-shadow:3px 3px 0 #000}
+.daily-riddle{margin:40px auto;padding:25px;border-radius:10px;max-width:600px;box-shadow:4px 4px 0 #000;text-align:center}
 .daily-riddle h3{margin:0 0 15px 0;font-size:22px}
 .daily-riddle p{font-size:20px;margin:15px 0;font-style:italic}
-.show-riddle-btn{padding:12px 25px;font-size:18px;background:transparent;border:2px solid currentColor;color:currentColor;border-radius:5px;cursor:pointer;font-weight:bold;text-decoration:none;display:inline-block}
+.show-riddle-btn{padding:12px 25px;font-size:18px;background:transparent;border:2px solid #000;color:#000;border-radius:5px;cursor:pointer;font-weight:bold;text-decoration:none;display:inline-block}
 .show-riddle-btn:active{opacity:.6}
 .show-riddle-btn:disabled{opacity:.5;cursor:default}
-.riddle-answer{display:none;margin-top:20px;padding:15px;background:rgba(128,128,128,.2);border-left:4px solid currentColor;font-weight:bold;font-size:20px}
+.riddle-answer{display:none;margin-top:20px;padding:15px;background:rgba(128,128,128,.2);border-left:4px solid #000;font-weight:bold;font-size:20px}
 .riddle-answer.show{display:block}
-.language-selector,.theme-selector{position:absolute;top:10px;z-index:1000}
-.language-selector{right:10px}
-.theme-selector{right:130px}
-.language-selector select,.theme-selector select{padding:8px;font-size:14px;border:2px solid currentColor;border-radius:4px;background:transparent;color:currentColor;cursor:pointer;font-family:Georgia,serif}
-.language-selector select option,.theme-selector select option{background:#fff;color:#000}
-.large-font-btn{position:absolute;top:10px;right:250px;z-index:1000;padding:8px 12px;font-size:14px;border:2px solid currentColor;border-radius:4px;background:transparent;color:currentColor;cursor:pointer;font-weight:bold}
+.language-selector{position:absolute;top:10px;right:10px;z-index:1000}
+.language-selector select{padding:8px;font-size:14px;border:2px solid #000;border-radius:4px;background:#fff;color:#000;cursor:pointer;font-family:Georgia,serif}
+.language-selector select option{background:#fff;color:#000}
+.large-font-btn{position:absolute;top:10px;right:130px;z-index:1000;padding:8px 12px;font-size:14px;border:2px solid #000;border-radius:4px;background:#fff;color:#000;cursor:pointer;font-weight:bold}
 .large-font-btn.active{background:#000;color:#fff}
-body.dark-theme .large-font-btn.active{background:#fff;color:#1a1a1a}
-body.sepia-theme .large-font-btn.active{background:#5b4636;color:#f4ecd8}
-body.green-theme .large-font-btn.active{background:#00ff00;color:#001100}
 .scroll-top{position:fixed;bottom:100px;right:20px;width:50px;height:50px;border-radius:50%;background:#000;color:#fff;border:2px solid #000;font-size:24px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:999;box-shadow:3px 3px 0 #666}
-body.dark-theme .scroll-top{background:#fff;color:#1a1a1a;border-color:#fff}
-body.sepia-theme .scroll-top{background:#5b4636;color:#f4ecd8;border-color:#5b4636}
-body.green-theme .scroll-top{background:#00ff00;color:#001100;border-color:#00ff00}
-.footer{margin-top:60px;padding:30px 20px;border-top:2px solid currentColor;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;max-width:1200px;margin-left:auto;margin-right:auto}
+.footer{margin-top:60px;padding:30px 20px;border-top:2px solid #000;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;max-width:1200px;margin-left:auto;margin-right:auto}
 .footer-block{flex:1;min-width:250px;max-width:350px;padding:15px;text-align:left}
-.footer-block h3{margin:0 0 10px 0;font-size:16px;border-bottom:1px solid currentColor;padding-bottom:5px}
+.footer-block h3{margin:0 0 10px 0;font-size:16px;border-bottom:1px solid #000;padding-bottom:5px}
 .footer-block p{margin:8px 0;font-size:13px;line-height:1.4}
 .footer-block a{color:#0066cc;text-decoration:underline;word-break:break-all}
-body.green-theme .footer-block a{color:#00ff00}
-body.sepia-theme .footer-block a{color:#8b4513}
 .footer-center{text-align:center}
 .footer-right{text-align:right;font-style:italic}
 .made-by-link{cursor:pointer;user-select:none}
 .made-by-link:hover{text-decoration:underline}
 .visit-counter{font-weight:bold;font-size:14px;margin-top:10px}
 .time-on-site{font-size:12px;opacity:.7;margin-top:5px}
-.modal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);border:3px solid currentColor;border-radius:10px;padding:30px;max-width:400px;z-index:10000;box-shadow:0 0 20px rgba(0,0,0,.5);text-align:center}
+.modal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);border:3px solid #000;border-radius:10px;padding:30px;max-width:400px;z-index:10000;box-shadow:0 0 20px rgba(0,0,0,.5);text-align:center;background:#fff}
 .modal.show{display:block;animation:popIn .3s ease-out}
 @keyframes popIn{from{transform:translate(-50%,-50%) scale(.5);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 .modal h2{margin:0 0 15px 0;font-size:24px}
 .modal p{margin:10px 0;font-size:16px}
 .modal button{margin-top:15px;padding:10px 20px;font-size:16px;background:#000;color:#fff;border:none;border-radius:5px;cursor:pointer}
-body.dark-theme .modal button{background:#fff;color:#1a1a1a}
-body.sepia-theme .modal button{background:#5b4636;color:#f4ecd8}
-body.green-theme .modal button{background:#00ff00;color:#001100}
 .overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:9999}
 .overlay.show{display:block}
 .konami-hint{font-size:12px;opacity:.5;margin-top:8px;letter-spacing:2px}
@@ -98,23 +75,13 @@ body.green-theme .modal button{background:#00ff00;color:#001100}
 .footer{flex-direction:column;align-items:center}
 .footer-block{max-width:100%;width:100%}
 body{padding:30px 15px}
-.theme-selector{right:120px}
-.large-font-btn{right:240px}
-.language-selector select,.theme-selector select{font-size:12px;padding:6px}
-.large-font-btn{font-size:12px;padding:6px 10px}
+.language-selector select{font-size:12px;padding:6px}
+.large-font-btn{font-size:12px;padding:6px 10px;right:120px}
 }
 </style>
 </head>
 <body>
 <div class="progress-bar" id="progress-bar"></div>
-<div class="theme-selector">
-<select onchange="changeTheme(this.value)" id="theme-select" aria-label="Theme">
-<option value="light" id="theme-light">☀️ Light</option>
-<option value="dark" id="theme-dark">🌙 Dark</option>
-<option value="sepia" id="theme-sepia">📜 Sepia</option>
-<option value="green" id="theme-green">🌿 Green</option>
-</select>
-</div>
 <button class="large-font-btn" onclick="toggleLargeFont()" id="large-font-btn" aria-label="Large font" title="Large font mode">A+</button>
 <div class="language-selector">
 <select onchange="changeLanguage(this.value)" aria-label="Language">
@@ -161,7 +128,7 @@ body{padding:30px 15px}
 </div>
 
 <div class="hint themed-box" id="tip">
-💡 Tip: If games don't work, enable JavaScript in Kindle browser settings. Keyboard shortcuts: T - theme, L - language, R - riddle.
+💡 Tip: If games don't work, enable JavaScript in Kindle browser settings. Keyboard shortcuts: L - language, R - riddle.
 <div class="konami-hint">↑ ↑ ↓ ↓ ← → ← → B A</div>
 </div>
 
@@ -186,13 +153,13 @@ body{padding:30px 15px}
 </div>
 
 <div class="overlay" id="overlay" onclick="hideModals()"></div>
-<div class="modal themed-box" id="easter-egg">
+<div class="modal" id="easter-egg">
 <h2 id="easter-title">🎉 You found the Easter Egg!</h2>
 <p id="easter-text">Thanks for exploring! You're a true Kindle enthusiast.</p>
 <p style="font-size:14px;opacity:.8" id="easter-fact">Fun fact: This project has 20+ games and supports 4 languages!</p>
 <button onclick="hideModals()" id="easter-btn">Awesome! 🚀</button>
 </div>
-<div class="modal themed-box" id="konami-modal">
+<div class="modal" id="konami-modal">
 <h2 id="konami-title">🕹️ KONAMI CODE ACCEPTED!</h2>
 <p id="konami-text">30 extra lives granted. You are a true retro gamer - the console spirits salute you.</p>
 <button onclick="hideModals()" id="konami-btn">Insert coin 🪙</button>
@@ -205,10 +172,10 @@ setItem:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},
 removeItem:function(k){try{localStorage.removeItem(k)}catch(e){}}
 };
 const translations={
-en:{title:"Kindle Games",subtitle:"Choose your device version:",oldKindle:"Old Kindle",oldKindleDesc:"(with buttons, no JavaScript)",newKindle:"New Kindle",newKindleDesc:"(touchscreen, with JavaScript)",aboutBtn:"ℹ️ About this project",gotd:"🎯 Game of the Day:",randomBtn:"🎲 Random game",chalTitle:"🏆 Daily Challenge:",chalPlay:"Play",chalMark:"Mark as done",chalDone:"Done ✓",chalOk:"Challenge completed!",tip:"💡 Tip: If games don't work, enable JavaScript in Kindle browser settings. Keyboard shortcuts: T - theme, L - language, R - riddle.",projectTitle:"Project Info:",projectDesc:"This project was created for Kindle enthusiasts. Games optimized for E-Ink displays.",projectContact:"Found a bug or have suggestions? Email:",madeBy:"Made with ❤️ for Kindle lovers",riddleTitle:"🧩 Daily Riddle:",riddleBtnShow:"Show Answer",riddleBtnHide:"Hide Answer",quoteTitle:"Quote of the Day:",easterTitle:"🎉 You found the Easter Egg!",easterText:"Thanks for exploring! You're a true Kindle enthusiast.",easterFact:"Fun fact: This project has 20+ games and supports 4 languages!",easterBtn:"Awesome! 🚀",konamiTitle:"🕹️ KONAMI CODE ACCEPTED!",konamiText:"30 extra lives granted. You are a true retro gamer - the console spirits salute you.",konamiBtn:"Insert coin 🪙",visitCounter:"You've visited this site",visitCounterTimes:"time",visitCounterTimesPlural:"times",streak:"🔥 Streak:",days:"days",best:"best",timeOnSite:"Time on site:",toastTheme:"Theme changed:",toastLanguage:"Language changed:",toastLargeFontOn:"Large font mode: ON",toastLargeFontOff:"Large font mode: OFF",themes:{light:"☀️ Light",dark:"🌙 Dark",sepia:"📜 Sepia",green:"🌿 Green"}},
-uk:{title:"Ігри для Kindle",subtitle:"Оберіть версію пристрою:",oldKindle:"Старий Kindle",oldKindleDesc:"(з кнопками, без JavaScript)",newKindle:"Новий Kindle",newKindleDesc:"(сенсорний, з JavaScript)",aboutBtn:"ℹ️ Про проект",gotd:"🎯 Гра дня:",randomBtn:"🎲 Випадкова гра",chalTitle:"🏆 Щоденний челендж:",chalPlay:"Грати",chalMark:"Позначити виконаним",chalDone:"Виконано ✓",chalOk:"Челендж виконано!",tip:"💡 Порада: Якщо ігри не працюють, увімкніть JavaScript у налаштуваннях браузера Kindle. Клавіші: T - тема, L - мова, R - загадка.",projectTitle:"Про проект:",projectDesc:"Цей проект створено для любителів Kindle. Ігри оптимізовані для E-Ink дисплеїв.",projectContact:"Знайшли помилку або маєте пропозиції? Пишіть:",madeBy:"Створено з ❤️ для любителів Kindle",riddleTitle:"🧩 Щоденна загадка:",riddleBtnShow:"Показати відповідь",riddleBtnHide:"Сховати відповідь",quoteTitle:"Цитата дня:",easterTitle:"🎉 Ви знайшли Easter Egg!",easterText:"Дякуємо за дослідження! Ви справжній фанат Kindle.",easterFact:"Цікавий факт: Цей проект має 20+ ігор та підтримує 4 мови!",easterBtn:"Круто! 🚀",konamiTitle:"🕹️ KONAMI-КОД ПРИЙНЯТО!",konamiText:"Надано 30 додаткових життів. Ти справжній ретро-геймер - консольні духи вітають тебе.",konamiBtn:"Вставити монету 🪙",visitCounter:"Ви відвідали цей сайт",visitCounterTimes:"раз",visitCounterTimesPlural:"разів",streak:"🔥 Стрик:",days:"дн",best:"рекорд",timeOnSite:"Час на сайті:",toastTheme:"Тему змінено:",toastLanguage:"Мову змінено:",toastLargeFontOn:"Режим великий шрифт: УВІМК",toastLargeFontOff:"Режим великий шрифт: ВИМК",themes:{light:"☀️ Світла",dark:"🌙 Темна",sepia:"📜 Сепія",green:"🌿 Зелена"}},
-de:{title:"Kindle Spiele",subtitle:"Wählen Sie Ihre Geräteversion:",oldKindle:"Alter Kindle",oldKindleDesc:"(mit Tasten, kein JavaScript)",newKindle:"Neuer Kindle",newKindleDesc:"(Touchscreen, mit JavaScript)",aboutBtn:"ℹ️ Über dieses Projekt",gotd:"🎯 Spiel des Tages:",randomBtn:"🎲 Zufälliges Spiel",chalTitle:"🏆 Tages-Challenge:",chalPlay:"Spielen",chalMark:"Als erledigt markieren",chalDone:"Erledigt ✓",chalOk:"Challenge geschafft!",tip:"💡 Tipp: Wenn Spiele nicht funktionieren, aktivieren Sie JavaScript in den Kindle-Browsereinstellungen. Tasten: T - Thema, L - Sprache, R - Rätsel.",projectTitle:"Projekt Info:",projectDesc:"Dieses Projekt wurde für Kindle-Liebhaber erstellt. Spiele optimiert für E-Ink-Displays.",projectContact:"Fehler gefunden oder Vorschläge? Email:",madeBy:"Gemacht mit ❤️ für Kindle-Liebhaber",riddleTitle:"🧩 Rätsel des Tages:",riddleBtnShow:"Antwort zeigen",riddleBtnHide:"Antwort verstecken",quoteTitle:"Zitat des Tages:",easterTitle:"🎉 Du hast das Easter Egg gefunden!",easterText:"Danke fürs Erkunden! Du bist ein echter Kindle-Fan.",easterFact:"Fun Fact: Dieses Projekt hat 20+ Spiele und unterstützt 4 Sprachen!",easterBtn:"Cool! 🚀",konamiTitle:"🕹️ KONAMI-CODE AKZEPTIERT!",konamiText:"30 Extra-Leben gewährt. Du bist ein echter Retro-Gamer - die Konsolengeister grüßen dich.",konamiBtn:"Münze einwerfen 🪙",visitCounter:"Du hast diese Seite besucht",visitCounterTimes:"Mal",visitCounterTimesPlural:"Mal",streak:"🔥 Serie:",days:"Tage",best:"Best",timeOnSite:"Zeit auf der Seite:",toastTheme:"Thema geändert:",toastLanguage:"Sprache geändert:",toastLargeFontOn:"Große Schrift: AN",toastLargeFontOff:"Große Schrift: AUS",themes:{light:"☀️ Hell",dark:"🌙 Dunkel",sepia:"📜 Sepia",green:"🌿 Grün"}},
-pl:{title:"Gry Kindle",subtitle:"Wybierz wersję urządzenia:",oldKindle:"Stary Kindle",oldKindleDesc:"(z przyciskami, bez JavaScript)",newKindle:"Nowy Kindle",newKindleDesc:"(dotykowy, z JavaScript)",aboutBtn:"ℹ️ O tym projekcie",gotd:"🎯 Gra dnia:",randomBtn:"🎲 Losowa gra",chalTitle:"🏆 Wyzwanie dnia:",chalPlay:"Graj",chalMark:"Oznacz jako wykonane",chalDone:"Wykonano ✓",chalOk:"Wyzwanie ukończone!",tip:"💡 Wskazówka: Jeśli gry nie działają, włącz JavaScript w ustawieniach przeglądarki Kindle. Klawisze: T - motyw, L - język, R - zagadka.",projectTitle:"Info o projekcie:",projectDesc:"Ten projekt został stworzony dla miłośników Kindle. Gry zoptymalizowane dla wyświetlaczy E-Ink.",projectContact:"Znalazłeś błąd lub masz sugestie? Email:",madeBy:"Stworzone z ❤️ dla miłośników Kindle",riddleTitle:"🧩 Zagadka dnia:",riddleBtnShow:"Pokaż odpowiedź",riddleBtnHide:"Ukryj odpowiedź",quoteTitle:"Cytat dnia:",easterTitle:"🎉 Znalazłeś Easter Egg!",easterText:"Dzięki za eksplorację! Jesteś prawdziwym fanem Kindle.",easterFact:"Ciekawostka: Ten projekt ma 20+ gier i obsługuje 4 języki!",easterBtn:"Super! 🚀",konamiTitle:"🕹️ KOD KONAMI PRZYJĘTY!",konamiText:"Przyznano 30 dodatkowych żyć. Jesteś prawdziwym retro-graczem - duchy konsol cię salutują.",konamiBtn:"Wrzuć monetę 🪙",visitCounter:"Odwiedziłeś tę stronę",visitCounterTimes:"raz",visitCounterTimesPlural:"razy",streak:"🔥 Seria:",days:"dni",best:"rekord",timeOnSite:"Czas na stronie:",toastTheme:"Zmieniono motyw:",toastLanguage:"Zmieniono język:",toastLargeFontOn:"Duża czcionka: WŁ",toastLargeFontOff:"Duża czcionka: WYŁ",themes:{light:"☀️ Jasny",dark:"🌙 Ciemny",sepia:"📜 Sepia",green:"🌿 Zielony"}}
+en:{title:"Kindle Games",subtitle:"Choose your device version:",oldKindle:"Old Kindle",oldKindleDesc:"(with buttons, no JavaScript)",newKindle:"New Kindle",newKindleDesc:"(touchscreen, with JavaScript)",aboutBtn:"ℹ️ About this project",gotd:"🎯 Game of the Day:",randomBtn:"🎲 Random game",chalTitle:"🏆 Daily Challenge:",chalPlay:"Play",chalMark:"Mark as done",chalDone:"Done ✓",chalOk:"Challenge completed!",tip:"💡 Tip: If games don't work, enable JavaScript in Kindle browser settings. Keyboard shortcuts: L - language, R - riddle.",projectTitle:"Project Info:",projectDesc:"This project was created for Kindle enthusiasts. Games optimized for E-Ink displays.",projectContact:"Found a bug or have suggestions? Email:",madeBy:"Made with ❤️ for Kindle lovers",riddleTitle:"🧩 Daily Riddle:",riddleBtnShow:"Show Answer",riddleBtnHide:"Hide Answer",quoteTitle:"Quote of the Day:",easterTitle:"🎉 You found the Easter Egg!",easterText:"Thanks for exploring! You're a true Kindle enthusiast.",easterFact:"Fun fact: This project has 20+ games and supports 4 languages!",easterBtn:"Awesome! 🚀",konamiTitle:"🕹️ KONAMI CODE ACCEPTED!",konamiText:"30 extra lives granted. You are a true retro gamer - the console spirits salute you.",konamiBtn:"Insert coin 🪙",visitCounter:"You've visited this site",visitCounterTimes:"time",visitCounterTimesPlural:"times",streak:"🔥 Streak:",days:"days",best:"best",timeOnSite:"Time on site:",toastLanguage:"Language changed:",toastLargeFontOn:"Large font mode: ON",toastLargeFontOff:"Large font mode: OFF"},
+uk:{title:"Ігри для Kindle",subtitle:"Оберіть версію пристрою:",oldKindle:"Старий Kindle",oldKindleDesc:"(з кнопками, без JavaScript)",newKindle:"Новий Kindle",newKindleDesc:"(сенсорний, з JavaScript)",aboutBtn:"ℹ️ Про проект",gotd:"🎯 Гра дня:",randomBtn:"🎲 Випадкова гра",chalTitle:"🏆 Щоденний челендж:",chalPlay:"Грати",chalMark:"Позначити виконаним",chalDone:"Виконано ✓",chalOk:"Челендж виконано!",tip:"💡 Порада: Якщо ігри не працюють, увімкніть JavaScript у налаштуваннях браузера Kindle. Клавіші: L - мова, R - загадка.",projectTitle:"Про проект:",projectDesc:"Цей проект створено для любителів Kindle. Ігри оптимізовані для E-Ink дисплеїв.",projectContact:"Знайшли помилку або маєте пропозиції? Пишіть:",madeBy:"Створено з ❤️ для любителів Kindle",riddleTitle:"🧩 Щоденна загадка:",riddleBtnShow:"Показати відповідь",riddleBtnHide:"Сховати відповідь",quoteTitle:"Цитата дня:",easterTitle:"🎉 Ви знайшли Easter Egg!",easterText:"Дякуємо за дослідження! Ви справжній фанат Kindle.",easterFact:"Цікавий факт: Цей проект має 20+ ігор та підтримує 4 мови!",easterBtn:"Круто! 🚀",konamiTitle:"🕹️ KONAMI-КОД ПРИЙНЯТО!",konamiText:"Надано 30 додаткових життів. Ти справжній ретро-геймер - консольні духи вітають тебе.",konamiBtn:"Вставити монету 🪙",visitCounter:"Ви відвідали цей сайт",visitCounterTimes:"раз",visitCounterTimesPlural:"разів",streak:"🔥 Стрик:",days:"дн",best:"рекорд",timeOnSite:"Час на сайті:",toastLanguage:"Мову змінено:",toastLargeFontOn:"Режим великий шрифт: УВІМК",toastLargeFontOff:"Режим великий шрифт: ВИМК"},
+de:{title:"Kindle Spiele",subtitle:"Wählen Sie Ihre Geräteversion:",oldKindle:"Alter Kindle",oldKindleDesc:"(mit Tasten, kein JavaScript)",newKindle:"Neuer Kindle",newKindleDesc:"(Touchscreen, mit JavaScript)",aboutBtn:"ℹ️ Über dieses Projekt",gotd:"🎯 Spiel des Tages:",randomBtn:"🎲 Zufälliges Spiel",chalTitle:"🏆 Tages-Challenge:",chalPlay:"Spielen",chalMark:"Als erledigt markieren",chalDone:"Erledigt ✓",chalOk:"Challenge geschafft!",tip:"💡 Tipp: Wenn Spiele nicht funktionieren, aktivieren Sie JavaScript in den Kindle-Browsereinstellungen. Tasten: L - Sprache, R - Rätsel.",projectTitle:"Projekt Info:",projectDesc:"Dieses Projekt wurde für Kindle-Liebhaber erstellt. Spiele optimiert für E-Ink-Displays.",projectContact:"Fehler gefunden oder Vorschläge? Email:",madeBy:"Gemacht mit ❤️ für Kindle-Liebhaber",riddleTitle:"🧩 Rätsel des Tages:",riddleBtnShow:"Antwort zeigen",riddleBtnHide:"Antwort verstecken",quoteTitle:"Zitat des Tages:",easterTitle:"🎉 Du hast das Easter Egg gefunden!",easterText:"Danke fürs Erkunden! Du bist ein echter Kindle-Fan.",easterFact:"Fun Fact: Dieses Projekt hat 20+ Spiele und unterstützt 4 Sprachen!",easterBtn:"Cool! 🚀",konamiTitle:"🕹️ KONAMI-CODE AKZEPTIERT!",konamiText:"30 Extra-Leben gewährt. Du bist ein echter Retro-Gamer - die Konsolengeister grüßen dich.",konamiBtn:"Münze einwerfen 🪙",visitCounter:"Du hast diese Seite besucht",visitCounterTimes:"Mal",visitCounterTimesPlural:"Mal",streak:"🔥 Serie:",days:"Tage",best:"Best",timeOnSite:"Zeit auf der Seite:",toastLanguage:"Sprache geändert:",toastLargeFontOn:"Große Schrift: AN",toastLargeFontOff:"Große Schrift: AUS"},
+pl:{title:"Gry Kindle",subtitle:"Wybierz wersję urządzenia:",oldKindle:"Stary Kindle",oldKindleDesc:"(z przyciskami, bez JavaScript)",newKindle:"Nowy Kindle",newKindleDesc:"(dotykowy, z JavaScript)",aboutBtn:"ℹ️ O tym projekcie",gotd:"🎯 Gra dnia:",randomBtn:"🎲 Losowa gra",chalTitle:"🏆 Wyzwanie dnia:",chalPlay:"Graj",chalMark:"Oznacz jako wykonane",chalDone:"Wykonano ✓",chalOk:"Wyzwanie ukończone!",tip:"💡 Wskazówka: Jeśli gry nie działają, włącz JavaScript w ustawieniach przeglądarki Kindle. Klawisze: L - język, R - zagadka.",projectTitle:"Info o projekcie:",projectDesc:"Ten projekt został stworzony dla miłośników Kindle. Gry zoptymalizowane dla wyświetlaczy E-Ink.",projectContact:"Znalazłeś błąd lub masz sugestie? Email:",madeBy:"Stworzone z ❤️ dla miłośników Kindle",riddleTitle:"🧩 Zagadka dnia:",riddleBtnShow:"Pokaż odpowiedź",riddleBtnHide:"Ukryj odpowiedź",quoteTitle:"Cytat dnia:",easterTitle:"🎉 Znalazłeś Easter Egg!",easterText:"Dzięki za eksplorację! Jesteś prawdziwym fanem Kindle.",easterFact:"Ciekawostka: Ten projekt ma 20+ gier i obsługuje 4 języki!",easterBtn:"Super! 🚀",konamiTitle:"🕹️ KOD KONAMI PRZYJĘTY!",konamiText:"Przyznano 30 dodatkowych żyć. Jesteś prawdziwym retro-graczem - duchy konsol cię salutują.",konamiBtn:"Wrzuć monetę 🪙",visitCounter:"Odwiedziłeś tę stronę",visitCounterTimes:"raz",visitCounterTimesPlural:"razy",streak:"🔥 Seria:",days:"dni",best:"rekord",timeOnSite:"Czas na stronie:",toastLanguage:"Zmieniono język:",toastLargeFontOn:"Duża czcionka: WŁ",toastLargeFontOff:"Duża czcionka: WYŁ"}
 };
 const quotes=[
 {en:'"Java is to JavaScript what car is to Carpet." - Chris Heilmann',uk:'"Java відноситься до JavaScript як килим до автомобіля." - Chris Heilmann',de:'"Java ist zu JavaScript, was Teppich zu Auto ist." - Chris Heilmann',pl:'"Java ma się do JavaScript jak dywan do samochodu." - Chris Heilmann'},
@@ -312,8 +279,6 @@ document.getElementById('lang-pl').selected=(lang==='pl');
 storage.setItem('language',lang);
 if(!initialLoad&&old!==lang)showToast(t.toastLanguage+' '+lang.toUpperCase());
 }
-function applyTheme(theme){document.body.classList.remove('dark-theme','sepia-theme','green-theme');if(theme!=='light')document.body.classList.add(theme+'-theme');const t=translations[currentLang].themes;document.getElementById('theme-light').textContent=t.light;document.getElementById('theme-dark').textContent=t.dark;document.getElementById('theme-sepia').textContent=t.sepia;document.getElementById('theme-green').textContent=t.green;document.getElementById('theme-select').value=theme;}
-function changeTheme(theme){applyTheme(theme);storage.setItem('theme',theme);if(!initialLoad)showToast(translations[currentLang].toastTheme+' '+translations[currentLang].themes[theme]);}
 function toggleLargeFont(){const on=document.body.classList.toggle('large-font');document.getElementById('large-font-btn').classList.toggle('active',on);storage.setItem('largeFont',on?'on':'off');showToast(on?translations[currentLang].toastLargeFontOn:translations[currentLang].toastLargeFontOff)}
 function toggleRiddle(){document.getElementById('riddle-answer').classList.toggle('show');updateRiddleButton()}
 function updateRiddleButton(){const on=document.getElementById('riddle-answer').classList.contains('show');document.getElementById('riddle-btn').textContent=on?translations[currentLang].riddleBtnHide:translations[currentLang].riddleBtnShow}
@@ -331,8 +296,7 @@ const k=e.key.length===1?e.key.toLowerCase():e.key;
 if(kIdx>0||k==='ArrowUp'){if(KONAMI.indexOf(e.key)>=0)e.preventDefault();}
 if(k===KONAMI[kIdx]){kIdx++;if(kIdx===KONAMI.length){kIdx=0;triggerKonami();return;}}else{kIdx=(k===KONAMI[0])?1:0;}
 if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
-if(k==='t'){const themes=['light','dark','sepia','green'];const cur=storage.getItem('theme')||'light';const next=themes[(themes.indexOf(cur)+1)%themes.length];changeTheme(next);}
-else if(k==='l'){const langs=['en','uk','de','pl'];changeLanguage(langs[(langs.indexOf(currentLang)+1)%langs.length]);}
+if(k==='l'){const langs=['en','uk','de','pl'];changeLanguage(langs[(langs.indexOf(currentLang)+1)%langs.length]);}
 else if(k==='r'){toggleRiddle();}
 });
 window.addEventListener('scroll',function(){
@@ -344,11 +308,9 @@ document.getElementById('progress-bar').style.width=(h>0?(ws/h)*100:0)+'%';
 });
 function init(){
 const savedLang=storage.getItem('language')||'en';
-let theme=storage.getItem('theme');
-if(!theme){const hour=new Date().getHours();theme=(hour>=20||hour<6)?'dark':'light';}
 const savedLarge=storage.getItem('largeFont')||'off';
+storage.removeItem('theme');
 changeLanguage(savedLang);
-applyTheme(theme);
 if(savedLarge==='on'){document.body.classList.add('large-font');document.getElementById('large-font-btn').classList.add('active')}
 bumpVisitCounter();
 updateTimeOnSite();
