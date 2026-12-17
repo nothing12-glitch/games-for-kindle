@@ -3,181 +3,308 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kindle Games - Free Browser Games for E-Ink Readers</title>
-<meta name="description" content="Free browser games optimized for Amazon Kindle - Sudoku, Chess, Text Quests and more! Works on Old and New Kindle.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<title>Kindle Games — Free Browser Games for E-Ink Readers</title>
+<meta name="description" content="Free browser games optimized for Amazon Kindle e-ink readers: puzzles, quests, arcade. Four languages, offline mode, no install.">
 <meta name="keywords" content="kindle, games, sudoku, chess, browser games, e-ink, text quests">
 <meta name="author" content="nothing12-glitch">
-<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://nothing12-glitch.github.io/games-for-kindle/">
-<meta property="og:title" content="Kindle Games 📚">
-<meta property="og:description" content="Free browser games for Kindle - 20+ games, 4 languages, works on all Kindle models!">
+<meta property="og:title" content="Kindle Games">
+<meta property="og:description" content="Free browser games for Kindle — 20+ games, 4 languages, works on all Kindle models.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nothing12-glitch.github.io/games-for-kindle/">
 <meta property="og:site_name" content="Kindle Games">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Kindle Games 📚">
-<meta name="twitter:description" content="20+ free browser games for Amazon Kindle - puzzles, quests, arcade. 4 languages, offline mode.">
+<meta name="twitter:title" content="Kindle Games">
+<meta name="twitter:description" content="20+ free browser games for Amazon Kindle — puzzles, quests, arcade. 4 languages, offline mode.">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='white'/><rect x='14' y='10' width='72' height='80' fill='none' stroke='black' stroke-width='8'/><line x1='50' y1='10' x2='50' y2='90' stroke='black' stroke-width='6'/></svg>">
 <style>
-*{box-sizing:border-box;transition:background-color .3s,color .3s}
-body{font-family:Georgia,serif;font-size:24px;line-height:1.5;color:#000;background:#fff;margin:0;padding:30px 20px;text-align:center;min-height:100vh}
-body.large-font{font-size:32px}
-body.large-font h1{font-size:40px}
-body.large-font .version-btn{font-size:32px;padding:30px}
-body.large-font .hint,body.large-font .daily-riddle p{font-size:24px}
-.progress-bar{position:fixed;top:0;left:0;width:0%;height:4px;background:#000;z-index:10001;transition:width .1s}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);padding:15px 30px;border-radius:8px;background:#000;color:#fff;font-size:18px;font-weight:bold;z-index:10002;opacity:0;transition:transform .3s,opacity .3s;box-shadow:0 4px 12px rgba(0,0,0,.3);pointer-events:none;max-width:90%}
-.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
-.confetti{position:fixed;width:10px;height:10px;background:#000;z-index:10003;animation:confettiFall 3s linear forwards;pointer-events:none}
-@keyframes confettiFall{to{transform:translateY(100vh) rotate(720deg);opacity:0}}
-.themed-box{background:#f9f9f9;border:2px solid #000;color:#000}
-h1{font-size:32px;margin-bottom:10px}
-p{margin-bottom:40px}
-.version-btn{display:block;width:100%;max-width:400px;margin:20px auto;padding:25px;font-size:26px;font-weight:bold;text-decoration:none;text-align:center;box-shadow:4px 4px 0 #000;cursor:pointer}
-.version-btn:focus,.version-btn:hover{opacity:.8}
-.hint{font-size:16px;margin:40px auto;padding:15px 20px;border-radius:8px;max-width:600px;box-shadow:3px 3px 0 #000}
-.daily-riddle{margin:40px auto;padding:25px;border-radius:10px;max-width:600px;box-shadow:4px 4px 0 #000;text-align:center}
-.daily-riddle h3{margin:0 0 15px 0;font-size:22px}
-.daily-riddle p{font-size:20px;margin:15px 0;font-style:italic}
-.show-riddle-btn{padding:12px 25px;font-size:18px;background:transparent;border:2px solid #000;color:#000;border-radius:5px;cursor:pointer;font-weight:bold;text-decoration:none;display:inline-block}
-.show-riddle-btn:active{opacity:.6}
-.show-riddle-btn:disabled{opacity:.5;cursor:default}
-.riddle-answer{display:none;margin-top:20px;padding:15px;background:rgba(128,128,128,.2);border-left:4px solid #000;font-weight:bold;font-size:20px}
-.riddle-answer.show{display:block}
-.language-selector{position:absolute;top:10px;right:10px;z-index:1000}
-.language-selector select{padding:8px;font-size:14px;border:2px solid #000;border-radius:4px;background:#fff;color:#000;cursor:pointer;font-family:Georgia,serif}
-.language-selector select option{background:#fff;color:#000}
-.large-font-btn{position:absolute;top:10px;right:130px;z-index:1000;padding:8px 12px;font-size:14px;border:2px solid #000;border-radius:4px;background:#fff;color:#000;cursor:pointer;font-weight:bold}
-.large-font-btn.active{background:#000;color:#fff}
-.scroll-top{position:fixed;bottom:100px;right:20px;width:50px;height:50px;border-radius:50%;background:#000;color:#fff;border:2px solid #000;font-size:24px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:999;box-shadow:3px 3px 0 #666}
-.footer{margin-top:60px;padding:30px 20px;border-top:2px solid #000;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;max-width:1200px;margin-left:auto;margin-right:auto}
-.footer-block{flex:1;min-width:250px;max-width:350px;padding:15px;text-align:left}
-.footer-block h3{margin:0 0 10px 0;font-size:16px;border-bottom:1px solid #000;padding-bottom:5px}
-.footer-block p{margin:8px 0;font-size:13px;line-height:1.4}
-.footer-block a{color:#0066cc;text-decoration:underline;word-break:break-all}
-.footer-center{text-align:center}
-.footer-right{text-align:right;font-style:italic}
-.made-by-link{cursor:pointer;user-select:none}
-.made-by-link:hover{text-decoration:underline}
-.visit-counter{font-weight:bold;font-size:14px;margin-top:10px}
-.time-on-site{font-size:12px;opacity:.7;margin-top:5px}
-.modal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);border:3px solid #000;border-radius:10px;padding:30px;max-width:400px;z-index:10000;box-shadow:0 0 20px rgba(0,0,0,.5);text-align:center;background:#fff}
-.modal.show{display:block;animation:popIn .3s ease-out}
-@keyframes popIn{from{transform:translate(-50%,-50%) scale(.5);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
-.modal h2{margin:0 0 15px 0;font-size:24px}
-.modal p{margin:10px 0;font-size:16px}
-.modal button{margin-top:15px;padding:10px 20px;font-size:16px;background:#000;color:#fff;border:none;border-radius:5px;cursor:pointer}
-.overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:9999}
+/* ============ E-INK EDITORIAL MONOCHROME ============
+   No transitions, no animations, no smooth scroll:
+   every repaint on e-ink is a full, clean refresh.   */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:22px;line-height:1.55;
+  color:#000;background:#fff;
+  -webkit-text-size-adjust:100%;
+}
+::selection{background:#000;color:#fff}
+/* scrollbar in the artifact's own ink language */
+html{scrollbar-width:thin;scrollbar-color:#000 #fff}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:#fff;border-left:2px solid #000}
+::-webkit-scrollbar-thumb{background:#000;border:3px solid #fff}
+::-webkit-scrollbar-thumb:hover{background:#333}
+
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 60px}
+
+/* ---------- masthead : solid ink band ---------- */
+.masthead{background:#000;color:#fff;border-bottom:3px solid #000}
+.masthead .wrap{padding:20px 18px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand h1{font-size:34px;letter-spacing:.5px;font-weight:700;line-height:1.1}
+.brand .tag{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;opacity:.85}
+.controls{display:flex;gap:10px;align-items:center}
+.controls select,.controls button{
+  font-family:Georgia,serif;font-size:16px;font-weight:700;
+  background:#000;color:#fff;border:2px solid #fff;border-radius:0;
+  padding:9px 12px;cursor:pointer;
+}
+.controls select option{background:#fff;color:#000}
+.controls button.on{background:#fff;color:#000}
+.controls select:focus,.controls button:focus{outline:3px solid #fff;outline-offset:2px}
+.rule{height:1px;background:#000;margin:3px 0 0}
+.rule2{height:3px;background:#000;margin:2px 0 26px}
+
+/* ---------- section kickers ---------- */
+.kicker{display:flex;align-items:center;gap:12px;margin:34px 0 14px;font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+.kicker .no{background:#000;color:#fff;padding:3px 8px;letter-spacing:1px}
+.kicker .line{flex:1;height:2px;background:#000}
+
+/* ---------- device cards ---------- */
+.devices{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{
+  display:block;background:#fff;color:#000;text-decoration:none;
+  border:3px solid #000;box-shadow:7px 7px 0 #000;padding:22px 20px;
+}
+.card:active{transform:translate(4px,4px);box-shadow:3px 3px 0 #000}
+.card .t{font-size:27px;font-weight:700;line-height:1.2}
+.card .d{font-size:15px;margin-top:8px;color:#000;opacity:.75}
+.card .go{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;letter-spacing:2px;border-bottom:2px solid #000;padding-bottom:2px}
+.card.solid{background:#000;color:#fff;box-shadow:7px 7px 0 #888}
+.card.solid .d{opacity:.85}
+.card.solid .go{border-bottom-color:#fff}
+.card.solid:active{box-shadow:3px 3px 0 #888}
+
+/* ---------- daily strip ---------- */
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{border:2px solid #000;background:#fff}
+.panel .head{background:#000;color:#fff;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;padding:8px 12px}
+.panel .body{padding:16px 14px}
+.panel .big{font-size:22px;font-weight:700;line-height:1.3}
+.panel .sub{font-size:15px;opacity:.75;margin-top:6px}
+.btn{
+  display:inline-block;font-family:Georgia,serif;font-size:17px;font-weight:700;
+  background:#fff;color:#000;border:2px solid #000;border-radius:0;
+  padding:11px 18px;cursor:pointer;text-decoration:none;margin-top:12px;
+  box-shadow:4px 4px 0 #000;
+}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.btn.solid{background:#000;color:#fff}
+.btn[disabled]{opacity:.45;cursor:default;box-shadow:none;transform:none}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ---------- riddle ---------- */
+.riddle-q{font-size:22px;font-style:italic;line-height:1.5}
+.riddle-a{display:none;margin-top:14px;border-left:6px solid #000;background:#f2f2f2;padding:12px 14px;font-size:21px;font-weight:700}
+.riddle-a.show{display:block}
+
+/* ---------- tip ---------- */
+.tip{border:2px solid #000;border-left-width:10px;padding:14px 16px;font-size:16px;background:#fff}
+.tip .konami{margin-top:10px;font-size:14px;letter-spacing:4px;opacity:.6;font-weight:700}
+
+/* ---------- footer : solid ink band ---------- */
+footer{background:#000;color:#fff;margin-top:46px;border-top:3px solid #000}
+footer .wrap{padding:26px 18px 30px;display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:26px}
+footer h3{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;border-bottom:1px solid #fff;padding-bottom:6px;margin-bottom:10px}
+footer p{font-size:14px;line-height:1.5;margin-bottom:8px}
+footer a{color:#fff;text-decoration:underline;word-break:break-word}
+footer .center{text-align:center}
+footer .right{text-align:right;font-style:italic}
+footer .count{font-weight:700;font-size:14px}
+footer .dim{opacity:.75;font-size:12px}
+footer .heart{font-style:normal}
+
+/* ---------- floating / overlay ---------- */
+.scrolltop{
+  position:fixed;right:16px;bottom:16px;width:52px;height:52px;
+  background:#000;color:#fff;border:2px solid #fff;box-shadow:0 0 0 2px #000;
+  font-size:24px;font-weight:700;cursor:pointer;display:none;z-index:60;
+}
+.toast{
+  position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
+  background:#000;color:#fff;border:2px solid #fff;box-shadow:0 0 0 2px #000;
+  padding:12px 22px;font-size:16px;font-weight:700;z-index:70;display:none;max-width:92%;
+}
+.toast.show{display:block}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:80}
 .overlay.show{display:block}
-.konami-hint{font-size:12px;opacity:.5;margin-top:8px;letter-spacing:2px}
-@media (max-width:768px){
-.footer{flex-direction:column;align-items:center}
-.footer-block{max-width:100%;width:100%}
-body{padding:30px 15px}
-.language-selector select{font-size:12px;padding:6px}
-.large-font-btn{font-size:12px;padding:6px 10px;right:120px}
+.modal{
+  display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(430px,92vw);background:#fff;color:#000;border:4px solid #000;
+  box-shadow:10px 10px 0 rgba(0,0,0,.5);padding:26px 22px;z-index:90;text-align:center;
+}
+.modal.show{display:block}
+.modal h2{font-size:25px;line-height:1.25;margin-bottom:12px}
+.modal p{font-size:16px;margin-bottom:10px}
+.modal .stamp{display:inline-block;border:3px dashed #000;padding:8px 16px;font-size:18px;font-weight:700;letter-spacing:2px;margin:6px 0 12px}
+.modal .btn{margin-top:4px}
+
+/* ---------- large font ---------- */
+body.large-font{font-size:28px}
+body.large-font .brand h1{font-size:42px}
+body.large-font .card .t{font-size:33px}
+body.large-font .panel .big,body.large-font .riddle-q{font-size:28px}
+body.large-font .riddle-a{font-size:26px}
+body.large-font .tip{font-size:20px}
+body.large-font .btn{font-size:21px}
+body.large-font footer p{font-size:17px}
+
+/* ---------- responsive ---------- */
+@media (max-width:700px){
+  .devices,.strip{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  footer .center,footer .right{text-align:left}
+  .masthead .wrap{flex-direction:column;align-items:flex-start}
+  .brand h1{font-size:29px}
 }
 </style>
 </head>
 <body>
-<div class="progress-bar" id="progress-bar"></div>
-<button class="large-font-btn" onclick="toggleLargeFont()" id="large-font-btn" aria-label="Large font" title="Large font mode">A+</button>
-<div class="language-selector">
-<select onchange="changeLanguage(this.value)" aria-label="Language">
-<option value="en" id="lang-en" selected>English</option>
-<option value="uk" id="lang-uk">Українська</option>
-<option value="de" id="lang-de">Deutsch</option>
-<option value="pl" id="lang-pl">Polski</option>
-</select>
-</div>
-<button class="scroll-top" onclick="scrollToTop()" id="scroll-top" aria-label="Scroll to top">↑</button>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">
+      <h1 id="title">Kindle Games</h1>
+      <span class="tag" id="tagline">E-Ink Arcade</span>
+    </div>
+    <div class="controls">
+      <button id="large-font-btn" onclick="toggleLargeFont()" aria-label="Large font" title="Large font">A+</button>
+      <select id="lang-select" onchange="changeLanguage(this.value)" aria-label="Language">
+        <option value="en" id="lang-en" selected>English</option>
+        <option value="uk" id="lang-uk">Українська</option>
+        <option value="de" id="lang-de">Deutsch</option>
+        <option value="pl" id="lang-pl">Polski</option>
+      </select>
+    </div>
+  </div>
+</header>
+<div class="wrap"><div class="rule"></div><div class="rule2"></div></div>
+
+<main class="wrap">
+
+  <div class="kicker"><span class="no">01</span><span id="k-devices">Choose your device</span><span class="line"></span></div>
+  <p id="subtitle" style="font-size:17px;opacity:.8;margin-bottom:18px">Choose your device version:</p>
+  <div class="devices">
+    <a href="classic/index.html" class="card">
+      <div class="t" id="old-kindle">Old Kindle</div>
+      <div class="d" id="old-kindle-desc">(with buttons, no JavaScript)</div>
+      <span class="go" id="go-old">OPEN &gt;</span>
+    </a>
+    <a href="modern/index.html" class="card solid">
+      <div class="t" id="new-kindle">New Kindle</div>
+      <div class="d" id="new-kindle-desc">(touchscreen, with JavaScript)</div>
+      <span class="go" id="go-new">OPEN &gt;</span>
+    </a>
+  </div>
+  <a href="about.html" class="btn" id="about-btn" style="margin-top:20px">About this project</a>
+
+  <div class="kicker"><span class="no">02</span><span id="k-daily">Today on the shelf</span><span class="line"></span></div>
+  <div class="strip">
+    <div class="panel">
+      <div class="head" id="gotd-label">Game of the Day</div>
+      <div class="body">
+        <div class="big" id="daily-game-name">-</div>
+        <div class="sub" id="gotd-sub">One pick, refreshed every day.</div>
+        <a href="#" class="btn solid" id="daily-game" onclick="markDaily()">Play</a>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="head" id="rand-label">Feeling lucky</div>
+      <div class="body">
+        <div class="big" id="rand-big">Random game</div>
+        <div class="sub" id="rand-sub">Let the shelf decide for you.</div>
+        <button class="btn" id="random-btn" onclick="randomGame()">Shuffle</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:20px">
+    <div class="head" id="chal-title">Daily Challenge</div>
+    <div class="body">
+      <div class="big" id="chal-text">-</div>
+      <div class="btnrow">
+        <a class="btn solid" id="chal-play" href="#">Play</a>
+        <button class="btn" id="chal-mark" onclick="markChallenge()">Mark as done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kicker"><span class="no">03</span><span id="k-riddle">A puzzle for the road</span><span class="line"></span></div>
+  <div class="panel">
+    <div class="head" id="riddle-title">Daily Riddle</div>
+    <div class="body">
+      <div class="riddle-q" id="riddle-text">Loading...</div>
+      <div class="riddle-a" id="riddle-answer"></div>
+      <button class="btn" id="riddle-btn" onclick="toggleRiddle()">Show Answer</button>
+    </div>
+  </div>
+
+  <div class="kicker"><span class="no">04</span><span id="k-note">Before you play</span><span class="line"></span></div>
+  <div class="tip" id="tip">Tip: If games don't work, enable JavaScript in Kindle browser settings. Keyboard shortcuts: L - language, R - riddle.<div class="konami">↑ ↑ ↓ ↓ ← → ← → B A</div></div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3 id="project-title">Project Info</h3>
+      <p id="project-desc">This project was created for Kindle enthusiasts. Games optimized for E-Ink displays.</p>
+      <p id="project-contact">Found a bug or have suggestions? Email: <a href="mailto:workingnothing12.github@gmail.com">workingnothing12.github@gmail.com</a></p>
+    </div>
+    <div class="center">
+      <h3 id="credits-title">Credits</h3>
+      <p class="made-by-link" id="made-by" onclick="showEasterEgg()" style="cursor:pointer">Made with <span class="heart">♥</span> for Kindle lovers</p>
+      <p class="dim" id="clickme">(Click me!)</p>
+      <p class="count" id="visit-counter">You've visited this site 1 time</p>
+      <p class="count" id="streak-line">Streak: 1 days (best: 1)</p>
+      <p class="dim" id="time-on-site">Time on site: 0s</p>
+    </div>
+    <div class="right">
+      <h3 id="quote-title">Quote of the Day</h3>
+      <p id="quote-text">"Java is to JavaScript what car is to Carpet." - Chris Heilmann</p>
+    </div>
+  </div>
+</footer>
+
+<button class="scrolltop" id="scroll-top" onclick="scrollToTop()" aria-label="Scroll to top">↑</button>
 <div class="toast" id="toast"></div>
-
-<h1 id="title">Kindle Games</h1>
-<p id="subtitle">Choose your device version:</p>
-
-<a href="classic/index.html" class="version-btn themed-box">
-<span id="old-kindle">Old Kindle</span><br>
-<span style="font-size:18px;font-weight:normal" id="old-kindle-desc">(with buttons, no JavaScript)</span>
-</a>
-<a href="modern/index.html" class="version-btn themed-box">
-<span id="new-kindle">New Kindle</span><br>
-<span style="font-size:18px;font-weight:normal" id="new-kindle-desc">(touchscreen, with JavaScript)</span>
-</a>
-<a href="about.html" class="version-btn themed-box" style="font-size:20px;padding:15px">
-<span id="about-btn">ℹ️ About this project</span>
-</a>
-<a href="#" class="version-btn themed-box" style="font-size:20px;padding:15px" id="daily-game" onclick="markDaily()">
-<span id="gotd-label">🎯 Game of the Day:</span> <span id="daily-game-name">-</span>
-</a>
-<button class="version-btn themed-box" style="font-size:20px;padding:15px" onclick="randomGame()" id="random-btn">🎲 Random game</button>
-
-<div class="daily-riddle themed-box">
-<h3 id="chal-title">🏆 Daily Challenge:</h3>
-<p id="chal-text">-</p>
-<a class="show-riddle-btn" id="chal-play" href="#">Play</a>
-<button class="show-riddle-btn" id="chal-mark" onclick="markChallenge()">Mark as done</button>
-</div>
-
-<div class="daily-riddle themed-box" id="daily-riddle">
-<h3 id="riddle-title">🧩 Daily Riddle:</h3>
-<p id="riddle-text">Loading...</p>
-<button class="show-riddle-btn" onclick="toggleRiddle()" id="riddle-btn">Show Answer</button>
-<div class="riddle-answer" id="riddle-answer"></div>
-</div>
-
-<div class="hint themed-box" id="tip">
-💡 Tip: If games don't work, enable JavaScript in Kindle browser settings. Keyboard shortcuts: L - language, R - riddle.
-<div class="konami-hint">↑ ↑ ↓ ↓ ← → ← → B A</div>
-</div>
-
-<div class="footer">
-<div class="footer-block themed-box">
-<h3 id="project-title">Project Info:</h3>
-<p id="project-desc">This project was created for Kindle enthusiasts. Games optimized for E-Ink displays.</p>
-<p id="project-contact">Found a bug or have suggestions? Email: <a href="mailto:workingnothing12.github@gmail.com">workingnothing12.github@gmail.com</a></p>
-</div>
-<div class="footer-block themed-box footer-center">
-<h3>Credits:</h3>
-<p class="made-by-link" id="made-by" onclick="showEasterEgg()">Made with ❤️ for Kindle lovers</p>
-<p style="font-size:11px;opacity:.7;margin-top:10px">(Click me! 😉)</p>
-<p class="visit-counter" id="visit-counter">You've visited this site 1 time</p>
-<p class="visit-counter" id="streak-line">🔥 Streak: 1 days (best: 1)</p>
-<p class="time-on-site" id="time-on-site">Time on site: 0s</p>
-</div>
-<div class="footer-block themed-box footer-right">
-<h3 id="quote-title">Quote of the Day:</h3>
-<p id="quote-text">"Java is to JavaScript what car is to Carpet." - Chris Heilmann</p>
-</div>
-</div>
-
 <div class="overlay" id="overlay" onclick="hideModals()"></div>
+
 <div class="modal" id="easter-egg">
-<h2 id="easter-title">🎉 You found the Easter Egg!</h2>
-<p id="easter-text">Thanks for exploring! You're a true Kindle enthusiast.</p>
-<p style="font-size:14px;opacity:.8" id="easter-fact">Fun fact: This project has 20+ games and supports 4 languages!</p>
-<button onclick="hideModals()" id="easter-btn">Awesome! 🚀</button>
+  <h2 id="easter-title">You found the Easter Egg!</h2>
+  <div class="stamp">* * *</div>
+  <p id="easter-text">Thanks for exploring! You're a true Kindle enthusiast.</p>
+  <p id="easter-fact" style="opacity:.75;font-size:14px">Fun fact: This project has 20+ games and supports 4 languages!</p>
+  <button class="btn solid" onclick="hideModals()" id="easter-btn">Awesome!</button>
 </div>
+
 <div class="modal" id="konami-modal">
-<h2 id="konami-title">🕹️ KONAMI CODE ACCEPTED!</h2>
-<p id="konami-text">30 extra lives granted. You are a true retro gamer - the console spirits salute you.</p>
-<button onclick="hideModals()" id="konami-btn">Insert coin 🪙</button>
+  <h2 id="konami-title">KONAMI CODE ACCEPTED!</h2>
+  <div class="stamp">+30 LIVES</div>
+  <p id="konami-text">30 extra lives granted. You are a true retro gamer - the console spirits salute you.</p>
+  <button class="btn solid" onclick="hideModals()" id="konami-btn">Insert coin</button>
 </div>
 
 <script>
-const storage={
-getItem:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
-setItem:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},
-removeItem:function(k){try{localStorage.removeItem(k)}catch(e){}}
+/* E-Ink safe: no timers driving repaints except the 1s clock text,
+   no transitions, no animations, instant scrolling. */
+var storage={
+  getItem:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  setItem:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+  removeItem:function(k){try{localStorage.removeItem(k)}catch(e){}}
 };
-const translations={
-en:{title:"Kindle Games",subtitle:"Choose your device version:",oldKindle:"Old Kindle",oldKindleDesc:"(with buttons, no JavaScript)",newKindle:"New Kindle",newKindleDesc:"(touchscreen, with JavaScript)",aboutBtn:"ℹ️ About this project",gotd:"🎯 Game of the Day:",randomBtn:"🎲 Random game",chalTitle:"🏆 Daily Challenge:",chalPlay:"Play",chalMark:"Mark as done",chalDone:"Done ✓",chalOk:"Challenge completed!",tip:"💡 Tip: If games don't work, enable JavaScript in Kindle browser settings. Keyboard shortcuts: L - language, R - riddle.",projectTitle:"Project Info:",projectDesc:"This project was created for Kindle enthusiasts. Games optimized for E-Ink displays.",projectContact:"Found a bug or have suggestions? Email:",madeBy:"Made with ❤️ for Kindle lovers",riddleTitle:"🧩 Daily Riddle:",riddleBtnShow:"Show Answer",riddleBtnHide:"Hide Answer",quoteTitle:"Quote of the Day:",easterTitle:"🎉 You found the Easter Egg!",easterText:"Thanks for exploring! You're a true Kindle enthusiast.",easterFact:"Fun fact: This project has 20+ games and supports 4 languages!",easterBtn:"Awesome! 🚀",konamiTitle:"🕹️ KONAMI CODE ACCEPTED!",konamiText:"30 extra lives granted. You are a true retro gamer - the console spirits salute you.",konamiBtn:"Insert coin 🪙",visitCounter:"You've visited this site",visitCounterTimes:"time",visitCounterTimesPlural:"times",streak:"🔥 Streak:",days:"days",best:"best",timeOnSite:"Time on site:",toastLanguage:"Language changed:",toastLargeFontOn:"Large font mode: ON",toastLargeFontOff:"Large font mode: OFF"},
-uk:{title:"Ігри для Kindle",subtitle:"Оберіть версію пристрою:",oldKindle:"Старий Kindle",oldKindleDesc:"(з кнопками, без JavaScript)",newKindle:"Новий Kindle",newKindleDesc:"(сенсорний, з JavaScript)",aboutBtn:"ℹ️ Про проект",gotd:"🎯 Гра дня:",randomBtn:"🎲 Випадкова гра",chalTitle:"🏆 Щоденний челендж:",chalPlay:"Грати",chalMark:"Позначити виконаним",chalDone:"Виконано ✓",chalOk:"Челендж виконано!",tip:"💡 Порада: Якщо ігри не працюють, увімкніть JavaScript у налаштуваннях браузера Kindle. Клавіші: L - мова, R - загадка.",projectTitle:"Про проект:",projectDesc:"Цей проект створено для любителів Kindle. Ігри оптимізовані для E-Ink дисплеїв.",projectContact:"Знайшли помилку або маєте пропозиції? Пишіть:",madeBy:"Створено з ❤️ для любителів Kindle",riddleTitle:"🧩 Щоденна загадка:",riddleBtnShow:"Показати відповідь",riddleBtnHide:"Сховати відповідь",quoteTitle:"Цитата дня:",easterTitle:"🎉 Ви знайшли Easter Egg!",easterText:"Дякуємо за дослідження! Ви справжній фанат Kindle.",easterFact:"Цікавий факт: Цей проект має 20+ ігор та підтримує 4 мови!",easterBtn:"Круто! 🚀",konamiTitle:"🕹️ KONAMI-КОД ПРИЙНЯТО!",konamiText:"Надано 30 додаткових життів. Ти справжній ретро-геймер - консольні духи вітають тебе.",konamiBtn:"Вставити монету 🪙",visitCounter:"Ви відвідали цей сайт",visitCounterTimes:"раз",visitCounterTimesPlural:"разів",streak:"🔥 Стрик:",days:"дн",best:"рекорд",timeOnSite:"Час на сайті:",toastLanguage:"Мову змінено:",toastLargeFontOn:"Режим великий шрифт: УВІМК",toastLargeFontOff:"Режим великий шрифт: ВИМК"},
-de:{title:"Kindle Spiele",subtitle:"Wählen Sie Ihre Geräteversion:",oldKindle:"Alter Kindle",oldKindleDesc:"(mit Tasten, kein JavaScript)",newKindle:"Neuer Kindle",newKindleDesc:"(Touchscreen, mit JavaScript)",aboutBtn:"ℹ️ Über dieses Projekt",gotd:"🎯 Spiel des Tages:",randomBtn:"🎲 Zufälliges Spiel",chalTitle:"🏆 Tages-Challenge:",chalPlay:"Spielen",chalMark:"Als erledigt markieren",chalDone:"Erledigt ✓",chalOk:"Challenge geschafft!",tip:"💡 Tipp: Wenn Spiele nicht funktionieren, aktivieren Sie JavaScript in den Kindle-Browsereinstellungen. Tasten: L - Sprache, R - Rätsel.",projectTitle:"Projekt Info:",projectDesc:"Dieses Projekt wurde für Kindle-Liebhaber erstellt. Spiele optimiert für E-Ink-Displays.",projectContact:"Fehler gefunden oder Vorschläge? Email:",madeBy:"Gemacht mit ❤️ für Kindle-Liebhaber",riddleTitle:"🧩 Rätsel des Tages:",riddleBtnShow:"Antwort zeigen",riddleBtnHide:"Antwort verstecken",quoteTitle:"Zitat des Tages:",easterTitle:"🎉 Du hast das Easter Egg gefunden!",easterText:"Danke fürs Erkunden! Du bist ein echter Kindle-Fan.",easterFact:"Fun Fact: Dieses Projekt hat 20+ Spiele und unterstützt 4 Sprachen!",easterBtn:"Cool! 🚀",konamiTitle:"🕹️ KONAMI-CODE AKZEPTIERT!",konamiText:"30 Extra-Leben gewährt. Du bist ein echter Retro-Gamer - die Konsolengeister grüßen dich.",konamiBtn:"Münze einwerfen 🪙",visitCounter:"Du hast diese Seite besucht",visitCounterTimes:"Mal",visitCounterTimesPlural:"Mal",streak:"🔥 Serie:",days:"Tage",best:"Best",timeOnSite:"Zeit auf der Seite:",toastLanguage:"Sprache geändert:",toastLargeFontOn:"Große Schrift: AN",toastLargeFontOff:"Große Schrift: AUS"},
-pl:{title:"Gry Kindle",subtitle:"Wybierz wersję urządzenia:",oldKindle:"Stary Kindle",oldKindleDesc:"(z przyciskami, bez JavaScript)",newKindle:"Nowy Kindle",newKindleDesc:"(dotykowy, z JavaScript)",aboutBtn:"ℹ️ O tym projekcie",gotd:"🎯 Gra dnia:",randomBtn:"🎲 Losowa gra",chalTitle:"🏆 Wyzwanie dnia:",chalPlay:"Graj",chalMark:"Oznacz jako wykonane",chalDone:"Wykonano ✓",chalOk:"Wyzwanie ukończone!",tip:"💡 Wskazówka: Jeśli gry nie działają, włącz JavaScript w ustawieniach przeglądarki Kindle. Klawisze: L - język, R - zagadka.",projectTitle:"Info o projekcie:",projectDesc:"Ten projekt został stworzony dla miłośników Kindle. Gry zoptymalizowane dla wyświetlaczy E-Ink.",projectContact:"Znalazłeś błąd lub masz sugestie? Email:",madeBy:"Stworzone z ❤️ dla miłośników Kindle",riddleTitle:"🧩 Zagadka dnia:",riddleBtnShow:"Pokaż odpowiedź",riddleBtnHide:"Ukryj odpowiedź",quoteTitle:"Cytat dnia:",easterTitle:"🎉 Znalazłeś Easter Egg!",easterText:"Dzięki za eksplorację! Jesteś prawdziwym fanem Kindle.",easterFact:"Ciekawostka: Ten projekt ma 20+ gier i obsługuje 4 języki!",easterBtn:"Super! 🚀",konamiTitle:"🕹️ KOD KONAMI PRZYJĘTY!",konamiText:"Przyznano 30 dodatkowych żyć. Jesteś prawdziwym retro-graczem - duchy konsol cię salutują.",konamiBtn:"Wrzuć monetę 🪙",visitCounter:"Odwiedziłeś tę stronę",visitCounterTimes:"raz",visitCounterTimesPlural:"razy",streak:"🔥 Seria:",days:"dni",best:"rekord",timeOnSite:"Czas na stronie:",toastLanguage:"Zmieniono język:",toastLargeFontOn:"Duża czcionka: WŁ",toastLargeFontOff:"Duża czcionka: WYŁ"}
+var translations={
+en:{title:"Kindle Games",tagline:"E-Ink Arcade",subtitle:"Choose your device version:",kDevices:"Choose your device",kDaily:"Today on the shelf",kRiddle:"A puzzle for the road",kNote:"Before you play",oldKindle:"Old Kindle",oldKindleDesc:"(with buttons, no JavaScript)",newKindle:"New Kindle",newKindleDesc:"(touchscreen, with JavaScript)",goOld:"OPEN >",goNew:"OPEN >",aboutBtn:"About this project",gotdLabel:"Game of the Day",gotdSub:"One pick, refreshed every day.",gotdPlay:"Play",randLabel:"Feeling lucky",randBig:"Random game",randSub:"Let the shelf decide for you.",randBtn:"Shuffle",chalTitle:"Daily Challenge",chalPlay:"Play",chalMark:"Mark as done",chalDone:"Done ✓",chalOk:"Challenge completed!",riddleTitle:"Daily Riddle",riddleBtnShow:"Show Answer",riddleBtnHide:"Hide Answer",tip:"Tip: If games don't work, enable JavaScript in Kindle browser settings. Keyboard shortcuts: L - language, R - riddle.",projectTitle:"Project Info",projectDesc:"This project was created for Kindle enthusiasts. Games optimized for E-Ink displays.",projectContact:"Found a bug or have suggestions? Email:",creditsTitle:"Credits",madeBy:"Made with ♥ for Kindle lovers",clickme:"(Click me!)",quoteTitle:"Quote of the Day",easterTitle:"You found the Easter Egg!",easterText:"Thanks for exploring! You're a true Kindle enthusiast.",easterFact:"Fun fact: This project has 20+ games and supports 4 languages!",easterBtn:"Awesome!",konamiTitle:"KONAMI CODE ACCEPTED!",konamiText:"30 extra lives granted. You are a true retro gamer - the console spirits salute you.",konamiBtn:"Insert coin",visitCounter:"You've visited this site",visitOne:"time",visitMany:"times",streak:"Streak:",days:"days",best:"best",timeOnSite:"Time on site:",toastLanguage:"Language changed:",toastLargeOn:"Large font mode: ON",toastLargeOff:"Large font mode: OFF"},
+uk:{title:"Ігри для Kindle",tagline:"E-Ink Аркада",subtitle:"Оберіть версію пристрою:",kDevices:"Оберіть пристрій",kDaily:"Сьогодні на полиці",kRiddle:"Загадка в дорогу",kNote:"Перш ніж грати",oldKindle:"Старий Kindle",oldKindleDesc:"(з кнопками, без JavaScript)",newKindle:"Новий Kindle",newKindleDesc:"(сенсорний, з JavaScript)",goOld:"ВІДКРИТИ >",goNew:"ВІДКРИТИ >",aboutBtn:"Про проект",gotdLabel:"Гра дня",gotdSub:"Одна гра, оновлюється щодня.",gotdPlay:"Грати",randLabel:"На вдачу",randBig:"Випадкова гра",randSub:"Нехай полиця вирішить за тебе.",randBtn:"Перемішати",chalTitle:"Щоденний челендж",chalPlay:"Грати",chalMark:"Позначити виконаним",chalDone:"Виконано ✓",chalOk:"Челендж виконано!",riddleTitle:"Щоденна загадка",riddleBtnShow:"Показати відповідь",riddleBtnHide:"Сховати відповідь",tip:"Порада: Якщо ігри не працюють, увімкніть JavaScript у налаштуваннях браузера Kindle. Клавіші: L - мова, R - загадка.",projectTitle:"Про проект",projectDesc:"Цей проект створено для любителів Kindle. Ігри оптимізовані для E-Ink дисплеїв.",projectContact:"Знайшли помилку або маєте пропозиції? Пишіть:",creditsTitle:"Credits",madeBy:"Створено з ♥ для любителів Kindle",clickme:"(Натисни!)",quoteTitle:"Цитата дня",easterTitle:"Ви знайшли Easter Egg!",easterText:"Дякуємо за дослідження! Ви справжній фанат Kindle.",easterFact:"Цікавий факт: Цей проект має 20+ ігор та підтримує 4 мови!",easterBtn:"Круто!",konamiTitle:"KONAMI-КОД ПРИЙНЯТО!",konamiText:"Надано 30 додаткових життів. Ти справжній ретро-геймер - консольні духи вітають тебе.",konamiBtn:"Вставити монету",visitCounter:"Ви відвідали цей сайт",visitOne:"раз",visitMany:"разів",streak:"Стрик:",days:"дн",best:"рекорд",timeOnSite:"Час на сайті:",toastLanguage:"Мову змінено:",toastLargeOn:"Режим великий шрифт: УВІМК",toastLargeOff:"Режим великий шрифт: ВИМК"},
+de:{title:"Kindle Spiele",tagline:"E-Ink Arcade",subtitle:"Wählen Sie Ihre Geräteversion:",kDevices:"Gerät wählen",kDaily:"Heute im Regal",kRiddle:"Ein Rätsel für unterwegs",kNote:"Vor dem Spielen",oldKindle:"Alter Kindle",oldKindleDesc:"(mit Tasten, kein JavaScript)",newKindle:"Neuer Kindle",newKindleDesc:"(Touchscreen, mit JavaScript)",goOld:"ÖFFNEN >",goNew:"ÖFFNEN >",aboutBtn:"Über dieses Projekt",gotdLabel:"Spiel des Tages",gotdSub:"Eine Auswahl, täglich neu.",gotdPlay:"Spielen",randLabel:"Auf gut Glück",randBig:"Zufälliges Spiel",randSub:"Lass das Regal entscheiden.",randBtn:"Mischen",chalTitle:"Tages-Challenge",chalPlay:"Spielen",chalMark:"Als erledigt markieren",chalDone:"Erledigt ✓",chalOk:"Challenge geschafft!",riddleTitle:"Rätsel des Tages",riddleBtnShow:"Antwort zeigen",riddleBtnHide:"Antwort verstecken",tip:"Tipp: Wenn Spiele nicht funktionieren, aktivieren Sie JavaScript in den Kindle-Browsereinstellungen. Tasten: L - Sprache, R - Rätsel.",projectTitle:"Projekt Info",projectDesc:"Dieses Projekt wurde für Kindle-Liebhaber erstellt. Spiele optimiert für E-Ink-Displays.",projectContact:"Fehler gefunden oder Vorschläge? Email:",creditsTitle:"Credits",madeBy:"Gemacht mit ♥ für Kindle-Liebhaber",clickme:"(Klick mich!)",quoteTitle:"Zitat des Tages",easterTitle:"Du hast das Easter Egg gefunden!",easterText:"Danke fürs Erkunden! Du bist ein echter Kindle-Fan.",easterFact:"Fun Fact: Dieses Projekt hat 20+ Spiele und unterstützt 4 Sprachen!",easterBtn:"Cool!",konamiTitle:"KONAMI-CODE AKZEPTIERT!",konamiText:"30 Extra-Leben gewährt. Du bist ein echter Retro-Gamer - die Konsolengeister grüßen dich.",konamiBtn:"Münze einwerfen",visitCounter:"Du hast diese Seite besucht",visitOne:"Mal",visitMany:"Mal",streak:"Serie:",days:"Tage",best:"Best",timeOnSite:"Zeit auf der Seite:",toastLanguage:"Sprache geändert:",toastLargeOn:"Große Schrift: AN",toastLargeOff:"Große Schrift: AUS"},
+pl:{title:"Gry Kindle",tagline:"E-Ink Arcade",subtitle:"Wybierz wersję urządzenia:",kDevices:"Wybierz urządzenie",kDaily:"Dziś na półce",kRiddle:"Zagadka w drogę",kNote:"Zanim zagrasz",oldKindle:"Stary Kindle",oldKindleDesc:"(z przyciskami, bez JavaScript)",newKindle:"Nowy Kindle",newKindleDesc:"(dotykowy, z JavaScript)",goOld:"OTWÓRZ >",goNew:"OTWÓRZ >",aboutBtn:"O tym projekcie",gotdLabel:"Gra dnia",gotdSub:"Jedna gra, codziennie nowa.",gotdPlay:"Graj",randLabel:"Na szczęście",randBig:"Losowa gra",randSub:"Niech półka zdecyduje.",randBtn:"Losuj",chalTitle:"Wyzwanie dnia",chalPlay:"Graj",chalMark:"Oznacz jako wykonane",chalDone:"Wykonano ✓",chalOk:"Wyzwanie ukończone!",riddleTitle:"Zagadka dnia",riddleBtnShow:"Pokaż odpowiedź",riddleBtnHide:"Ukryj odpowiedź",tip:"Wskazówka: Jeśli gry nie działają, włącz JavaScript w ustawieniach przeglądarki Kindle. Klawisze: L - język, R - zagadka.",projectTitle:"Info o projekcie",projectDesc:"Ten projekt został stworzony dla miłośników Kindle. Gry zoptymalizowane dla wyświetlaczy E-Ink.",projectContact:"Znalazłeś błąd lub masz sugestie? Email:",creditsTitle:"Credits",madeBy:"Stworzone z ♥ dla miłośników Kindle",clickme:"(Kliknij!)",quoteTitle:"Cytat dnia",easterTitle:"Znalazłeś Easter Egg!",easterText:"Dzięki za eksplorację! Jesteś prawdziwym fanem Kindle.",easterFact:"Ciekawostka: Ten projekt ma 20+ gier i obsługuje 4 języki!",easterBtn:"Super!",konamiTitle:"KOD KONAMI PRZYJĘTY!",konamiText:"Przyznano 30 dodatkowych żyć. Jesteś prawdziwym retro-graczem - duchy konsol cię salutują.",konamiBtn:"Wrzuć monetę",visitCounter:"Odwiedziłeś tę stronę",visitOne:"raz",visitMany:"razy",streak:"Seria:",days:"dni",best:"rekord",timeOnSite:"Czas na stronie:",toastLanguage:"Zmieniono język:",toastLargeOn:"Duża czcionka: WŁ",toastLargeOff:"Duża czcionka: WYŁ"}
 };
-const quotes=[
+var quotes=[
 {en:'"Java is to JavaScript what car is to Carpet." - Chris Heilmann',uk:'"Java відноситься до JavaScript як килим до автомобіля." - Chris Heilmann',de:'"Java ist zu JavaScript, was Teppich zu Auto ist." - Chris Heilmann',pl:'"Java ma się do JavaScript jak dywan do samochodu." - Chris Heilmann'},
 {en:'"The only way to do great work is to love what you do." - Steve Jobs',uk:'"Єдиний спосіб робити великі справи - любити те, що робиш." - Steve Jobs',de:'"Der einzige Weg, großartige Arbeit zu leisten, ist zu lieben, was man tut." - Steve Jobs',pl:'"Jedyny sposób na wykonanie wielkiej pracy to kochać to, co się robi." - Steve Jobs'},
 {en:'"Code is like humor. When you have to explain it, it\'s bad." - Cory House',uk:'"Код як гумор. Якщо треба пояснювати - він поганий." - Cory House',de:'"Code ist wie Humor. Wenn man ihn erklären muss, ist er schlecht." - Cory House',pl:'"Kod jest jak humor. Kiedy trzeba go wyjaśniać, jest zły." - Cory House'},
@@ -187,7 +314,7 @@ const quotes=[
 {en:'"Experience is the name everyone gives to their mistakes." - Oscar Wilde',uk:'"Досвід - це ім\'я, яке всі дають своїм помилкам." - Oscar Wilde',de:'"Erfahrung ist der Name, den jeder seinen Fehlern gibt." - Oscar Wilde',pl:'"Doświadczenie to imię, które każdy nadaje swoim błędom." - Oscar Wilde'},
 {en:'"In order to be irreplaceable, one must always be different." - Coco Chanel',uk:'"Щоб бути незамінним, треба завжди бути іншим." - Coco Chanel',de:'"Um unersetzlich zu sein, muss man immer anders sein." - Coco Chanel',pl:'"Aby być niezastąpionym, trzeba zawsze być innym." - Coco Chanel'}
 ];
-const dailyRiddles=[
+var dailyRiddles=[
 {en:"I have cities, but no houses. I have mountains, but no trees. I have water, but no fish. What am I?",uk:"У мене є міста, але немає будинків. Гори, але немає дерев. Вода, але немає риби. Що я?",de:"Ich habe Städte, aber keine Häuser. Berge, aber keine Bäume. Wasser, aber keine Fische. Was bin ich?",pl:"Mam miasta, ale nie mam domów. Góry, ale nie mam drzew. Wodę, ale nie mam ryb. Czym jestem?",answer:{en:"A map",uk:"Карта",de:"Eine Landkarte",pl:"Mapa"}},
 {en:"The more you take, the more you leave behind. What am I?",uk:"Чим більше береш, тим більше залишаєш позаду. Що я?",de:"Je mehr du nimmst, desto mehr lässt du zurück. Was bin ich?",pl:"Im więcej bierzesz, tym więcej zostawiasz za sobą. Czym jestem?",answer:{en:"Footsteps",uk:"Сліди",de:"Fußspuren",pl:"Ślady stóp"}},
 {en:"I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?",uk:"Я говорю без рота і чую без вух. У мене немає тіла, але я оживаю з вітром. Що я?",de:"Ich spreche ohne Mund und höre ohne Ohren. Ich habe keinen Körper, aber ich werde mit Wind lebendig. Was bin ich?",pl:"Mówię bez ust i słyszę bez uszu. Nie mam ciała, ale ożywam z wiatrem. Czym jestem?",answer:{en:"An echo",uk:"Луна",de:"Ein Echo",pl:"Echo"}},
@@ -199,7 +326,7 @@ const dailyRiddles=[
 {en:"The person who makes it, sells it. The person who buys it never uses it. The person who uses it never knows. What is it?",uk:"Хто робить, продає. Хто купує, не використовує. Хто використовує, не знає. Що це?",de:"Der Hersteller verkauft es. Der Käufer benutzt es nie. Der Benutzer weiß es nie. Was ist es?",pl:"Twórca to sprzedaje. Kupujący nigdy tego nie używa. Użytkownik nigdy nie wie. Co to jest?",answer:{en:"A coffin",uk:"Труна",de:"Ein Sarg",pl:"Trumna"}},
 {en:"I'm not alive, but I grow; I don't have lungs, but I need air; water kills me. What am I?",uk:"Я не живий, але росту; немає легень, але потрібне повітря; вода вбиває мене. Що я?",de:"Ich bin nicht lebendig, aber ich wachse; keine Lungen, aber brauche Luft; Wasser tötet mich. Was bin ich?",pl:"Nie jestem żywy, ale rosnę; nie mam płuc, ale potrzebuję powietrza; woda mnie zabija. Czym jestem?",answer:{en:"Fire",uk:"Вогонь",de:"Feuer",pl:"Ogień"}}
 ];
-const allGames=[
+var allGames=[
 {url:"modern/sudoku.html",name:{en:"Sudoku",uk:"Судоку",de:"Sudoku",pl:"Sudoku"}},
 {url:"modern/minesweeper.html",name:{en:"Minesweeper",uk:"Сапер",de:"Minesweeper",pl:"Saper"}},
 {url:"modern/game2048.html",name:{en:"2048",uk:"2048",de:"2048",pl:"2048"}},
@@ -222,7 +349,7 @@ const allGames=[
 {url:"classic/detective.html",name:{en:"Detective Case #47",uk:"Справа №47",de:"Detektivfall #47",pl:"Sprawa #47"}},
 {url:"classic/riddles.html",name:{en:"Book of Riddles",uk:"Книга загадок",de:"Rätselbuch",pl:"Księga zagadek"}}
 ];
-const challenges=[
+var challenges=[
 {url:"modern/tictactoe.html",en:"Win a Tic-Tac-Toe game",uk:"Виграй у Хрестики-нулики",de:"Gewinne ein Tic-Tac-Toe",pl:"Wygraj w Kółko i krzyżyk"},
 {url:"modern/simon.html",en:"Reach level 5 in Simon",uk:"Досягни рівня 5 у Саймоні",de:"Erreiche Level 5 in Simon",pl:"Osiągnij poziom 5 w Simon"},
 {url:"modern/lightsout.html",en:"Solve Lights Out",uk:"Пройди гру Вимкнути світло",de:"Löse Lichter aus",pl:"Ukończ Zgaś światła"},
@@ -234,89 +361,136 @@ const challenges=[
 {url:"modern/game2048.html",en:"Score 100+ in 2048",uk:"Набери 100+ у 2048",de:"Erreiche 100+ in 2048",pl:"Zdobądź 100+ w 2048"},
 {url:"classic/riddles.html",en:"Solve 5 riddles",uk:"Розгадай 5 загадок",de:"Löse 5 Rätsel",pl:"Rozwiąż 5 zagadek"}
 ];
-let currentLang='en',startTime=Date.now(),uiReady=false,initialLoad=true;
+var currentLang='en',startTime=Date.now(),uiReady=false,initialLoad=true,toastTimer=null;
+function $(id){return document.getElementById(id)}
 function todayStr(){return new Date().toISOString().slice(0,10)}
-function showToast(m){if(!uiReady)return;const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2000)}
-function showConfetti(){if(window.innerWidth<600)return;const colors=['#000','#333','#666','#999'];for(let i=0;i<20;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=colors[Math.floor(Math.random()*colors.length)];c.style.animationDelay=Math.random()*0.5+'s';document.body.appendChild(c);setTimeout(function(){c.remove()},3500)}}
-function pickDaily(){return allGames[Math.floor(Date.now()/86400000)%allGames.length]}
-function updateDaily(){const g=pickDaily();document.getElementById('daily-game').href=g.url;document.getElementById('daily-game-name').textContent=g.name[currentLang]||g.name.en}
+function dayIndex(){return Math.floor(Date.now()/86400000)}
+function showToast(m){
+  if(!uiReady)return;
+  var t=$('toast');t.textContent=m;t.classList.add('show');
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove('show')},2000);
+}
+function pickDaily(){return allGames[dayIndex()%allGames.length]}
+function updateDaily(){var g=pickDaily();$('daily-game').href=g.url;$('daily-game-name').textContent=g.name[currentLang]||g.name.en}
 function markDaily(){storage.setItem('played_daily','1')}
 function randomGame(){storage.setItem('used_random','1');location.href=allGames[Math.floor(Math.random()*allGames.length)].url}
-function updateStreak(){const ds=todayStr();const y=new Date(Date.now()-86400000).toISOString().slice(0,10);let last=storage.getItem('streak_last');let count=+(storage.getItem('streak_count')||0);let best=+(storage.getItem('streak_best')||0);if(last!==ds){count=(last===y)?count+1:1;storage.setItem('streak_last',ds);storage.setItem('streak_count',''+count);if(count>best){best=count;storage.setItem('streak_best',''+best)}}const t=translations[currentLang];document.getElementById('streak-line').textContent=t.streak+' '+count+' '+t.days+' ('+t.best+': '+best+')'}
-function updateChallenge(){const t=translations[currentLang];const c=challenges[Math.floor(Date.now()/86400000)%challenges.length];document.getElementById('chal-title').textContent=t.chalTitle;document.getElementById('chal-text').textContent=c[currentLang]||c.en;document.getElementById('chal-play').href=c.url;document.getElementById('chal-play').textContent=t.chalPlay;const done=storage.getItem('chal_'+todayStr());const mk=document.getElementById('chal-mark');mk.disabled=!!done;mk.textContent=done?t.chalDone:t.chalMark}
-function markChallenge(){storage.setItem('chal_'+todayStr(),'1');updateChallenge();showToast(translations[currentLang].chalOk)}
-function renderVisitCounter(){const v=parseInt(storage.getItem('visits')||'0',10);const t=translations[currentLang];document.getElementById('visit-counter').textContent=t.visitCounter+' '+v+' '+(v===1?t.visitCounterTimes:t.visitCounterTimesPlural)}
-function bumpVisitCounter(){const v=parseInt(storage.getItem('visits')||'0',10)+1;storage.setItem('visits',v);renderVisitCounter()}
-function changeLanguage(lang){const old=currentLang;currentLang=lang;const t=translations[lang];
-document.getElementById('title').textContent=t.title;
-document.getElementById('subtitle').textContent=t.subtitle;
-document.getElementById('old-kindle').textContent=t.oldKindle;
-document.getElementById('old-kindle-desc').textContent=t.oldKindleDesc;
-document.getElementById('new-kindle').textContent=t.newKindle;
-document.getElementById('new-kindle-desc').textContent=t.newKindleDesc;
-document.getElementById('about-btn').textContent=t.aboutBtn;
-document.getElementById('gotd-label').textContent=t.gotd;
-document.getElementById('random-btn').textContent=t.randomBtn;
-document.getElementById('tip').childNodes[0].textContent=t.tip+' ';
-document.getElementById('project-title').textContent=t.projectTitle;
-document.getElementById('project-desc').textContent=t.projectDesc;
-document.getElementById('made-by').textContent=t.madeBy;
-document.getElementById('riddle-title').textContent=t.riddleTitle;
-document.getElementById('quote-title').textContent=t.quoteTitle;
-document.getElementById('easter-title').textContent=t.easterTitle;
-document.getElementById('easter-text').textContent=t.easterText;
-document.getElementById('easter-fact').textContent=t.easterFact;
-document.getElementById('easter-btn').textContent=t.easterBtn;
-document.getElementById('konami-title').textContent=t.konamiTitle;
-document.getElementById('konami-text').textContent=t.konamiText;
-document.getElementById('konami-btn').textContent=t.konamiBtn;
-updateRiddleButton();loadDailyRiddle();updateDaily();updateStreak();updateChallenge();renderVisitCounter();
-document.getElementById('quote-text').textContent=quotes[Math.floor(Date.now()/86400000)%quotes.length][lang];
-document.getElementById('lang-en').selected=(lang==='en');
-document.getElementById('lang-uk').selected=(lang==='uk');
-document.getElementById('lang-de').selected=(lang==='de');
-document.getElementById('lang-pl').selected=(lang==='pl');
-storage.setItem('language',lang);
-if(!initialLoad&&old!==lang)showToast(t.toastLanguage+' '+lang.toUpperCase());
+function updateStreak(){
+  var ds=todayStr(),y=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  var last=storage.getItem('streak_last'),count=+(storage.getItem('streak_count')||0),best=+(storage.getItem('streak_best')||0);
+  if(last!==ds){count=(last===y)?count+1:1;storage.setItem('streak_last',ds);storage.setItem('streak_count',''+count);if(count>best){best=count;storage.setItem('streak_best',''+best)}}
+  var t=translations[currentLang];
+  $('streak-line').textContent=t.streak+' '+count+' '+t.days+' ('+t.best+': '+best+')';
 }
-function toggleLargeFont(){const on=document.body.classList.toggle('large-font');document.getElementById('large-font-btn').classList.toggle('active',on);storage.setItem('largeFont',on?'on':'off');showToast(on?translations[currentLang].toastLargeFontOn:translations[currentLang].toastLargeFontOff)}
-function toggleRiddle(){document.getElementById('riddle-answer').classList.toggle('show');updateRiddleButton()}
-function updateRiddleButton(){const on=document.getElementById('riddle-answer').classList.contains('show');document.getElementById('riddle-btn').textContent=on?translations[currentLang].riddleBtnHide:translations[currentLang].riddleBtnShow}
-function loadDailyRiddle(){const r=dailyRiddles[Math.floor(Date.now()/86400000)%dailyRiddles.length];document.getElementById('riddle-text').textContent=r[currentLang]||r.en;document.getElementById('riddle-answer').textContent=r.answer[currentLang]||r.answer.en}
-function updateTimeOnSite(){const s=Math.floor((Date.now()-startTime)/1000);const m=Math.floor(s/60);document.getElementById('time-on-site').textContent=translations[currentLang].timeOnSite+' '+(m>0?m+'m ':'')+(s%60)+'s'}
+function updateChallenge(){
+  var t=translations[currentLang],c=challenges[dayIndex()%challenges.length];
+  $('chal-text').textContent=c[currentLang]||c.en;
+  $('chal-play').href=c.url;
+  var done=storage.getItem('chal_'+todayStr()),mk=$('chal-mark');
+  mk.disabled=!!done;mk.textContent=done?t.chalDone:t.chalMark;
+}
+function markChallenge(){storage.setItem('chal_'+todayStr(),'1');updateChallenge();showToast(translations[currentLang].chalOk)}
+function renderVisitCounter(){
+  var v=parseInt(storage.getItem('visits')||'0',10),t=translations[currentLang];
+  $('visit-counter').textContent=t.visitCounter+' '+v+' '+(v===1?t.visitOne:t.visitMany);
+}
+function bumpVisitCounter(){var v=parseInt(storage.getItem('visits')||'0',10)+1;storage.setItem('visits',v);renderVisitCounter()}
+function changeLanguage(lang){
+  if(!translations[lang])lang='en';
+  var old=currentLang;currentLang=lang;var t=translations[lang];
+  $('title').textContent=t.title;
+  $('tagline').textContent=t.tagline;
+  $('subtitle').textContent=t.subtitle;
+  $('k-devices').textContent=t.kDevices;
+  $('k-daily').textContent=t.kDaily;
+  $('k-riddle').textContent=t.kRiddle;
+  $('k-note').textContent=t.kNote;
+  $('old-kindle').textContent=t.oldKindle;
+  $('old-kindle-desc').textContent=t.oldKindleDesc;
+  $('new-kindle').textContent=t.newKindle;
+  $('new-kindle-desc').textContent=t.newKindleDesc;
+  $('go-old').textContent=t.goOld;
+  $('go-new').textContent=t.goNew;
+  $('about-btn').textContent=t.aboutBtn;
+  $('gotd-label').textContent=t.gotdLabel;
+  $('gotd-sub').textContent=t.gotdSub;
+  $('daily-game').textContent=t.gotdPlay;
+  $('rand-label').textContent=t.randLabel;
+  $('rand-big').textContent=t.randBig;
+  $('rand-sub').textContent=t.randSub;
+  $('random-btn').textContent=t.randBtn;
+  $('chal-title').textContent=t.chalTitle;
+  $('chal-play').textContent=t.chalPlay;
+  $('riddle-title').textContent=t.riddleTitle;
+  $('tip').childNodes[0].textContent=t.tip+' ';
+  $('project-title').textContent=t.projectTitle;
+  $('project-desc').textContent=t.projectDesc;
+  $('credits-title').textContent=t.creditsTitle;
+  $('made-by').innerHTML=t.madeBy.replace('♥','<span class="heart">♥</span>');
+  $('clickme').textContent=t.clickme;
+  $('quote-title').textContent=t.quoteTitle;
+  $('easter-title').textContent=t.easterTitle;
+  $('easter-text').textContent=t.easterText;
+  $('easter-fact').textContent=t.easterFact;
+  $('easter-btn').textContent=t.easterBtn;
+  $('konami-title').textContent=t.konamiTitle;
+  $('konami-text').textContent=t.konamiText;
+  $('konami-btn').textContent=t.konamiBtn;
+  updateRiddleButton();loadDailyRiddle();updateDaily();updateStreak();updateChallenge();renderVisitCounter();
+  $('quote-text').textContent=quotes[dayIndex()%quotes.length][lang];
+  $('lang-select').value=lang;
+  storage.setItem('language',lang);
+  if(!initialLoad&&old!==lang)showToast(t.toastLanguage+' '+lang.toUpperCase());
+}
+function toggleLargeFont(){
+  var on=document.body.classList.toggle('large-font');
+  $('large-font-btn').classList.toggle('on',on);
+  storage.setItem('largeFont',on?'on':'off');
+  showToast(on?translations[currentLang].toastLargeOn:translations[currentLang].toastLargeOff);
+}
+function toggleRiddle(){$('riddle-answer').classList.toggle('show');updateRiddleButton()}
+function updateRiddleButton(){
+  var on=$('riddle-answer').classList.contains('show');
+  $('riddle-btn').textContent=on?translations[currentLang].riddleBtnHide:translations[currentLang].riddleBtnShow;
+}
+function loadDailyRiddle(){
+  var r=dailyRiddles[dayIndex()%dailyRiddles.length];
+  $('riddle-text').textContent=r[currentLang]||r.en;
+  $('riddle-answer').textContent=r.answer[currentLang]||r.answer.en;
+}
+function updateTimeOnSite(){
+  var s=Math.floor((Date.now()-startTime)/1000),m=Math.floor(s/60);
+  $('time-on-site').textContent=translations[currentLang].timeOnSite+' '+(m>0?m+'m ':'')+(s%60)+'s';
+}
 setInterval(updateTimeOnSite,1000);
-function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}
-function hideModals(){document.getElementById('overlay').classList.remove('show');document.getElementById('easter-egg').classList.remove('show');document.getElementById('konami-modal').classList.remove('show')}
-function showEasterEgg(){document.getElementById('overlay').classList.add('show');document.getElementById('easter-egg').classList.add('show');storage.setItem('egg_found','1');showConfetti()}
-function triggerKonami(){storage.setItem('konami_found','1');document.getElementById('overlay').classList.add('show');document.getElementById('konami-modal').classList.add('show');showConfetti()}
-const KONAMI=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-let kIdx=0;
+function scrollToTop(){window.scrollTo(0,0)}
+function hideModals(){$('overlay').classList.remove('show');$('easter-egg').classList.remove('show');$('konami-modal').classList.remove('show')}
+function showEasterEgg(){$('overlay').classList.add('show');$('easter-egg').classList.add('show');storage.setItem('egg_found','1')}
+function triggerKonami(){storage.setItem('konami_found','1');$('overlay').classList.add('show');$('konami-modal').classList.add('show')}
+var KONAMI=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'],kIdx=0;
 document.addEventListener('keydown',function(e){
-const k=e.key.length===1?e.key.toLowerCase():e.key;
-if(kIdx>0||k==='ArrowUp'){if(KONAMI.indexOf(e.key)>=0)e.preventDefault();}
-if(k===KONAMI[kIdx]){kIdx++;if(kIdx===KONAMI.length){kIdx=0;triggerKonami();return;}}else{kIdx=(k===KONAMI[0])?1:0;}
-if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
-if(k==='l'){const langs=['en','uk','de','pl'];changeLanguage(langs[(langs.indexOf(currentLang)+1)%langs.length]);}
-else if(k==='r'){toggleRiddle();}
+  var k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(kIdx>0||k==='ArrowUp'){if(KONAMI.indexOf(e.key)>=0)e.preventDefault();}
+  if(k===KONAMI[kIdx]){kIdx++;if(kIdx===KONAMI.length){kIdx=0;triggerKonami();return;}}else{kIdx=(k===KONAMI[0])?1:0;}
+  if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
+  if(k==='l'){var langs=['en','uk','de','pl'];changeLanguage(langs[(langs.indexOf(currentLang)+1)%langs.length]);}
+  else if(k==='r'){toggleRiddle();}
 });
 window.addEventListener('scroll',function(){
-const btn=document.getElementById('scroll-top');
-btn.style.display=(document.body.scrollTop>300||document.documentElement.scrollTop>300)?'flex':'none';
-const ws=document.body.scrollTop||document.documentElement.scrollTop;
-const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
-document.getElementById('progress-bar').style.width=(h>0?(ws/h)*100:0)+'%';
+  var y=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0;
+  $('scroll-top').style.display=y>300?'block':'none';
 });
 function init(){
-const savedLang=storage.getItem('language')||'en';
-const savedLarge=storage.getItem('largeFont')||'off';
-storage.removeItem('theme');
-changeLanguage(savedLang);
-if(savedLarge==='on'){document.body.classList.add('large-font');document.getElementById('large-font-btn').classList.add('active')}
-bumpVisitCounter();
-updateTimeOnSite();
-document.getElementById('quote-text').textContent=quotes[Math.floor(Date.now()/86400000)%quotes.length][savedLang];
-initialLoad=false;uiReady=true;
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+  var savedLang=storage.getItem('language')||'en';
+  var savedLarge=storage.getItem('largeFont')||'off';
+  storage.removeItem('theme');
+  changeLanguage(savedLang);
+  if(savedLarge==='on'){document.body.classList.add('large-font');$('large-font-btn').classList.add('on')}
+  bumpVisitCounter();
+  updateTimeOnSite();
+  $('quote-text').textContent=quotes[dayIndex()%quotes.length][savedLang];
+  initialLoad=false;uiReady=true;
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init)}else{init()}
 </script>
