@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Whack-a-Mole</title>
 <style>
-:root{--ink:#000;--paper:#fff;--mid:#888;--soft:#ddd}
+:root{--ink:#000;--paper:#fff;--soft:#ddd}
 *{box-sizing:border-box}
 body{font-family:Georgia,serif;text-align:center;padding:16px;background:var(--paper);color:var(--ink);margin:0}
 h1{font-size:26px;margin:6px 0}
@@ -56,17 +56,18 @@ a.btn{display:inline-block;margin-top:10px;padding:12px 25px;background:var(--so
 <a class="btn" href="index.html" id="bb">Menu</a>
 <script>
 const L={
-en:{t:"Whack-a-Mole",bb:"Menu",score:"Score",combo:"Combo",time:"Time",best:"Best",over:"Time! Score:",start:"Tap a mole!",easy:"Easy",normal:"Normal",hard:"Hard"},
-uk:{t:"Whack-a-Mole",bb:"Меню",score:"Рахунок",combo:"Комбо",time:"Час",best:"Рекорд",over:"Час! Рахунок:",start:"Бий крота!",easy:"Легко",normal:"Норма",hard:"Важко"},
-de:{t:"Whack-a-Mole",bb:"Menü",score:"Punkte",combo:"Kombo",time:"Zeit",best:"Best",over:"Zeit! Punkte:",start:"Triff den Maulwurf!",easy:"Leicht",normal:"Normal",hard:"Schwer"},
-pl:{t:"Whack-a-Mole",bb:"Menu",score:"Wynik",combo:"Kombo",time:"Czas",best:"Rekord",over:"Czas! Wynik:",start:"Uderz kreta!",easy:"Łatwo",normal:"Normalnie",hard:"Trudno"}};
+en:{t:"Whack-a-Mole",bb:"Menu",score:"Score",combo:"Combo",time:"Time",best:"Best",over:"Time! Score:",ready:"Tap any hole to start!",easy:"Easy",normal:"Normal",hard:"Hard",re:"Restart"},
+uk:{t:"Whack-a-Mole",bb:"Меню",score:"Рахунок",combo:"Комбо",time:"Час",best:"Рекорд",over:"Час! Рахунок:",ready:"Торкнись будь-якої нори, щоб почати!",easy:"Легко",normal:"Норма",hard:"Важко",re:"Заново"},
+de:{t:"Whack-a-Mole",bb:"Menü",score:"Punkte",combo:"Kombo",time:"Zeit",best:"Best",over:"Zeit! Punkte:",ready:"Tippe ein Loch zum Starten!",easy:"Leicht",normal:"Normal",hard:"Schwer",re:"Neustart"},
+pl:{t:"Whack-a-Mole",bb:"Menu",score:"Wynik",combo:"Kombo",time:"Czas",best:"Rekord",over:"Czas! Wynik:",ready:"Dotknij nory, aby zacząć!",easy:"Łatwo",normal:"Normalnie",hard:"Trudno",re:"Od nowa"}};
 let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
 const DIFF={easy:{spawn:900,up:1100},normal:{spawn:650,up:800},hard:{spawn:430,up:560}};
-let diff='normal',len=30,grid=3,score=0,combo=0,timeLeft=30,running=false;
+let diff='normal',len=30,grid=3,score=0,combo=0,timeLeft=30,running=false,armed=false;
 let spawnT=null,clockT=null,holes=[],actx=null;
 const board=document.getElementById('board');
 function soundOn(){return localStorage.getItem('sound_on')!=='0'}
-function toggleSound(){localStorage.setItem('sound_on',soundOn()?'0':'1');document.getElementById('b-snd').textContent=soundOn()?'🔊':'';if(soundOn())beep(660,.08)}
+function sndIcon(){document.getElementById('b-snd').textContent=soundOn()?'🔊':''}
+function toggleSound(){localStorage.setItem('sound_on',soundOn()?'0':'1');sndIcon();if(soundOn())beep(660,.08)}
 function beep(f,d){if(!soundOn())return;try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=f;g.gain.value=.18;o.connect(g);g.connect(actx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.stop(actx.currentTime+d)}catch(e){}}
 function build(){board.innerHTML='';board.style.gridTemplateColumns='repeat('+grid+',96px)';holes=[];
 for(let i=0;i<grid*grid;i++){const h=document.createElement('div');h.className='hole';h.innerHTML='<div class="mole"><i></i><i></i></div>';
@@ -74,15 +75,17 @@ h.onclick=(function(el,idx){return function(ev){tap(el,idx,ev)}})(h,i);
 board.appendChild(h);holes.push({el:h,active:false,to:null});}}
 function clearTimers(){if(spawnT)clearInterval(spawnT);if(clockT)clearInterval(clockT);spawnT=clockT=null;
 holes.forEach(function(h){if(h.to)clearTimeout(h.to);h.to=null;h.active=false;h.el.classList.remove('up')});}
-function start(){clearTimers();build();score=0;combo=0;timeLeft=len;running=true;
-document.getElementById('msg').textContent=L[lang].start;
-spawnT=setInterval(spawn,DIFF[diff].spawn);
-clockT=setInterval(function(){timeLeft=Math.max(0,timeLeft-0.1);hud();if(timeLeft<=0)end()},100);
+function start(){clearTimers();build();score=0;combo=0;timeLeft=len;running=true;armed=false;
+document.getElementById('msg').textContent=L[lang].ready;
+spawnT=setInterval(function(){if(armed&&running)spawn()},DIFF[diff].spawn);
+clockT=setInterval(function(){if(!armed||!running)return;timeLeft=Math.max(0,timeLeft-0.1);hud();if(timeLeft<=0)end()},100);
 hud();}
 function spawn(){const free=holes.filter(function(h){return !h.active});if(!free.length)return;
 const h=free[Math.floor(Math.random()*free.length)];h.active=true;h.el.classList.add('up');
 h.to=setTimeout(function(){h.active=false;h.el.classList.remove('up');combo=0;hud()},DIFF[diff].up);}
-function tap(el,idx,ev){if(!running)return;const h=holes[idx];
+function tap(el,idx,ev){if(!running)return;
+if(!armed){armed=true;document.getElementById('msg').textContent='';}
+const h=holes[idx];
 if(h.active){if(h.to)clearTimeout(h.to);h.to=null;h.active=false;h.el.classList.remove('up');
 combo++;score+=1+Math.floor(combo/5);
 el.classList.add('hit');setTimeout(function(){el.classList.remove('hit')},200);
@@ -99,18 +102,18 @@ document.getElementById('h-combo').textContent=L[lang].combo+': x'+combo;
 document.getElementById('h-time').textContent=L[lang].time+': '+Math.ceil(timeLeft);
 document.getElementById('h-best').textContent=L[lang].best+': '+(localStorage.getItem('best_whack')||0);
 document.getElementById('timefill').style.transform='scaleX('+(timeLeft/len)+')';}
-function end(){running=false;clearTimers();
+function end(){running=false;armed=false;clearTimers();
 const b=+(localStorage.getItem('best_whack')||0);if(score>b)localStorage.setItem('best_whack',''+score);
 if(score>=20)localStorage.setItem('whack_20','1');
 document.getElementById('msg').textContent=L[lang].over+' '+score;
 beep(523,.12);setTimeout(function(){beep(659,.12)},130);setTimeout(function(){beep(784,.2)},260);hud();}
-function setDiff(v){diff=v;if(running){clearInterval(spawnT);spawnT=setInterval(spawn,DIFF[diff].spawn)}}
+function setDiff(v){diff=v;if(running){clearInterval(spawnT);spawnT=setInterval(function(){if(armed&&running)spawn()},DIFF[diff].spawn)}}
 function setLen(v){len=+v;start()}
 function setGrid(v){grid=+v;start()}
 document.getElementById('t').textContent=L[lang].t;
 document.getElementById('bb').textContent=L[lang].bb;
-document.getElementById('b-re').textContent=(lang==='uk'?'Заново':lang==='de'?'Neustart':lang==='pl'?'Od nowa':'Restart');
-document.getElementById('b-snd').textContent=soundOn()?'🔊':'🔇';
+document.getElementById('b-re').textContent=L[lang].re;
+sndIcon();
 const sd=document.getElementById('sel-diff');sd.options[0].text=L[lang].easy;sd.options[1].text=L[lang].normal;sd.options[2].text=L[lang].hard;
 start();
 </script>
