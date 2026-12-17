@@ -1,299 +1,106 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Case No. 47: The Diamond Theft</title>
-    <style>
-        body { font-family: Georgia, serif; padding: 20px; background: #fff; color: #000; max-width: 600px; margin: 0 auto; }
-        h1 { font-size: 28px; border-bottom: 2px solid #000; padding-bottom: 10px; }
-        .scene { display: none; }
-        .scene.active { display: block; }
-        .status { font-style: italic; color: #666; margin-bottom: 20px; border-left: 3px solid #000; padding-left: 10px; }
-        p { font-size: 18px; line-height: 1.6; margin-bottom: 20px; }
-        .choice { display: block; width: 100%; padding: 15px; margin: 10px 0; font-size: 18px; background: #fff; border: 2px solid #000; cursor: pointer; text-align: left; }
-        .choice:active { background: #000; color: #fff; }
-        .final { font-size: 24px; text-align: center; margin: 30px 0; font-weight: bold; }
-        .back-btn { display: inline-block; padding: 15px 30px; background: #ddd; border: 2px solid #000; text-decoration: none; color: #000; font-weight: bold; margin-top: 20px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detective Case #47</title>
+<style>
+body{font-family:Georgia,serif;padding:20px;background:#fff;color:#000;max-width:600px;margin:0 auto;line-height:1.6}
+h1{font-size:28px;border-bottom:2px solid #000;padding-bottom:10px}
+.status{font-style:italic;color:#666;margin:15px 0;border-left:3px solid #000;padding-left:10px}
+p{font-size:18px;margin-bottom:15px}
+.choice{display:block;width:100%;padding:15px;margin:10px 0;font-size:18px;background:#fff;border:2px solid #000;cursor:pointer;text-align:left}
+.choice:active{background:#000;color:#fff}
+.final{font-size:24px;text-align:center;margin:25px 0;font-weight:bold}
+.nav{margin-top:25px}
+.nav a,.nav button{display:inline-block;padding:12px 20px;margin:5px 5px 0 0;background:#ddd;border:2px solid #000;text-decoration:none;color:#000;font-weight:bold;font-size:16px;cursor:pointer}
+.langsel{position:absolute;top:10px;right:10px}
+.langsel select{padding:8px;font-size:14px;border:2px solid #000;border-radius:4px;background:#fff}
+.savednote{font-size:14px;color:#555;font-style:italic;margin:10px 0}
+</style>
 </head>
 <body>
-    <h1>Справа №47: Крадіжка діаманту</h1>
-
-    <div id="scene1" class="scene active">
-        <div class="status">Розділ 1: Місце злочину</div>
-        <p>Ви — детектив поліції. Учора вночі з музею викрали діамант "Сльози океану" вартістю 2 мільйони доларів.</p>
-        <p>Ви приїжджаєте на місце злочину. Вітрина розбита, але сигналізація не спрацювала. Це означає, що злочинець мав код.</p>
-        <p>Троє підозрюваних: охоронець Іван Петренко, куратор Олена Коваль та прибиральниця Марія Шевченко.</p>
-        <p>На місці злочину ви знаходите дивну річ — стару монету 1943 року. Вона не належить музею.</p>
-        <button class="choice" onclick="showScene(2)">1. Допитати охоронця</button>
-        <button class="choice" onclick="showScene(3)">2. Допитати куратора</button>
-        <button class="choice" onclick="showScene(4)">3. Допитати прибиральницю</button>
-        <button class="choice" onclick="showScene(5)">4. Дослідити монету</button>
-        <button class="choice" onclick="showScene(18)">5. Визнати, що доказів замало, і закрити справу</button>
-    </div>
-
-    <div id="scene2" class="scene">
-        <div class="status">Розділ 2: Охоронець</div>
-        <p>Охоронець Іван Петренко нервово курить. "Я нічого не бачив. Моя зміна була з 22:00 до 06:00. О 03:00 я обходив периметр, все було спокійно."</p>
-        <p>Ви перевіряєте журнали. О 03:15 камера біля вітрини зафіксувала рух, але охоронець каже, що в цей час був на іншому кінці будівлі.</p>
-        <p>Але ви помічаєте щось дивне — на його черевиках бруд. Такий самий, як на місці злочину.</p>
-        <button class="choice" onclick="showScene(6)">1. Запитати про бруд на черевиках</button>
-        <button class="choice" onclick="showScene(3)">2. Перевірити алібі куратора</button>
-        <button class="choice" onclick="showScene(4)">3. Перевірити алібі прибиральниці</button>
-        <button class="choice" onclick="showScene(7)">4. Звинуватити охоронця</button>
-    </div>
-
-    <div id="scene3" class="scene">
-        <div class="status">Розділ 2: Куратор</div>
-        <p>Куратор Олена Коваль спокійна. "Я була вдома. Мій чоловік може підтвердити. До речі, я знаю, хто це зробив — прибиральниця Марія. Вона мала доступ до ключів."</p>
-        <p>Ви перевіряєте записи камер. Куратор виходила з музею о 20:00, але поверталась о 23:30 — через годину після закриття.</p>
-        <p>Чому вона поверталась? Вона каже — забула телефон. Але телефон знайшли в її кабінеті.</p>
-        <button class="choice" onclick="showScene(8)">1. Запитати про повернення</button>
-        <button class="choice" onclick="showScene(2)">2. Повернутись до охоронця</button>
-        <button class="choice" onclick="showScene(4)">3. Допитати прибиральницю</button>
-        <button class="choice" onclick="showScene(9)">4. Звинуватити куратора</button>
-    </div>
-
-    <div id="scene4" class="scene">
-        <div class="status">Розділ 2: Прибиральниця</div>
-        <p>Прибиральниця Марія плаче. "Я прийшла о 06:00 ранку, як завжди. Вітрина вже була розбита. Я одразу зателефонувала поліції."</p>
-        <p>Ви перевіряєте її телефон. Дзвінок у поліцію о 06:17 — все сходиться. Але ви знаходите в її сумці ключ-карту музею.</p>
-        <p>"Це не моє!" — каже вона. "Хтось підкинув!"</p>
-        <button class="choice" onclick="showScene(10)">1. Запитати про ключ-карту</button>
-        <button class="choice" onclick="showScene(2)">2. Повернутись до охоронця</button>
-        <button class="choice" onclick="showScene(3)">3. Повернутись до куратора</button>
-        <button class="choice" onclick="showScene(11)">4. Звинуватити прибиральницю</button>
-    </div>
-
-    <div id="scene5" class="scene">
-        <div class="status">Розділ 2: Монета</div>
-        <p>Ви досліджуєте монету. Це німецька монета 1943 року. Дуже рідкісна. Вона коштує тисячі доларів.</p>
-        <p>Чому вона на місці злочину? Випадковість? Чи це підказка?</p>
-        <p>Ви перевіряєте записи музею. Ніхто не повідомляв про викрадення монети. Але в колекції музею є така монета!</p>
-        <button class="choice" onclick="showScene(12)">1. Перевірити колекцію музею</button>
-        <button class="choice" onclick="showScene(2)">2. Допитати охоронця про монету</button>
-        <button class="choice" onclick="showScene(3)">3. Допитати куратора про монету</button>
-    </div>
-
-    <div id="scene6" class="scene">
-        <div class="status">Розділ 3: Бруд</div>
-        <p>"Де ви були о 03:00?" — питаєте ви. Охоронець нервує. "Я... я виходив на вулицю. Палити."</p>
-        <p>"Але камера не зафіксувала, як ви виходили."</p>
-        <p>Він мовчить. Потім каже: "Гаразд. Я бачив когось. Людину в темному. Вона бігла від вітрини."</p>
-        <button class="choice" onclick="showScene(13)">1. Запитати: "Хто це був?"</button>
-        <button class="choice" onclick="showScene(3)">2. Перевірити куратора</button>
-        <button class="choice" onclick="showScene(4)">3. Перевірити прибиральницю</button>
-    </div>
-
-    <div id="scene7" class="scene">
-        <div class="status">ФІНАЛ: Помилкове звинувачення</div>
-        <p>Ви арештовуєте охоронця. Але через тиждень знаходять справжнього злочинця — куратора. Охоронця звільняють.</p>
-        <p>Вашу репутацію підірвано. Вас переводять на іншу посаду.</p>
-        <div class="final">СПРАВА НЕ РОЗКРИТА</div>
-        <button class="choice" onclick="showScene(1)">Спробувати ще раз</button>
-        <a href="index.html" class="back-btn">До меню</a>
-    </div>
-
-    <div id="scene8" class="scene">
-        <div class="status">Розділ 3: Повернення куратора</div>
-        <p>"Чому ви повертались о 23:30?" — питаєте ви. Куратор нервує. "Я... я забула телефон."</p>
-        <p>"Але телефон знайшли в вашому кабінеті."</p>
-        <p>Вона мовчить. Потім каже: "Гаразд. Я поверталась, щоб перевірити діамант. Я хвилювалась за нього."</p>
-        <button class="choice" onclick="showScene(14)">1. Запитати: "Чому ви хвилювались?"</button>
-        <button class="choice" onclick="showScene(4)">2. Допитати прибиральницю</button>
-    </div>
-
-    <div id="scene9" class="scene">
-        <div class="status">ФІНАЛ: Правосуддя</div>
-        <p>Ви арештовуєте куратора Олену Коваль. Вона зізнається: "Мені потрібні були гроші. Чоловік хворів, лікування коштувало мільйони."</p>
-        <p>Вона використала свій код для відключення сигналізації, розбила вітрину і вкрала діамант. Її чоловік дав їй алібі, але камери все зафіксували.</p>
-        <p>Діамант знайдено в її сейфі. Справу закрито.</p>
-        <div class="final">СПРАВУ РОЗКРИТО!</div>
-        <button class="choice" onclick="showScene(1)">Почати спочатку</button>
-        <a href="index.html" class="back-btn">До меню</a>
-    </div>
-
-    <div id="scene10" class="scene">
-        <div class="status">Розділ 3: Ключ-карта</div>
-        <p>"Звідки у вас ключ-карта?" — питаєте ви. Марія плаче. "Не знаю! Хтось підкинув!"</p>
-        <p>Ви перевіряєте відбитки пальців на карті. Вони... збігаються з відбитками куратора!</p>
-        <p>Куратор підкинула карту прибиральниці, щоб відвести підозру!</p>
-        <button class="choice" onclick="showScene(9)">1. Арештувати куратора</button>
-        <button class="choice" onclick="showScene(15)">2. Дослідити, чому вона це зробила</button>
-    </div>
-
-    <div id="scene11" class="scene">
-        <div class="status">ФІНАЛ: Помилка</div>
-        <p>Ви арештовуєте прибиральницю. Вона невинна — ключ-карту їй підкинули. Справжній злочинець тікає з діамантом.</p>
-        <p>Через місяць його знаходять в іншій країні. Справу закривають.</p>
-        <div class="final">СПРАВА НЕ РОЗКРИТА</div>
-        <button class="choice" onclick="showScene(1)">Спробувати ще раз</button>
-        <a href="index.html" class="back-btn">До меню</a>
-    </div>
-
-    <div id="scene12" class="scene">
-        <div class="status">Розділ 3: Колекція</div>
-        <p>Ви перевіряєте колекцію музею. Монети немає! Її викрали разом з діамантом.</p>
-        <p>Але чому злочинець взяв монету? Вона не така цінна, як діамант.</p>
-        <p>Або... монета була справжньою метою? А діамант — відволікання?</p>
-        <button class="choice" onclick="showScene(16)">1. Дослідити, хто цікавився монетою</button>
-        <button class="choice" onclick="showScene(3)">2. Допитати куратора про монету</button>
-    </div>
-
-    <div id="scene13" class="scene">
-        <div class="status">Розділ 4: Свідок</div>
-        <p>"Це була жінка," — каже охоронець. "Висока, в темному пальті. Я не бачив обличчя."</p>
-        <p>Жінка! Це звужує коло підозрюваних. Куратор — жінка. Прибиральниця — жінка.</p>
-        <button class="choice" onclick="showScene(3)">1. Допитати куратора</button>
-        <button class="choice" onclick="showScene(4)">2. Допитати прибиральницю</button>
-    </div>
-
-    <div id="scene14" class="scene">
-        <div class="status">Розділ 4: Мотив</div>
-        <p>"Мій чоловік хворіє," — каже куратор. "Рак. Лікування коштує мільйони. Страховка не покриває."</p>
-        <p>Вона плаче. "Я не хотіла красти. Але я не мала вибору."</p>
-        <p>Ви розумієте — у неї був мотив. Але чи достатньо цього для арешту?</p>
-        <button class="choice" onclick="showScene(9)">1. Арештувати куратора</button>
-        <button class="choice" onclick="showScene(15)">2. Шукати більше доказів</button>
-    </div>
-
-    <div id="scene15" class="scene">
-        <div class="status">ФІНАЛ: Милосердя</div>
-        <p>Ви дізнаєтесь, що чоловік куратора хворів на рак. Лікування коштувало мільйони. Вона вкрала діамант, щоб врятувати його.</p>
-        <p>Чоловік помер тиждень тому. Олена плаче: "Я зробила це для нього."</p>
-        <p>Ви передаєте справу суду. Олену засуджують, але з пом'якшенням. Діамант повертають музею.</p>
-        <div class="final">СПРАВУ РОЗКРИТО З ЛЮДЯНІСТЮ</div>
-        <button class="choice" onclick="showScene(1)">Почати спочатку</button>
-        <a href="index.html" class="back-btn">До меню</a>
-    </div>
-
-    <div id="scene16" class="scene">
-        <div class="status">Розділ 4: Колекціонер</div>
-        <p>Ви досліджуєте, хто цікавився монетою. Знаходите ім'я — колекціонер Петро Сидоренко. Він приходив в музей тиждень тому.</p>
-        <p>Ви їдете до нього. Він визнає, що хотів купити монету, але музей відмовив.</p>
-        <p>"Але я не крав її!" — каже він. "У мене є алібі."</p>
-        <button class="choice" onclick="showScene(17)">1. Перевірити алібі</button>
-        <button class="choice" onclick="showScene(3)">2. Повернутися до куратора</button>
-    </div>
-
-    <div id="scene17" class="scene">
-        <div class="status">ФІНАЛ: Колекціонер</div>
-        <p>Алібі Сидоренка підтверджується. Він невинний. Але він дає вам нову підказку — бачив куратора біля музею вночі.</p>
-        <p>Ви арештовуєте куратора. Вона зізнається. Справу закрито.</p>
-        <div class="final">СПРАВУ РОЗКРИТО!</div>
-        <button class="choice" onclick="showScene(1)">Почати спочатку</button>
-        <a href="index.html" class="back-btn">До меню</a>
-    </div>
-
-    <div id="scene18" class="scene">
-        <div class="status">ФІНАЛ: Нерозкрита таємниця</div>
-        <p>Ви не знаходите достатньо доказів. Справу закривають. Діамант залишається зниклим.</p>
-        <p>Але ви знаєте — правда десь поруч. Ви повернетесь до цієї справи.</p>
-        <div class="final">СПРАВА ЗАКРИТА, АЛЕ НЕ РОЗКРИТА</div>
-        <button class="choice" onclick="showScene(1)">Спробувати ще раз</button>
-        <a href="index.html" class="back-btn">До меню</a>
-    </div>
-
-    <script>
-        function showScene(num) {
-            var scenes = document.querySelectorAll('.scene');
-            for (var i = 0; i < scenes.length; i++) scenes[i].className = 'scene';
-            var target = document.getElementById('scene' + num);
-            if (target) target.className = 'scene active';
-            window.scrollTo(0, 0);
-        }
-
-        var lang = localStorage.getItem('language') || 'en';
-        var TXT = {
-en:{ti:"Case No. 47: The Diamond Theft",sc:[
-["Chapter 1: The Crime Scene","You are a police detective. Last night the diamond “Tears of the Ocean”, worth two million dollars, was stolen from the museum.","You arrive at the scene. The display case is smashed, yet the alarm never went off. That means the thief had the code.","Three suspects: the guard Ivan Petrenko, the curator Olena Koval and the cleaner Maria Shevchenko.","At the scene you find a strange object — an old coin from 1943. It does not belong to the museum.","1. Question the guard","2. Question the curator","3. Question the cleaner","4. Examine the coin","5. Admit the evidence is too thin and close the case"],
-["Chapter 2: The Guard","The guard Ivan Petrenko smokes nervously. “I saw nothing. My shift ran from 22:00 to 06:00. At 03:00 I walked the perimeter; everything was calm.”","You check the logs. At 03:15 the camera by the display case recorded movement, but the guard says he was at the far end of the building at that moment.","But you notice something odd — mud on his boots. The same mud as at the crime scene.","1. Ask about the mud on his boots","2. Check the curator's alibi","3. Check the cleaner's alibi","4. Accuse the guard"],
-["Chapter 2: The Curator","The curator Olena Koval is composed. “I was at home. My husband can confirm it. By the way, I know who did it — the cleaner Maria. She had access to the keys.”","You check the camera footage. The curator left the museum at 20:00, but came back at 23:30 — an hour after closing.","Why did she return? She says she forgot her phone. But the phone was found in her office.","1. Ask about her return","2. Go back to the guard","3. Question the cleaner","4. Accuse the curator"],
-["Chapter 2: The Cleaner","The cleaner Maria is crying. “I came in at 06:00 in the morning, as always. The display case was already broken. I called the police right away.”","You check her phone. The call to the police was placed at 06:17 — it all adds up. But in her bag you find the museum's keycard.","“That isn't mine!” she says. “Someone planted it!”","1. Ask about the keycard","2. Go back to the guard","3. Go back to the curator","4. Accuse the cleaner"],
-["Chapter 2: The Coin","You examine the coin. It is a German coin from 1943, extremely rare, worth thousands of dollars.","Why is it at the crime scene? Chance? Or is it a clue?","You check the museum records. Nobody reported a coin stolen. Yet the museum's collection does hold such a coin!","1. Check the museum's collection","2. Ask the guard about the coin","3. Ask the curator about the coin"],
-["Chapter 3: The Mud","“Where were you at 03:00?” you ask. The guard is rattled. “I... I stepped outside. For a smoke.”","“But the camera never recorded you leaving.”","He is silent. Then he says: “All right. I saw someone. A figure in dark clothing, running away from the display case.”","1. Ask: “Who was it?”","2. Check on the curator","3. Check on the cleaner"],
-["ENDING: Wrong Accusation","You arrest the guard. But a week later the real thief is found — the curator. The guard is released.","Your reputation is wrecked. You are transferred to another post.","CASE UNSOLVED","Try again","Back to menu"],
-["Chapter 3: The Curator's Return","“Why did you come back at 23:30?” you ask. The curator is tense. “I... I forgot my phone.”","“But the phone was found in your office.”","She is silent. Then she says: “All right. I came back to check on the diamond. I was worried about it.”","1. Ask: “Why were you worried?”","2. Question the cleaner"],
-["ENDING: Justice","You arrest the curator Olena Koval. She confesses: “I needed money. My husband was ill, and the treatment cost millions.”","She used her code to disarm the alarm, smashed the case and took the diamond. Her husband gave her an alibi, but the cameras recorded everything.","The diamond is found in her safe. The case is closed.","CASE SOLVED!","Start over","Back to menu"],
-["Chapter 3: The Keycard","“Where did you get the keycard?” you ask. Maria is crying. “I don't know! Someone planted it!”","You check the fingerprints on the card. They... match the curator's!","The curator slipped the card into the cleaner's bag to turn suspicion away!","1. Arrest the curator","2. Investigate why she did it"],
-["ENDING: A Mistake","You arrest the cleaner. She is innocent — the keycard had been planted on her. The real thief escapes with the diamond.","A month later he is found in another country. The file is closed.","CASE UNSOLVED","Try again","Back to menu"],
-["Chapter 3: The Collection","You go through the museum's collection. The coin is gone! It was taken along with the diamond.","But why did the thief take the coin? It isn't as valuable as the diamond.","Or... was the coin the real target, and the diamond only a distraction?","1. Find out who wanted the coin","2. Ask the curator about the coin"],
-["Chapter 4: The Witness","“It was a woman,” the guard says. “Tall, in a dark coat. I didn't see her face.”","A woman! That narrows the field. The curator is a woman. The cleaner is a woman.","1. Question the curator","2. Question the cleaner"],
-["Chapter 4: The Motive","“My husband is ill,” the curator says. “Cancer. The treatment costs millions. Insurance won't cover it.”","She cries. “I didn't want to steal. But I had no choice.”","You understand — she had a motive. But is that enough for an arrest?","1. Arrest the curator","2. Look for more evidence"],
-["ENDING: Mercy","You learn that the curator's husband had cancer. The treatment cost millions. She stole the diamond to save him.","He died a week ago. Olena cries: “I did it for him.”","You hand the case to the court. Olena is convicted, with mitigating circumstances. The diamond returns to the museum.","CASE SOLVED WITH MERCY","Start over","Back to menu"],
-["Chapter 4: The Collector","You trace who was interested in the coin. A name surfaces — the collector Petro Sydorenko. He visited the museum a week ago.","You go to him. He admits he wanted to buy the coin, but the museum refused.","“But I didn't steal it!” he says. “I have an alibi.”","1. Check his alibi","2. Return to the curator"],
-["ENDING: The Collector's Clue","Sydorenko's alibi holds up. He is innocent. But he gives you a new clue — he saw the curator near the museum at night.","You arrest the curator. She confesses. The case is closed.","CASE SOLVED!","Start over","Back to menu"],
-["ENDING: Unsolved Mystery","You cannot find enough evidence. The file is shut. The diamond stays missing.","But you know the truth is close by. You will come back to this case.","CASE CLOSED, NOT SOLVED","Try again","Back to menu"]
-]},
-de:{ti:"Fall Nr. 47: Der Diamantendiebstahl",sc:[
-["Kapitel 1: Der Tatort","Sie sind Kriminaldetektiv. In der Nacht wurde der Diamant „Tränen des Ozeans“ im Wert von zwei Millionen Dollar aus dem Museum gestohlen.","Sie treffen am Tatort ein. Die Vitrine ist zertrümmert, doch der Alarm hat nicht ausgelöst. Das heißt: Der Täter kannte den Code.","Drei Verdächtige: der Wächter Iwan Petrenko, die Kuratorin Olena Kowal und die Reinigungskraft Maria Schewtschenko.","Am Tatort finden Sie einen seltsamen Gegenstand — eine alte Münze von 1943. Sie gehört nicht zum Museum.","1. Den Wächter vernehmen","2. Die Kuratorin vernehmen","3. Die Reinigungskraft vernehmen","4. Die Münze untersuchen","5. Eingestehen, dass die Beweise nicht reichen, und den Fall abschließen"],
-["Kapitel 2: Der Wächter","Der Wächter Iwan Petrenko raucht nervös. „Ich habe nichts gesehen. Meine Schicht lief von 22:00 bis 06:00. Um 03:00 Uhr ging ich die Umgebung ab, alles war ruhig.“","Sie prüfen die Protokolle. Um 03:15 Uhr zeichnete die Kamera an der Vitrine eine Bewegung auf, doch der Wächter sagt, er sei in diesem Moment am anderen Ende des Gebäudes gewesen.","Aber Ihnen fällt etwas Seltsames auf — Schlamm an seinen Stiefeln. Derselbe Schlamm wie am Tatort.","1. Nach dem Schlamm an den Stiefeln fragen","2. Das Alibi der Kuratorin prüfen","3. Das Alibi der Reinigungskraft prüfen","4. Den Wächter beschuldigen"],
-["Kapitel 2: Die Kuratorin","Die Kuratorin Olena Kowal ist ruhig. „Ich war zu Hause. Mein Mann kann das bestätigen. Übrigens weiß ich, wer es war — die Reinigungskraft Maria. Sie hatte Zugang zu den Schlüsseln.“","Sie prüfen die Kameraaufnahmen. Die Kuratorin verließ das Museum um 20:00 Uhr, kam aber um 23:30 Uhr zurück — eine Stunde nach der Schließung.","Warum kam sie zurück? Sie sagt, sie habe ihr Telefon vergessen. Doch das Telefon wurde in ihrem Büro gefunden.","1. Nach ihrer Rückkehr fragen","2. Zurück zum Wächter","3. Die Reinigungskraft vernehmen","4. Die Kuratorin beschuldigen"],
-["Kapitel 2: Die Reinigungskraft","Die Reinigungskraft Maria weint. „Ich kam wie immer um 06:00 Uhr morgens. Die Vitrine war schon zerbrochen. Ich rief sofort die Polizei.“","Sie prüfen ihr Telefon. Der Anruf bei der Polizei ging um 06:17 Uhr ein — alles stimmt. Doch in ihrer Tasche finden Sie die Schlüsselkarte des Museums.","„Die ist nicht meins!“, sagt sie. „Jemand hat sie untergeschoben!“","1. Nach der Schlüsselkarte fragen","2. Zurück zum Wächter","3. Zurück zur Kuratorin","4. Die Reinigungskraft beschuldigen"],
-["Kapitel 2: Die Münze","Sie untersuchen die Münze. Es ist eine deutsche Münze von 1943. Sehr selten. Sie ist Tausende Dollar wert.","Warum liegt sie am Tatort? Zufall? Oder ist sie ein Hinweis?","Sie prüfen die Museumsakten. Niemand hat den Diebstahl einer Münze gemeldet. Und doch gibt es eine solche Münze in der Sammlung des Museums!","1. Die Sammlung des Museums prüfen","2. Den Wächter zur Münze befragen","3. Die Kuratorin zur Münze befragen"],
-["Kapitel 3: Der Schlamm","„Wo waren Sie um 03:00 Uhr?“, fragen Sie. Der Wächter wird nervös. „Ich... ich war draußen. Um zu rauchen.“","„Aber die Kamera hat Sie nicht beim Hinausgehen aufgezeichnet.“","Er schweigt. Dann sagt er: „Gut. Ich habe jemanden gesehen. Eine Gestalt in Dunkel. Sie lief von der Vitrine weg.“","1. Fragen: „Wer war das?“","2. Die Kuratorin prüfen","3. Die Reinigungskraft prüfen"],
-["ENDE: Fehlbeschuldigung","Sie verhaften den Wächter. Doch eine Woche später findet man den echten Täter — die Kuratorin. Den Wächter lässt man frei.","Ihr Ruf ist ruiniert. Sie werden auf eine andere Stelle versetzt.","FALL NICHT GELÖST","Noch einmal versuchen","Zum Menü"],
-["Kapitel 3: Die Rückkehr der Kuratorin","„Warum sind Sie um 23:30 Uhr zurückgekommen?“, fragen Sie. Die Kuratorin wird nervös. „Ich... ich habe mein Telefon vergessen.“","„Aber Ihr Telefon wurde in Ihrem Büro gefunden.“","Sie schweigt. Dann sagt sie: „Gut. Ich kam zurück, um nach dem Diamanten zu sehen. Ich machte mir Sorgen um ihn.“","1. Fragen: „Warum machten Sie sich Sorgen?“","2. Die Reinigungskraft vernehmen"],
-["ENDE: Gerechtigkeit","Sie verhaften die Kuratorin Olena Kowal. Sie gesteht: „Ich brauchte Geld. Mein Mann war krank, die Behandlung kostete Millionen.“","Sie benutzte ihren Code, um den Alarm zu deaktivieren, zertrümmerte die Vitrine und stahl den Diamanten. Ihr Mann gab ihr ein Alibi, aber die Kameras zeichneten alles auf.","Der Diamant wird in ihrem Safe gefunden. Der Fall ist abgeschlossen.","FALL GELÖST!","Von vorn beginnen","Zum Menü"],
-["Kapitel 3: Die Schlüsselkarte","„Woher haben Sie die Schlüsselkarte?“, fragen Sie. Maria weint. „Ich weiß es nicht! Jemand hat sie untergeschoben!“","Sie prüfen die Fingerabdrücke auf der Karte. Sie... stimmen mit denen der Kuratorin überein!","Die Kuratorin hat die Karte der Reinigungskraft untergeschoben, um den Verdacht abzulenken!","1. Die Kuratorin verhaften","2. Untersuchen, warum sie es tat"],
-["ENDE: Ein Fehler","Sie verhaften die Reinigungskraft. Sie ist unschuldig — die Schlüsselkarte wurde ihr untergeschoben. Der echte Täter flieht mit dem Diamanten.","Einen Monat später findet man ihn in einem anderen Land. Der Fall wird geschlossen.","FALL NICHT GELÖST","Noch einmal versuchen","Zum Menü"],
-["Kapitel 3: Die Sammlung","Sie prüfen die Sammlung des Museums. Die Münze fehlt! Sie wurde zusammen mit dem Diamanten gestohlen.","Aber warum nahm der Täter die Münze? Sie ist nicht so wertvoll wie der Diamant.","Oder... war die Münze das eigentliche Ziel und der Diamant nur Ablenkung?","1. Untersuchen, wer sich für die Münze interessierte","2. Die Kuratorin zur Münze befragen"],
-["Kapitel 4: Der Zeuge","„Es war eine Frau“, sagt der Wächter. „Groß, in einem dunklen Mantel. Ich habe ihr Gesicht nicht gesehen.“","Eine Frau! Das verengt den Kreis. Die Kuratorin ist eine Frau. Die Reinigungskraft ist eine Frau.","1. Die Kuratorin vernehmen","2. Die Reinigungskraft vernehmen"],
-["Kapitel 4: Das Motiv","„Mein Mann ist krank“, sagt die Kuratorin. „Krebs. Die Behandlung kostet Millionen. Die Versicherung zahlt nicht.“","Sie weint. „Ich wollte nicht stehlen. Aber ich hatte keine Wahl.“","Sie verstehen — sie hatte ein Motiv. Aber reicht das für eine Verhaftung?","1. Die Kuratorin verhaften","2. Mehr Beweise suchen"],
-["ENDE: Barmherzigkeit","Sie erfahren, dass der Mann der Kuratorin Krebs hatte. Die Behandlung kostete Millionen. Sie stahl den Diamanten, um ihn zu retten.","Er ist vor einer Woche gestorben. Olena weint: „Ich habe es für ihn getan.“","Sie geben den Fall an das Gericht ab. Olena wird verurteilt, doch milde. Der Diamant geht zurück an das Museum.","FALL GELÖST — MIT ANSTAND","Von vorn beginnen","Zum Menü"],
-["Kapitel 4: Der Sammler","Sie untersuchen, wer sich für die Münze interessierte. Sie finden einen Namen — den Sammler Petro Sydorenko. Er war vor einer Woche im Museum.","Sie fahren zu ihm. Er räumt ein, die Münze kaufen zu wollen, doch das Museum hat abgelehnt.","„Aber ich habe sie nicht gestohlen!“, sagt er. „Ich habe ein Alibi.“","1. Das Alibi prüfen","2. Zurück zur Kuratorin"],
-["ENDE: Der Hinweis des Sammlers","Sydorenkos Alibi bestätigt sich. Er ist unschuldig. Aber er gibt Ihnen einen neuen Hinweis — er hat die Kuratorin nachts am Museum gesehen.","Sie verhaften die Kuratorin. Sie gesteht. Der Fall ist gelöst.","FALL GELÖST!","Von vorn beginnen","Zum Menü"],
-["ENDE: Ungelöstes Rätsel","Sie finden nicht genug Beweise. Der Fall wird geschlossen. Der Diamant bleibt verschollen.","Aber Sie wissen — die Wahrheit ist irgendwo ganz nah. Sie werden diesen Fall wieder aufnehmen.","FALL GESCHLOSSEN, NICHT GELÖST","Noch einmal versuchen","Zum Menü"]
-]},
-pl:{ti:"Sprawa nr 47: Kradzież diamentu",sc:[
-["Rozdział 1: Miejsce zbrodni","Jesteś detektywem policyjnym. W nocy skradziono z muzeum diament „Łzy oceanu” o wartości dwóch milionów dolarów.","Przyjeżdżasz na miejsce. Witryna jest rozbita, ale alarm nie zadziałał. To znaczy, że złodziej znał kod.","Troje podejrzanych: strażnik Iwan Petrenko, kuratorka Olena Kowal i sprzątaczka Maria Szewczenko.","Na miejscu znajdujesz dziwny przedmiot — starą monetę z 1943 roku. Nie należy do muzeum.","1. Przesłuchać strażnika","2. Przesłuchać kuratorkę","3. Przesłuchać sprzątaczkę","4. Zbadać monetę","5. Uznać, że dowodów jest za mało, i zamknąć sprawę"],
-["Rozdział 2: Strażnik","Strażnik Iwan Petrenko nerwowo pali papierosa. „Nic nie widziałem. Moja zmiana trwała od 22:00 do 06:00. O 3:00 obszedłem teren — wszystko było spokojne.”","Sprawdzasz rejestry. O 3:15 kamera przy witrynie zarejestrowała ruch, ale strażnik twierdzi, że był wtedy na drugim końcu budynku.","Ale zauważasz coś dziwnego — błoto na jego butach. Takie samo jak na miejscu zbrodni.","1. Zapytać o błoto na butach","2. Sprawdzić alibi kuratorki","3. Sprawdzić alibi sprzątaczki","4. Oskarżyć strażnika"],
-["Rozdział 2: Kuratorka","Kuratorka Olena Kowal jest spokojna. „Byłam w domu. Mąż może to potwierdzić. Zresztą wiem, kto to zrobił — sprzątaczka Maria. Miała dostęp do kluczy.”","Sprawdzasz nagrania z kamer. Kuratorka wyszła z muzeum o 20:00, ale wróciła o 23:30 — godzinę po zamknięciu.","Dlaczego wróciła? Mówi, że zapomniała telefonu. Ale telefon znaleziono w jej gabinecie.","1. Zapytać o jej powrót","2. Wrócić do strażnika","3. Przesłuchać sprzątaczkę","4. Oskarżyć kuratorkę"],
-["Rozdział 2: Sprzątaczka","Sprzątaczka Maria płacze. „Przyszłam o 6:00 rano, jak zawsze. Witryna była już rozbita. Od razu zadzwoniłam na policję.”","Sprawdzasz jej telefon. Połączenie z policją o 6:17 — wszystko się zgadza. Ale w jej torbie znajdujesz kartę dostępową muzeum.","„To nie moje!“ — mówi. „Ktoś to podrzucił!“","1. Zapytać o kartę dostępową","2. Wrócić do strażnika","3. Wrócić do kuratorki","4. Oskarżyć sprzątaczkę"],
-["Rozdział 2: Moneta","Badasz monetę. To niemiecka moneta z 1943 roku. Bardzo rzadka. Jest warta tysiące dolarów.","Dlaczego jest na miejscu zbrodni? Przypadek? A może to wskazówka?","Sprawdzasz rejestry muzeum. Nikt nie zgłosił kradzieży monety. A jednak taka moneta jest w muzealnej kolekcji!","1. Sprawdzić kolekcję muzeum","2. Zapytać strażnika o monetę","3. Zapytać kuratorkę o monetę"],
-["Rozdział 3: Błoto","„Gdzie byłeś o 3:00?“ — pytasz. Strażnik nerwuje się. „Ja... wychodziłem na zewnątrz. Zapalić.”","„Ale kamera nie nagrała, jak wychodziłeś.”","Milczy. Potem mówi: „Dobrze. Kogoś widziałem. Postać w ciemnym. Biegła od witryny.”","1. Zapytać: „Kto to był?“","2. Sprawdzić kuratorkę","3. Sprawdzić sprzątaczkę"],
-["FINAŁ: Oskarżenie niewinnego","Aresztujesz strażnika. Ale tydzień później znajdują prawdziwego sprawcę — kuratorkę. Strażnika zwalniają.","Twoja reputacja jest zniszczona. Zostajesz przeniesiony na inne stanowisko.","SPRAWA NIEROZWIĄZANA","Spróbuj ponownie","Do menu"],
-["Rozdział 3: Powrót kuratorki","„Dlaczego wróciłaś o 23:30?“ — pytasz. Kuratorka nerwuje się. „Ja... zapomniałam telefonu.”","„Ale telefon znaleziono w twoim gabinecie.”","Milczy. Potem mówi: „Dobrze. Wróciłam, żeby sprawdzić diament. Niepokoiłam się o niego.”","1. Zapytać: „Dlaczego się niepokoiłaś?“","2. Przesłuchać sprzątaczkę"],
-["FINAŁ: Sprawiedliwość","Aresztujesz kuratorkę Olenę Kowal. Przyznaje się: „Potrzebowałam pieniędzy. Mąż był chory, leczenie kosztowało miliony.”","Wykorzystała swój kod, żeby wyłączyć alarm, rozbiła witrynę i ukradła diament. Mąż dał jej alibi, ale kamery wszystko nagrały.","Diament znajduje się w jej sejfie. Sprawa jest zamknięta.","SPRAWA ROZWIĄZANA!","Zacząć od nowa","Do menu"],
-["Rozdział 3: Karta dostępu","„Skąd masz kartę dostępową?“ — pytasz. Maria płacze. „Nie wiem! Ktoś ją podrzucił!“","Sprawdzasz odciski palców na karcie. One... zgadzają się z odciskami kuratorki!","Kuratorka podrzuciła kartę sprzątaczce, żeby odwrócić podejrzenia!","1. Aresztować kuratorkę","2. Zbadać, dlaczego to zrobiła"],
-["FINAŁ: Pomyłka","Aresztujesz sprzątaczkę. Jest niewinna — kartę jej podrzucono. Prawdziwy sprawca ucieka z diamentem.","Miesiąc później znajduje się go w innym kraju. Sprawę umarza.","SPRAWA NIEROZWIĄZANA","Spróbuj ponownie","Do menu"],
-["Rozdział 3: Kolekcja","Przglądasz kolekcję muzeum. Monety nie ma! Skradziono ją razem z diamentem.","Ale czemu złodziej zabrał monetę? Nie jest tak cenna jak diament.","A może... moneta była prawdziwym celem, a diament tylko odwróceniem uwagi?","1. Zbadać, kto interesował się monetą","2. Zapytać kuratorkę o monetę"],
-["Rozdział 4: Świadek","„To była kobieta“ — mówi strażnik. „Wysoka, w ciemnym płaszczu. Nie widziałem twarzy.”","Kobieta! To zawęża krąg podejrzanych. Kuratorka to kobieta. Sprzątaczka to kobieta.","1. Przesłuchać kuratorkę","2. Przesłuchać sprzątaczkę"],
-["Rozdział 4: Motyw","„Mój mąż jest chory“ — mówi kuratorka. „Rak. Leczenie kosztuje miliony. Ubezpieczenie tego nie pokrywa.”","Płacze. „Nie chciałam kraść. Ale nie miałam wyboru.”","Rozumiesz — miała motyw. Ale czy to wystarczy, żeby ją aresztować?","1. Aresztować kuratorkę","2. Szukać więcej dowodów"],
-["FINAŁ: Miłosierdzie","Dowiadujesz się, że mąż kuratorki miał raka. Leczenie kosztowało miliony. Ukradła diament, żeby go uratować.","Mąż zmarł tydzień temu. Olena płacze: „Zrobiłam to dla niego.”","Przekazujesz sprawę do sądu. Olena zostaje skazana, ale z łagodzeniem. Diament wraca do muzeum.","SPRAWA ROZWIĄZANA Z GODNOŚCIĄ","Zacząć od nowa","Do menu"],
-["Rozdział 4: Kolekcjoner","Sprawdzasz, kto interesował się monetą. Pojawia się nazwisko — kolekcjoner Petro Sydorienko. Tydzień temu był w muzeum.","Jedziesz do niego. Przyznaje, że chciał kupić monetę, ale muzeum odmówiło.","„Ale ja jej nie ukradłem!“ — mówi. „Mam alibi.”","1. Sprawdzić alibi","2. Wrócić do kuratorki"],
-["FINAŁ: Wskazówka kolekcjonera","Alibi Sydorienki się potwierdza. Jest niewinny. Ale daje ci nową wskazówkę — widział kuratorkę nocą przy muzeum.","Aresztujesz kuratorkę. Przyznaje się. Sprawa zamknięta.","SPRAWA ROZWIĄZANA!","Zacząć od nowa","Do menu"],
-["FINAŁ: Nierozwiązana tajemnica","Nie znajdujesz dość dowodów. Sprawę zamykają. Diament pozostaje zaginiony.","Ale wiesz — prawda jest gdzieś blisko. Wrócisz do tej sprawy.","SPRAWA ZAMKNIĘTA, ALE NIEROZWIĄZANA","Spróbuj ponownie","Do menu"]
-]}
-        };
-
-        function leaves(scene) {
-            var out = [], kids = scene.childNodes, i, el, cls;
-            for (i = 0; i < kids.length; i++) {
-                el = kids[i];
-                if (el.nodeType !== 1) continue;
-                cls = el.className || '';
-                if (cls === 'status' || cls === 'final' || cls === 'back-btn' || el.tagName === 'P' || el.tagName === 'BUTTON') out.push(el);
-            }
-            return out;
-        }
-
-        function applyLang() {
-            var t = TXT[lang];
-            if (!t) return;
-            document.title = t.ti;
-            var h = document.getElementsByTagName('h1')[0];
-            if (h) h.textContent = t.ti;
-            var scenes = document.querySelectorAll('.scene');
-            for (var i = 0; i < scenes.length && i < t.sc.length; i++) {
-                var lf = leaves(scenes[i]), a = t.sc[i];
-                for (var j = 0; j < lf.length && j < a.length; j++) lf[j].textContent = a[j];
-            }
-            document.documentElement.lang = lang;
-        }
-
-        applyLang();
-    </script>
+<div class="langsel">
+<select onchange="setLang(this.value)">
+<option value="en">English</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="pl">Polski</option>
+</select>
+</div>
+<h1 id="qtitle"></h1>
+<div class="savednote" id="savednote"></div>
+<div id="scene"></div>
+<div class="nav">
+<button onclick="restart()" id="b-restart"></button>
+<a href="index.html" id="b-back"></a>
+</div>
+<script>
+const UI={
+en:{title:"Detective Case #47",back:"Back to Menu",restart:"From the beginning",saved:"Progress restored (chapter %s)."},
+uk:{title:"Справа №47",back:"До меню",restart:"Спочатку",saved:"Прогрес відновлено (розділ %s)."},
+de:{title:"Detektivfall #47",back:"Zum Menü",restart:"Von vorn",saved:"Fortschritt wiederhergestellt (Kapitel %s)."},
+pl:{title:"Sprawa #47",back:"Do menu",restart:"Od początku",saved:"Przywrócono postęp (rozdział %s)."}};
+const S={
+en:{
+1:{st:"Chapter 1: Crime Scene",tx:["You are a police detective. Last night the museum's diamond 'Ocean Tears' worth $2 million was stolen.","The case is broken but the alarm never fired - the thief had the code. Three suspects: the guard, the curator, the cleaner."],ch:[["Question the guard",2],["Question the curator",3],["Question the cleaner",4]]},
+2:{st:"Chapter 2: The Guard",tx:["Guard Ivan Petrenko smokes nervously: 'I saw nothing. My shift was 22:00-06:00. At 03:00 I walked the perimeter; all quiet.'","The logs show motion at the display at 03:15 - but he claims he was at the far end of the building."],ch:[["Check the curator's alibi",3],["Check the cleaner's alibi",4],["Accuse the guard",6]]},
+3:{st:"Chapter 2: The Curator",tx:["Curator Olena Koval is calm: 'I was home; my husband confirms. By the way, I know who did it - Maria the cleaner. She had the keys.'","Cameras show her leaving at 20:00 but returning at 23:30 - an hour after closing."],ch:[["Back to the guard",2],["Question the cleaner",4],["Search for a hidden camera",5],["Accuse the curator",7]]},
+4:{st:"Chapter 2: The Cleaner",tx:["Cleaner Maria cries: 'I came at 06:00 as always. The case was already broken. I called police at once.'","Her phone confirms a call at 06:17. But a museum key-card is in her bag."],ch:[["Back to the guard",2],["Back to the curator",3],["Search for a hidden camera",5],["Accuse the cleaner",8]]},
+5:{st:"Chapter 3: The Hidden Camera",tx:["You find a hidden camera. The footage shows curator Olena Koval smashing the case at 02:30.","She used her own code to disable the alarm. Everything was planned."],ch:[["Arrest the curator",7],["Learn why she did it",9]]},
+6:{st:"Final: Wrong Call",tx:["You arrest the guard. A week later the real thief - the curator - is caught. The guard is released.","Your reputation is damaged; you are transferred."],fin:"CASE UNSOLVED"},
+7:{st:"Final: Justice",tx:["You arrest curator Olena Koval. She confesses: 'I needed money. My husband was ill; treatment cost millions.'","She used her code, broke the case, took the diamond. Her husband gave her an alibi, but cameras recorded everything. The diamond is found in her safe."],fin:"CASE SOLVED!"},
+8:{st:"Final: Wrong Call",tx:["You arrest the cleaner. She is innocent - the key-card was planted. The real thief escapes with the diamond.","A month later he is found abroad. The case closes."],fin:"CASE UNSOLVED"},
+9:{st:"Final: Mercy",tx:["You learn the curator's husband had cancer; treatment cost millions. She stole to save him.","He died a week ago. Olena weeps: 'I did it for him.' You hand the case to court; she is sentenced leniently. The diamond returns to the museum."],fin:"SOLVED WITH MERCY"}},
+uk:{
+1:{st:"Розділ 1: Місце злочину",tx:["Ви - детектив поліції. Учора вночі з музею викрали діамант 'Сльози океану' вартістю 2 мільйони доларів.","Вітрина розбита, але сигналізація не спрацювала - злочинець мав код. Троє підозрюваних: охоронець, куратор, прибиральниця."],ch:[["Допитати охоронця",2],["Допитати куратора",3],["Допитати прибиральницю",4]]},
+2:{st:"Розділ 2: Охоронець",tx:["Охоронець Іван Петренко нервово курить: 'Я нічого не бачив. Зміна 22:00-06:00. О 03:00 обходив периметр - все спокійно.'","Журнали фіксують рух біля вітрини о 03:15, але він каже, що був на іншому кінці будівлі."],ch:[["Перевірити алібі куратора",3],["Перевірити алібі прибиральниці",4],["Звинуватити охоронця",6]]},
+3:{st:"Розділ 2: Куратор",tx:["Куратор Олена Коваль спокійна: 'Я була вдома, чоловік підтвердить. До речі, я знаю хто це - прибиральниця Марія. Вона мала ключі.'","Камери показують: вийшла о 20:00, але повернулась о 23:30 - через годину після закриття."],ch:[["Повернутись до охоронця",2],["Допитати прибиральницю",4],["Шукати приховану камеру",5],["Звинуватити куратора",7]]},
+4:{st:"Розділ 2: Прибиральниця",tx:["Прибиральниця Марія плаче: 'Прийшла о 06:00 як завжди. Вітрина вже розбита. Одразу зателефонувала поліції.'","Телефон підтверджує дзвінок о 06:17. Але в сумці - ключ-карта музею."],ch:[["Повернутись до охоронця",2],["Повернутись до куратора",3],["Шукати приховану камеру",5],["Звинуватити прибиральницю",8]]},
+5:{st:"Розділ 3: Прихована камера",tx:["Ви знаходите приховану камеру. На записі куратор Олена Коваль розбиває вітрину о 02:30.","Вона використала свій код для відключення сигналізації. Все було сплановано."],ch:[["Заарештувати куратора",7],["Дізнатись, чому вона це зробила",9]]},
+6:{st:"Фінал: Помилка",tx:["Ви арештовуєте охоронця. Через тиждень ловлять справжнього злодія - куратора. Охоронця звільняють.","Вашу репутацію підірвано; вас переводять."],fin:"СПРАВУ НЕ РОЗКРИТО"},
+7:{st:"Фінал: Правосуддя",tx:["Ви арештовуєте куратора Олену Коваль. Вона зізнається: 'Мені потрібні були гроші. Чоловік хворів, лікування коштувало мільйони.'","Вона використала свій код, розбила вітрину, вкрала діамант. Чоловік дав алібі, але камери все зафіксували. Діамант знайдено в сейфі."],fin:"СПРАВУ РОЗКРИТО!"},
+8:{st:"Фінал: Помилка",tx:["Ви арештовуєте прибиральницю. Вона невинна - ключ-карту підкинули. Справжній злодій тікає з діамантом.","Через місяць його знаходять за кордоном. Справу закривають."],fin:"СПРАВУ НЕ РОЗКРИТО"},
+9:{st:"Фінал: Милосердя",tx:["Ви дізнаєтесь: чоловік куратора хворів на рак, лікування коштувало мільйони. Вона вкрала, щоб врятувати його.","Він помер тиждень тому. Олена плаче: 'Я зробила це для нього.' Ви передаєте справу суду; їй дають пом'якшений вирок. Діамант повертають музею."],fin:"РОЗКРИТО З МИЛОСЕРДЯМ"}},
+de:{
+1:{st:"Kapitel 1: Tatort",tx:["Du bist Kriminaldetektiv. Gestern Nacht wurde der Diamant 'Tränen des Ozeans' (2 Mio. $) aus dem Museum gestohlen.","Die Vitrine ist zerbrochen, doch der Alarm blieb stumm - der Dieb hatte den Code. Drei Verdächtige: Wächter, Kuratorin, Reinigungskraft."],ch:[["Den Wächter befragen",2],["Die Kuratorin befragen",3],["Die Reinigungskraft befragen",4]]},
+2:{st:"Kapitel 2: Der Wächter",tx:["Wächter Ivan Petrenko raucht nervös: 'Ich sah nichts. Schicht 22-06 Uhr. Um 03:00 ging ich die Runde; alles ruhig.'","Das Protokoll zeigt Bewegung um 03:15 - doch er will am anderen Ende des Gebäudes gewesen sein."],ch:[["Alibi der Kuratorin prüfen",3],["Alibi der Reinigungskraft prüfen",4],["Den Wächter beschuldigen",6]]},
+3:{st:"Kapitel 2: Die Kuratorin",tx:["Kuratorin Olena Koval ist ruhig: 'Ich war zu Hause, mein Mann bestätigt. Übrigens: Maria die Reinigungskraft hat die Schlüssel.'","Kameras zeigen: ging um 20:00, kam um 23:30 zurück - eine Stunde nach Schließung."],ch:[["Zurück zum Wächter",2],["Die Reinigungskraft befragen",4],["Versteckte Kamera suchen",5],["Die Kuratorin beschuldigen",7]]},
+4:{st:"Kapitel 2: Die Reinigungskraft",tx:["Maria weint: 'Ich kam um 06:00 wie immer. Die Vitrine war schon kaputt. Ich rief sofort die Polizei.'","Ihr Telefon bestätigt den Anruf um 06:17. Doch in ihrer Tasche: eine Museumskarte."],ch:[["Zurück zum Wächter",2],["Zurück zur Kuratorin",3],["Versteckte Kamera suchen",5],["Maria beschuldigen",8]]},
+5:{st:"Kapitel 3: Die versteckte Kamera",tx:["Du findest eine versteckte Kamera. Die Aufnahme zeigt Kuratorin Olena Koval, wie sie um 02:30 die Vitrine zerschlägt.","Sie nutzte ihren eigenen Code, um den Alarm abzuschalten. Alles war geplant."],ch:[["Die Kuratorin verhaften",7],["Erfahren, warum sie es tat",9]]},
+6:{st:"Finale: Fehlgriff",tx:["Du verhaftest den Wächter. Eine Woche später wird die wahre Diebin - die Kuratorin - gefasst. Der Wächter wird freigelassen.","Dein Ruf ist beschädigt; du wirst versetzt."],fin:"FALL UNGELÖST"},
+7:{st:"Finale: Gerechtigkeit",tx:["Du verhaftest Kuratorin Olena Koval. Sie gesteht: 'Ich brauchte Geld. Mein Mann war krank; die Behandlung kostete Millionen.'","Sie nutzte ihren Code, brach die Vitrine, nahm den Diamanten. Ihr Mann gab ihr ein Alibi, doch Kameras zeichneten alles auf. Der Diamant wird in ihrem Safe gefunden."],fin:"FALL GELÖST!"},
+8:{st:"Finale: Fehlgriff",tx:["Du verhaftest die Reinigungskraft. Sie ist unschuldig - die Karte wurde ihr untergeschoben. Der wahre Dieb entkommt mit dem Diamanten.","Einen Monat später wird er im Ausland gefunden. Der Fall wird geschlossen."],fin:"FALL UNGELÖST"},
+9:{st:"Finale: Milde",tx:["Du erfährst: Der Mann der Kuratorin hatte Krebs; die Behandlung kostete Millionen. Sie stahl, um ihn zu retten.","Er starb vor einer Woche. Olena weint: 'Ich tat es für ihn.' Du übergibst den Fall dem Gericht; sie wird mild bestraft. Der Diamant kehrt ins Museum zurück."],fin:"MIT MILDE GELÖST"}},
+pl:{
+1:{st:"Rozdział 1: Miejsce zbrodni",tx:["Jesteś detektywem. Wczoraj w nocy skradziono diament 'Łzy oceanu' (2 mln $) z muzeum.","Witryna rozbita, ale alarm milczał - złodziej miał kod. Trzech podejrzanych: stróż, kuratorka, sprzątaczka."],ch:[["Przesłuchaj stróża",2],["Przesłuchaj kuratorkę",3],["Przesłuchaj sprzątaczkę",4]]},
+2:{st:"Rozdział 2: Stróż",tx:["Stróż Ivan Petrenko nerwowo pali: 'Nic nie widziałem. Zmiana 22-06. O 03:00 obchodziłem teren; spokojnie.'","Logi pokazują ruch o 03:15 - ale on twierdzi, że był na drugim końcu budynku."],ch:[["Sprawdź alibi kuratorki",3],["Sprawdź alibi sprzątaczki",4],["Oskarż stróża",6]]},
+3:{st:"Rozdział 2: Kuratorka",tx:["Kuratorka Olena Koval spokojna: 'Byłam w domu, mąż potwierdzi. Nawiasem: Maria sprzątaczka ma klucze.'","Kamery: wyszła o 20:00, wróciła o 23:30 - godzinę po zamknięciu."],ch:[["Wróć do stróża",2],["Przesłuchaj sprzątaczkę",4],["Szukaj ukrytej kamery",5],["Oskarż kuratorkę",7]]},
+4:{st:"Rozdział 2: Sprzątaczka",tx:["Maria płacze: 'Przyszłam o 06:00 jak zawsze. Witryna już rozbita. Od razu zadzwoniłam na policję.'","Telefon potwierdza 06:17. Ale w torbie: karta muzealna."],ch:[["Wróć do stróża",2],["Wróć do kuratorki",3],["Szukaj ukrytej kamery",5],["Oskarż sprzątaczkę",8]]},
+5:{st:"Rozdział 3: Ukryta kamera",tx:["Znajdujesz ukrytą kamerę. Nagranie pokazuje kuratorkę Olenę Koval rozbijającą witrynę o 02:30.","Użyła własnego kodu, by wyłączyć alarm. Wszystko zaplanowane."],ch:[["Aresztuj kuratorkę",7],["Dowiedz się, czemu to zrobiła",9]]},
+6:{st:"Finał: Pomyłka",tx:["Aresztujesz stróża. Tydzień później łapią prawdziwą złodziejkę - kuratorkę. Stróża zwalniają.","Twoja reputacja ucierpiała; przenoszą cię."],fin:"SPRAWA NIEROZWIĄZANA"},
+7:{st:"Finał: Sprawiedliwość",tx:["Aresztujesz kuratorkę Olenę Koval. Przyznaje: 'Potrzebowałam pieniędzy. Mąż chorował; leczenie kosztowało miliony.'","Użyła kodu, rozbiła witrynę, wzięła diament. Mąż dał alibi, ale kamery nagrały wszystko. Diament w jej sejfie."],fin:"SPRAWA ROZWIĄZANA!"},
+8:{st:"Finał: Pomyłka",tx:["Aresztujesz sprzątaczkę. Jest niewinna - kartę podrzucono. Prawdziwy złodziej ucieka z diamentem.","Miesiąc później znajdują go za granicą. Sprawę zamykają."],fin:"SPRAWA NIEROZWIĄZANA"},
+9:{st:"Finał: Łaska",tx:["Dowiadujesz się: mąż kuratorki miał raka; leczenie kosztowało miliony. Ukradła, by go uratować.","Zmarł tydzień temu. Olena płacze: 'Zrobiłam to dla niego.' Oddajesz sprawę sądowi; łagodny wyrok. Diament wraca do muzeum."],fin:"ROZWIĄZANA Z ŁASKĄ"}}};
+let lang=localStorage.getItem('language')||'en';if(!S[lang])lang='en';
+let cur=1;
+function setLang(l){lang=l;localStorage.setItem('language',l);render(cur,true);}
+function restart(){localStorage.removeItem('quest_detective');render(1);}
+function go(n){cur=n;localStorage.setItem('quest_detective',''+n);render(n);}
+function render(n,keep){cur=n;
+const u=UI[lang],sc=S[lang][n];
+document.getElementById('qtitle').textContent=u.title;
+document.getElementById('b-back').textContent=u.back;
+document.getElementById('b-restart').textContent=u.restart;
+const saved=+(localStorage.getItem('quest_detective')||0);
+document.getElementById('savednote').textContent=(!keep&&saved>1&&n===saved)?u.saved.replace('%s',saved):'';
+let h='<div class="status">'+sc.st+'</div>';
+sc.tx.forEach(function(p){h+='<p>'+p+'</p>';});
+if(sc.fin){h+='<div class="final">'+sc.fin+'</div>';localStorage.setItem('detective_done','1');}
+else{sc.ch.forEach(function(c){h+='<button class="choice" onclick="go('+c[1]+')">'+c[0]+'</button>';});}
+document.getElementById('scene').innerHTML=h;
+document.querySelector('.langsel select').value=lang;
+window.scrollTo(0,0);}
+const saved=+(localStorage.getItem('quest_detective')||0);
+render(saved>1?saved:1,true);
+if(saved>1)document.getElementById('savednote').textContent=UI[lang].saved.replace('%s',saved);
+</script>
 </body>
 </html>
