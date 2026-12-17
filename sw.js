@@ -1,29 +1,58 @@
-const CACHE = 'kindle-games-v1';
-const CORE = ['./', 'index.html', 'manifest.json', 'icon.svg', 'about.html', 'stats.html', '404.html', 'modern/index.html', 'classic/index.html'];
+const CACHE = 'kindle-games-v3.4';
+
+const CORE = [
+  './', 'index.html', 'manifest.json', 'icon.svg',
+  'about.html', 'stats.html', 'records.html', '404.html',
+  'modern/index.html', 'classic/index.html',
+  'modern/sudoku.html', 'modern/minesweeper.html', 'modern/puzzle15.html',
+  'modern/game2048.html', 'modern/tetris.html', 'modern/lightsout.html',
+  'modern/hanoi.html', 'modern/mastermind.html', 'modern/solitaire.html',
+  'modern/snake.html', 'modern/reaction.html', 'modern/tictactoe.html',
+  'modern/memory.html', 'modern/simon.html', 'modern/pong.html',
+  'modern/bowling.html', 'modern/melody.html', 'modern/whack.html',
+  'modern/hangman.html', 'modern/wordle.html', 'modern/quiz.html',
+  'modern/chess.html', 'modern/connect4.html', 'modern/reversi.html',
+  'modern/yahtzee.html',
+  'classic/lighthouse.html', 'classic/spacestation.html', 'classic/castle.html',
+  'classic/detective.html', 'classic/shipwreck.html', 'classic/train.html',
+  'classic/pirate.html', 'classic/riddles.html',
+  'classic/capitals/index.html', 'classic/maze/index.html'
+];
 
 self.addEventListener('install', function(e) {
-  e.waitUntil(caches.open(CACHE).then(function(c) { return c.addAll(CORE); }));
+  e.waitUntil(
+    caches.open(CACHE).then(function(c) {
+      return Promise.all(CORE.map(function(url) {
+        return c.add(url).catch(function() { console.warn('skip', url); });
+      }));
+    })
+  );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', function(e) {
-  e.waitUntil(caches.keys().then(function(keys) {
-    return Promise.all(keys.filter(function(k) { return k !== CACHE; }).map(function(k) { return caches.delete(k); }));
-  }));
+  e.waitUntil(
+    caches.keys().then(function(keys) {
+      return Promise.all(keys.filter(function(k) { return k !== CACHE; }).map(function(k) { return caches.delete(k); }));
+    })
+  );
   self.clients.claim();
 });
 
 self.addEventListener('fetch', function(e) {
+  if (e.request.method !== 'GET') return;
   e.respondWith(
     caches.match(e.request).then(function(r) {
       if (r) return r;
       return fetch(e.request).then(function(resp) {
-        if (resp.ok && e.request.method === 'GET') {
+        if (resp.ok) {
           var clone = resp.clone();
           caches.open(CACHE).then(function(c) { c.put(e.request, clone); });
         }
         return resp;
-      }).catch(function() { return caches.match('404.html'); });
+      }).catch(function() {
+        return caches.match('404.html');
+      });
     })
   );
 });
