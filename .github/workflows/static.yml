@@ -1,7 +1,9 @@
 # .github/workflows/static.yml
-# Replace the ENTIRE content of your existing "Deploy static content to Pages"
-# workflow file with this. Fixes: "No artifacts named github-pages were found"
-# (old upload-artifact v3 API is invisible to deploy-pages v4/v5).
+# Replace the ENTIRE existing "Deploy static content to Pages" workflow with this.
+# Fixes "Found 0 artifact(s) / No artifacts named github-pages were found":
+#  - upload-pages-artifact@v3 (artifact API v4, readable by deploy-pages@v4)
+#  - explicit `actions: read` so deploy-pages can list the run's artifacts
+#  - automatic retry when the Pages artifact-metadata API flakes
 name: Deploy static content to Pages
 
 on:
@@ -13,6 +15,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: "pages"
@@ -22,9 +25,9 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -39,4 +42,14 @@ jobs:
 
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait before retry
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Retry deploy to GitHub Pages
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
