@@ -45,7 +45,13 @@
                 letters:'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ'},
             pl:{t:"Wisielec",d:"Zgadnij słowo, klikając litery",left:"Pozostało prób",win:"Wygrałeś!",lose:"Przegrałeś! Słowo brzmiało: ",wins:"Zwycięstwa",bn:"Nowa gra",bb:"Menu",
                 words:['KSIĄŻKA','EKRAN','SŁOWO','WYKRES','TEKST','STRONA','ROZDZIAŁ','AUTOR','OPOWIADANIE','BIBLIOTEKA'],
-                letters:'ABCDEFGHIJKLMNOPRSTUWYZĄĆĘŁŃÓŚŹŻ'}
+                letters:'ABCDEFGHIJKLMNOPRSTUWYZĄĆĘŁŃÓŚŹŻ'},
+            es:{t:"El Ahorcado",d:"Adivina la palabra tocando las letras",left:"Intentos restantes",win:"¡Ganaste!",lose:"¡Perdiste! La palabra era: ",wins:"Victorias",bn:"Nueva partida",bb:"Menú",
+                words:['LIBRO','PANTALLA','PALABRA','GRÁFICO','TEXTO','PÁGINA','CAPÍTULO','AUTOR','HISTORIA','BIBLIOTECA'],
+                letters:'ABCDEFGHIJKLMNÑOPQRSTUVWXYZÁÉÍÓÚ'},
+            it:{t:"L’impiccato",d:"Indovina la parola toccando le lettere",left:"Tentativi rimasti",win:"Hai vinto!",lose:"Hai perso! La parola era: ",wins:"Vittorie",bn:"Nuova partita",bb:"Menu",
+                words:['LIBRO','SCHERMO','PAROLA','GRAFICO','TESTO','PAGINA','CAPITOLO','AUTORE','STORIA','BIBLIOTECA'],
+                letters:'ABCDEFGHIJKLMNOPQRSTUVWXYZ'}
         };
         let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
         document.documentElement.lang=lang;

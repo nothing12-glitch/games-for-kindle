@@ -25,7 +25,9 @@ const L={
 en:{t:"Pong",d:"First to 5 points wins. Hold ◀ ▶ to move.",you:"You",ai:"CPU",w:"You won!",l:"CPU won!",bn:"New Game",bb:"Menu"},
 uk:{t:"Понг",d:"Перший до 5 очок виграє. Тримай ◀ ▶ для руху.",you:"Ти",ai:"ПК",w:"Ти виграв!",l:"ПК виграв!",bn:"Нова гра",bb:"Меню"},
 de:{t:"Pong",d:"Wer zuerst 5 Punkte hat, gewinnt. ◀ ▶ halten.",you:"Du",ai:"CPU",w:"Du hast gewonnen!",l:"CPU gewann!",bn:"Neues Spiel",bb:"Menü"},
-pl:{t:"Pong",d:"Kto pierwszy zdobędzie 5 punktów, wygrywa. Trzymaj ◀ ▶.",you:"Ty",ai:"CPU",w:"Wygrałeś!",l:"CPU wygrał!",bn:"Nowa gra",bb:"Menu"}};
+pl:{t:"Pong",d:"Kto pierwszy zdobędzie 5 punktów, wygrywa. Trzymaj ◀ ▶.",you:"Ty",ai:"CPU",w:"Wygrałeś!",l:"CPU wygrał!",bn:"Nowa gra",bb:"Menu"},
+es:{t:"Pong",d:"Gana el primero que llegue a 5 puntos. Mantén ◀ ▶ para mover.",you:"Tú",ai:"CPU",w:"¡Ganaste!",l:"¡Ganó la CPU!",bn:"Nueva partida",bb:"Menú"},
+it:{t:"Pong",d:"Vince il primo che arriva a 5 punti. Tieni ◀ ▶ per muoverti.",you:"Tu",ai:"CPU",w:"Hai vinto!",l:"Ha vinto la CPU!",bn:"Nuova partita",bb:"Menu"}};
 let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
 const cv=document.getElementById('cv'),cx=cv.getContext('2d');
 let px,ax,bx,by,vx,vy,ps,as,over,loop,mv=0;

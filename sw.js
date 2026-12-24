@@ -1,4 +1,4 @@
-const CACHE = 'kindle-games-v3.8';
+const CACHE = 'kindle-games-v3.9';
 
 const CORE = [
   './', 'index.html', 'manifest.json', 'icon.svg',
@@ -12,11 +12,12 @@ const CORE = [
   'modern/bowling.html', 'modern/melody.html', 'modern/whack.html',
   'modern/hangman.html', 'modern/wordle.html', 'modern/quiz.html',
   'modern/chess.html', 'modern/connect4.html', 'modern/reversi.html',
-  'modern/battleship.html', 'modern/checkers.html',
+  'modern/battleship.html', 'modern/checkers.html', 'modern/yahtzee.html',
   'classic/lighthouse.html', 'classic/spacestation.html', 'classic/castle.html',
   'classic/detective.html', 'classic/shipwreck.html', 'classic/train.html',
   'classic/riddles.html',
-  'classic/capitals/index.html', 'classic/maze/index.html', 'classic/mine/index.html'
+  'classic/capitals/index.html', 'classic/maze/index.html', 'classic/mine/index.html',
+  'classic/radio/index.html'
 ];
 
 self.addEventListener('install', function(e) {

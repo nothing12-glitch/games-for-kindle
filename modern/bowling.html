@@ -31,7 +31,9 @@ const L={
 en:{t:"Bowling",d:"Press STOP when the marker is in the center! 10 frames.",stop:"STOP!",frame:"Frame",total:"Total",best:"Best",over:"Game over!",bn:"New Game",bb:"Menu"},
 uk:{t:"Боулінг",d:"Натисни STOP, коли маркер у центрі! 10 фреймів.",stop:"STOP!",frame:"Фрейм",total:"Разом",best:"Рекорд",over:"Гра завершена!",bn:"Нова гра",bb:"Меню"},
 de:{t:"Bowling",d:"Drücke STOP, wenn die Markierung in der Mitte ist! 10 Durchgänge.",stop:"STOP!",frame:"Durchgang",total:"Gesamt",best:"Best",over:"Spiel vorbei!",bn:"Neues Spiel",bb:"Menü"},
-pl:{t:"Kręgle",d:"Naciśnij STOP, gdy znacznik jest na środku! 10 rund.",stop:"STOP!",frame:"Runda",total:"Razem",best:"Rekord",over:"Koniec gry!",bn:"Nowa gra",bb:"Menu"}};
+pl:{t:"Kręgle",d:"Naciśnij STOP, gdy znacznik jest na środku! 10 rund.",stop:"STOP!",frame:"Runda",total:"Razem",best:"Rekord",over:"Koniec gry!",bn:"Nowa gra",bb:"Menu"},
+es:{t:"Bolos",d:"¡Pulsa STOP cuando el marcador esté en el centro! 10 turnos.",stop:"¡STOP!",frame:"Turno",total:"Total",best:"Récord",over:"¡Fin de la partida!",bn:"Nueva partida",bb:"Menú"},
+it:{t:"Bowling",d:"Premi STOP quando il marcatore è al centro! 10 frame.",stop:"STOP!",frame:"Frame",total:"Totale",best:"Record",over:"Partita finita!",bn:"Nuova partita",bb:"Menu"}};
 let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
 let frames,fi,standing,pos,dir,loop,over;
 const bar=document.getElementById('bar'),cur=document.getElementById('cur');

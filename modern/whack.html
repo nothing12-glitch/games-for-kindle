@@ -59,7 +59,9 @@ const L={
 en:{t:"Whack-a-Mole",bb:"Menu",score:"Score",combo:"Combo",time:"Time",best:"Best",over:"Time! Score:",ready:"Tap any hole to start!",easy:"Easy",normal:"Normal",hard:"Hard",re:"Restart"},
 uk:{t:"Whack-a-Mole",bb:"Меню",score:"Рахунок",combo:"Комбо",time:"Час",best:"Рекорд",over:"Час! Рахунок:",ready:"Торкнись будь-якої нори, щоб почати!",easy:"Легко",normal:"Норма",hard:"Важко",re:"Заново"},
 de:{t:"Whack-a-Mole",bb:"Menü",score:"Punkte",combo:"Kombo",time:"Zeit",best:"Best",over:"Zeit! Punkte:",ready:"Tippe ein Loch zum Starten!",easy:"Leicht",normal:"Normal",hard:"Schwer",re:"Neustart"},
-pl:{t:"Whack-a-Mole",bb:"Menu",score:"Wynik",combo:"Kombo",time:"Czas",best:"Rekord",over:"Czas! Wynik:",ready:"Dotknij nory, aby zacząć!",easy:"Łatwo",normal:"Normalnie",hard:"Trudno",re:"Od nowa"}};
+pl:{t:"Whack-a-Mole",bb:"Menu",score:"Wynik",combo:"Kombo",time:"Czas",best:"Rekord",over:"Czas! Wynik:",ready:"Dotknij nory, aby zacząć!",easy:"Łatwo",normal:"Normalnie",hard:"Trudno",re:"Od nowa"},
+es:{t:"Golpea al Topo",bb:"Menú",score:"Puntos",combo:"Combo",time:"Tiempo",best:"Récord",over:"¡Se acabó el tiempo! Puntos:",ready:"¡Toca un agujero para empezar!",easy:"Fácil",normal:"Normal",hard:"Difícil",re:"Reiniciar"},
+it:{t:"Batti la Talpa",bb:"Menu",score:"Punti",combo:"Combo",time:"Tempo",best:"Record",over:"Tempo scaduto! Punti:",ready:"Tocca una tana per iniziare!",easy:"Facile",normal:"Normale",hard:"Difficile",re:"Ricomincia"}};
 let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
 const DIFF={easy:{spawn:900,up:1100},normal:{spawn:650,up:800},hard:{spawn:430,up:560}};
 let diff='normal',len=30,grid=3,score=0,combo=0,timeLeft=30,running=false,armed=false;

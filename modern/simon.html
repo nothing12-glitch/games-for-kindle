@@ -26,7 +26,9 @@ const L={
 en:{t:"Simon",d:"Watch the sequence, then repeat it.",lv:"Level",b:"Best",go:"Wrong! Game over.",ready:"Watch...",go2:"Your turn!",bs:"Start",bb:"Menu"},
 uk:{t:"Саймон",d:"Дивись послідовність, потім повтори.",lv:"Рівень",b:"Рекорд",go:"Невірно! Гра завершена.",ready:"Дивись...",go2:"Твоя черга!",bs:"Старт",bb:"Меню"},
 de:{t:"Simon",d:"Beobachte die Sequenz, dann wiederhole sie.",lv:"Level",b:"Best",go:"Falsch! Spiel vorbei.",ready:"Aufpassen...",go2:"Du bist dran!",bs:"Start",bb:"Menü"},
-pl:{t:"Simon",d:"Obserwuj sekwencję, potem ją powtórz.",lv:"Poziom",b:"Rekord",go:"Źle! Koniec gry.",ready:"Patrz...",go2:"Twoja kolej!",bs:"Start",bb:"Menu"}};
+pl:{t:"Simon",d:"Obserwuj sekwencję, potem ją powtórz.",lv:"Poziom",b:"Rekord",go:"Źle! Koniec gry.",ready:"Patrz...",go2:"Twoja kolej!",bs:"Start",bb:"Menu"},
+es:{t:"Simón",d:"Observa la secuencia y luego repítela.",lv:"Nivel",b:"Récord",go:"¡Mal! Fin del juego.",ready:"Mira...",go2:"¡Tu turno!",bs:"Inicio",bb:"Menú"},
+it:{t:"Simon",d:"Osserva la sequenza e poi ripeti.",lv:"Livello",b:"Record",go:"Sbagliato! Fine del gioco.",ready:"Guarda...",go2:"Tocca a te!",bs:"Inizio",bb:"Menu"}};
 let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
 let seq=[],pos=0,accept=false,gameId=0,pending=null;
 const padsEl=document.getElementById('pads');

@@ -30,7 +30,9 @@ const L={
 en:{t:"Lights Out",d:"Turn off all lights! Tapping a cell toggles it and its neighbors.",m:"Moves",b:"Best",w:"You won!",bn:"New Game",bb:"Menu"},
 uk:{t:"Вимкнути світло",d:"Вимкніть усі лампочки! Натискання перемикає клітинку та сусідні.",m:"Ходи",b:"Рекорд",w:"Ви виграли!",bn:"Нова гра",bb:"Меню"},
 de:{t:"Lichter aus",d:"Schalte alle Lichter aus! Tippen schaltet Zelle und Nachbarn um.",m:"Züge",b:"Best",w:"Gewonnen!",bn:"Neues Spiel",bb:"Menü"},
-pl:{t:"Zgaś światła",d:"Zgaś wszystkie światła! Dotknięcie zmienia komórkę i sąsiadów.",m:"Ruchy",b:"Rekord",w:"Wygrałeś!",bn:"Nowa gra",bb:"Menu"}};
+pl:{t:"Zgaś światła",d:"Zgaś wszystkie światła! Dotknięcie zmienia komórkę i sąsiadów.",m:"Ruchy",b:"Rekord",w:"Wygrałeś!",bn:"Nowa gra",bb:"Menu"},
+es:{t:"Apaga las luces",d:"¡Apaga todas las luces! Tocar una casilla la cambia a ella y a sus vecinas.",m:"Movimientos",b:"Récord",w:"¡Ganaste!",bn:"Nueva partida",bb:"Menú"},
+it:{t:"Spegni le luci",d:"Spegni tutte le luci! Toccare una casella cambia lei e le sue vicine.",m:"Mosse",b:"Record",w:"Hai vinto!",bn:"Nuova partita",bb:"Menu"}};
 let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
 let g,moves,done;
 function init(){g=Array(25).fill(0);moves=0;done=false;

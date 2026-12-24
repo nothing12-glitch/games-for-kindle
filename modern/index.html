@@ -27,6 +27,8 @@ h1{font-size:28px;text-align:center;margin-bottom:10px}
 <option value="uk" id="lang-uk">Українська</option>
 <option value="de" id="lang-de">Deutsch</option>
 <option value="pl" id="lang-pl">Polski</option>
+<option value="es" id="lang-es">Español</option>
+<option value="it" id="lang-it">Italiano</option>
 </select>
 </div>
 
@@ -66,6 +68,7 @@ h1{font-size:28px;text-align:center;margin-bottom:10px}
 <a href="chess.html" onclick="track('chess')" class="game-card"><div class="title" id="chess-t">Chess</div><div class="desc" id="chess-d">Classic 8x8 board</div></a>
 <a href="connect4.html" onclick="track('connect4')" class="game-card"><div class="title" id="connect4-t">Connect 4</div><div class="desc" id="connect4-d">Line up 4 discs</div></a>
 <a href="reversi.html" onclick="track('reversi')" class="game-card"><div class="title" id="reversi-t">Reversi</div><div class="desc" id="reversi-d">Flip the discs</div></a>
+<a href="yahtzee.html" onclick="track('yahtzee')" class="game-card"><div class="title" id="yahtzee-t">Dice (Yahtzee)</div><div class="desc" id="yahtzee-d">Roll and score</div></a>
 <a href="battleship.html" onclick="track('battleship')" class="game-card"><div class="title" id="battleship-t">Battleship</div><div class="desc" id="battleship-d">Sink all enemy ships</div></a>
 <a href="checkers.html" onclick="track('checkers')" class="game-card"><div class="title" id="checkers-t">Checkers</div><div class="desc" id="checkers-d">Jump and crown kings</div></a>
 </div></div>
@@ -83,23 +86,33 @@ const T={
 en:{title:"Modern Games",subtitle:"Optimized for touchscreen Kindle",puzzles:"Puzzles & Logic",arcade:"Arcade Games",word:"Word Games",board:"Board Games",progress:"Progress",back:"Back to Home",records:["Records Table","High scores & player stats"],whack:["Whack-a-Mole","Hit moles, build combos"],
 sudoku:["Sudoku","Classic logic puzzle"],minesweeper:["Minesweeper","Find all mines"],puzzle15:["Puzzle 15","Arrange numbers"],game2048:["2048","Combine numbers"],tetris:["Tetris","Block-stacking game"],lightsout:["Lights Out","Turn off all lights"],mastermind:["Mastermind","Crack the secret code"],solitaire:["Solitaire Golf","Clear the columns"],
 snake:["Snake","Classic arcade"],reaction:["Reaction Test","Test your speed"],tictactoe:["Tic-Tac-Toe","Play vs computer"],memory:["Memory","Find matching pairs"],simon:["Simon","Repeat the sequence"],pong:["Pong","Arcade classic vs AI"],bowling:["Bowling","Stop the marker in center"],melody:["Melody Memory","Repeat the melody"],
-hangman:["Hangman","Guess the word"],wordle:["Word Guess","5-letter word game"],quiz:["Quiz","10 questions"],chess:["Chess","Classic 8x8 board"],connect4:["Connect 4","Line up 4 discs"],reversi:["Reversi","Flip the discs"],battleship:["Battleship","Sink all enemy ships"],checkers:["Checkers","Jump and crown kings"],
+hangman:["Hangman","Guess the word"],wordle:["Word Guess","5-letter word game"],quiz:["Quiz","10 questions"],chess:["Chess","Classic 8x8 board"],connect4:["Connect 4","Line up 4 discs"],reversi:["Reversi","Flip the discs"],battleship:["Battleship","Sink all enemy ships"],checkers:["Checkers","Jump and crown kings"],yahtzee:["Dice (Yahtzee)","Roll and score"],
 stats:["Stats & Achievements","Your records and badges"]},
 uk:{title:"Сучасні ігри",subtitle:"Оптимізовано для сенсорного Kindle",puzzles:"Головоломки",arcade:"Аркади",word:"Словесні ігри",board:"Настільні ігри",progress:"Прогрес",back:"На головну",records:["Таблиця рекордів","Рекорди та статистика гравця"],whack:["Whack-a-Mole","Бий кротів, збирай комбо"],
 sudoku:["Судоку","Класична логічна гра"],minesweeper:["Сапер","Знайди всі міни"],puzzle15:["П'ятнашки","Розташуй числа"],game2048:["2048","З'єднуй числа"],tetris:["Тетріс","Гра з блоками"],lightsout:["Вимкнути світло","Вимкни всі лампочки"],mastermind:["Mastermind","Розгадай секретний код"],solitaire:["Пасьянс Golf","Очисти колонки"],
 snake:["Змійка","Класична аркада"],reaction:["Тест на реакцію","Перевір швидкість"],tictactoe:["Хрестики-нулики","Гра проти комп'ютера"],memory:["Меморі","Знайди пари карток"],simon:["Саймон","Повтори послідовність"],pong:["Понг","Аркадна класика проти ШІ"],bowling:["Боулінг","Зупини маркер у центрі"],melody:["Музична пам'ять","Повтори мелодію"],
-hangman:["Шибениця","Вгадай слово"],wordle:["Вгадай слово","Слово з 5 літер"],quiz:["Вікторина","10 питань"],chess:["Шахи","Класична гра"],connect4:["Чотири поспіль","Зібери 4 фішки"],reversi:["Реверсі","Перевертай фішки"],battleship:["Морський бій","Потопи всі кораблі"],checkers:["Шашки","Бий і йди в дамки"],
+hangman:["Шибениця","Вгадай слово"],wordle:["Вгадай слово","Слово з 5 літер"],quiz:["Вікторина","10 питань"],chess:["Шахи","Класична гра"],connect4:["Чотири поспіль","Зібери 4 фішки"],reversi:["Реверсі","Перевертай фішки"],battleship:["Морський бій","Потопи всі кораблі"],checkers:["Шашки","Бий і йди в дамки"],yahtzee:["Кості (Yahtzee)","Кидай та набирай"],
 stats:["Статистика та досягнення","Твої рекорди та значки"]},
 de:{title:"Moderne Spiele",subtitle:"Optimiert für Touchscreen Kindle",puzzles:"Puzzles",arcade:"Arcade",word:"Wortspiele",board:"Brettspiele",progress:"Fortschritt",back:"Zurück",records:["Bestenliste","Rekorde & Spielerstatistik"],whack:["Whack-a-Mole","Maulwürfe treffen, Kombos bauen"],
 sudoku:["Sudoku","Logikrätsel"],minesweeper:["Minesweeper","Minen finden"],puzzle15:["Puzzle 15","Zahlen ordnen"],game2048:["2048","Zahlen kombinieren"],tetris:["Tetris","Block-Spiel"],lightsout:["Lichter aus","Alle Lichter aus"],mastermind:["Mastermind","Knackle den Code"],solitaire:["Solitaire Golf","Spalten leeren"],
 snake:["Snake","Arcade-Spiel"],reaction:["Reaktionstest","Geschwindigkeit testen"],tictactoe:["Tic-Tac-Toe","Gegen Computer"],memory:["Memory","Paare finden"],simon:["Simon","Sequenz wiederholen"],pong:["Pong","Arcade-Klassiker gegen KI"],bowling:["Bowling","Markierung in der Mitte stoppen"],melody:["Melodie-Gedächtnis","Melodie wiederholen"],
-hangman:["Galgenmännchen","Wort erraten"],wordle:["Wort-Raten","5-Buchstaben-Wort"],quiz:["Quiz","10 Fragen"],chess:["Schach","Brettspiel"],connect4:["Vier gewinnt","4 in eine Reihe"],reversi:["Reversi","Steine drehen"],battleship:["Schiffe versenken","Alle Schiffe treffen"],checkers:["Dame","Springen und küren"],
+hangman:["Galgenmännchen","Wort erraten"],wordle:["Wort-Raten","5-Buchstaben-Wort"],quiz:["Quiz","10 Fragen"],chess:["Schach","Brettspiel"],connect4:["Vier gewinnt","4 in eine Reihe"],reversi:["Reversi","Steine drehen"],battleship:["Schiffe versenken","Alle Schiffe treffen"],checkers:["Dame","Springen und küren"],yahtzee:["Würfel (Yahtzee)","Würfeln und punkten"],
 stats:["Statistik & Erfolge","Deine Rekorde und Abzeichen"]},
 pl:{title:"Nowoczesne gry",subtitle:"Zoptymalizowane dla dotykowego Kindle",puzzles:"Puzzle",arcade:"Arcade",word:"Gry słowne",board:"Gry planszowe",progress:"Postęp",back:"Powrót",records:["Tabela rekordów","Rekordy i statystyki gracza"],whack:["Whack-a-Mole","Uderzaj krety, buduj kombosy"],
 sudoku:["Sudoku","Łamigłówka logiczna"],minesweeper:["Saper","Znajdź miny"],puzzle15:["Puzzle 15","Ułóż liczby"],game2048:["2048","Łącz liczby"],tetris:["Tetris","Gra w bloki"],lightsout:["Zgaś światła","Zgaś wszystkie światła"],mastermind:["Mastermind","Złam kod"],solitaire:["Pasjans Golf","Oczyść kolumny"],
 snake:["Wąż","Gra arkadowa"],reaction:["Test reakcji","Sprawdź szybkość"],tictactoe:["Kółko i krzyżyk","Przeciw komputerowi"],memory:["Memory","Znajdź pary"],simon:["Simon","Powtórz sekwencję"],pong:["Pong","Klasyk arcade vs AI"],bowling:["Kręgle","Zatrzymaj znacznik na środku"],melody:["Pamięć melodii","Powtórz melodię"],
-hangman:["Wisielec","Zgadnij słowo"],wordle:["Zgadnij słowo","5-literowe słowo"],quiz:["Quiz","10 pytań"],chess:["Szachy","Gra planszowa"],connect4:["Czwórki","Ułóż 4 żetony"],reversi:["Reversi","Przewracaj piony"],battleship:["Statki","Zatop wszystkie statki"],checkers:["Warcaby","Bij i stawiaj damki"],
-stats:["Statystyki i osiągnięcia","Twoje rekordy i odznaki"]}};
+hangman:["Wisielec","Zgadnij słowo"],wordle:["Zgadnij słowo","5-literowe słowo"],quiz:["Quiz","10 pytań"],chess:["Szachy","Gra planszowa"],connect4:["Czwórki","Ułóż 4 żetony"],reversi:["Reversi","Przewracaj piony"],battleship:["Statki","Zatop wszystkie statki"],checkers:["Warcaby","Bij i stawiaj damki"],yahtzee:["Kości (Yahtzee)","Rzucaj i punktuj"],
+stats:["Statystyki i osiągnięcia","Twoje rekordy i odznaki"]},
+es:{title:"Juegos modernos",subtitle:"Optimizados para el Kindle con pantalla táctil",puzzles:"Puzles y lógica",arcade:"Juegos arcade",word:"Juegos de palabras",board:"Juegos de mesa",progress:"Progreso",back:"Volver al inicio",records:["Tabla de récords","Marcas altas y estadísticas del jugador"],whack:["Whack-a-Mole","Golpea topos, encadena combos"],
+sudoku:["Sudoku","Puzzle de lógica clásico"],minesweeper:["Buscaminas","Encuentra todas las minas"],puzzle15:["Puzzle 15","Ordena los números"],game2048:["2048","Combina los números"],tetris:["Tetris","Juego de bloques"],lightsout:["Lights Out","Apaga todas las luces"],mastermind:["Mastermind","Descifra el código secreto"],solitaire:["Solitario Golf","Vacía las columnas"],
+snake:["Snake","Arcade clásico"],reaction:["Test de reflejos","Mide tu velocidad"],tictactoe:["Tres en línea","Juega contra el ordenador"],memory:["Memory","Encuentra las parejas"],simon:["Simon","Repite la secuencia"],pong:["Pong","Clásico arcade contra la IA"],bowling:["Bowling","Detén el marcador en el centro"],melody:["Memoria musical","Repite la melodía"],
+hangman:["Ahorcado","Adivina la palabra"],wordle:["Adivina la palabra","Palabra de 5 letras"],quiz:["Cuestionario","10 preguntas"],chess:["Ajedrez","Tablero clásico 8x8"],connect4:["Conecta 4","Alinea 4 fichas"],reversi:["Reversi","Gira las fichas"],battleship:["Hundir la flota","Hunde todos los barcos"],checkers:["Damas","Salta y corona reyes"],yahtzee:["Dados (Yahtzee)","Tira y puntúa"],
+stats:["Estadísticas y logros","Tus récords e insignias"]},
+it:{title:"Giochi moderni",subtitle:"Ottimizzati per il Kindle touchscreen",puzzles:"Puzzle e logica",arcade:"Giochi arcade",word:"Giochi di parole",board:"Giochi da tavolo",progress:"Progressi",back:"Torna alla home",records:["Tabella dei record","Punteggi migliori e statistiche del giocatore"],whack:["Whack-a-Mole","Colpisci le talpe, fai combo"],
+sudoku:["Sudoku","Classico rompicapo di logica"],minesweeper:["Campo minato","Trova tutte le mine"],puzzle15:["Puzzle 15","Ordina i numeri"],game2048:["2048","Combina i numeri"],tetris:["Tetris","Gioco di blocchi"],lightsout:["Lights Out","Spegni tutte le luci"],mastermind:["Mastermind","Decifra il codice segreto"],solitaire:["Solitario Golf","Svuota le colonne"],
+snake:["Snake","Arcade classico"],reaction:["Test dei riflessi","Misura la tua velocità"],tictactoe:["Tris","Gioca contro il computer"],memory:["Memory","Trova le coppie"],simon:["Simon","Ripeti la sequenza"],pong:["Pong","Classico arcade contro l'IA"],bowling:["Bowling","Ferma il marcatore al centro"],melody:["Memoria melodica","Ripeti la melodia"],
+hangman:["Impiccato","Indovina la parola"],wordle:["Indovina la parola","Parola di 5 lettere"],quiz:["Quiz","10 domande"],chess:["Scacchi","Classica scacchiera 8x8"],connect4:["Forza 4","Allinea 4 dischi"],reversi:["Reversi","Gira i dischi"],battleship:["Battaglia navale","Affonda tutte le navi"],checkers:["Dama","Salta e incorona dame"],yahtzee:["Dadi (Yahtzee)","Lancia e totalizza"],
+stats:["Statistiche e traguardi","I tuoi record e badge"]}};
 function changeLanguage(lang){if(!T[lang])lang='en';const t=T[lang];
 document.getElementById('title').textContent=t.title;
 document.getElementById('subtitle').textContent=t.subtitle;
@@ -116,6 +129,8 @@ document.getElementById('lang-en').selected=(lang==='en');
 document.getElementById('lang-uk').selected=(lang==='uk');
 document.getElementById('lang-de').selected=(lang==='de');
 document.getElementById('lang-pl').selected=(lang==='pl');
+document.getElementById('lang-es').selected=(lang==='es');
+document.getElementById('lang-it').selected=(lang==='it');
 try{localStorage.setItem('language',lang)}catch(e){}}
 window.onload=function(){changeLanguage((function(){try{return localStorage.getItem('language')}catch(e){return null}})()||'en')};
 </script>

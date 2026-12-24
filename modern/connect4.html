@@ -35,7 +35,9 @@ const L={
 en:{t:"Connect 4",d:"Line up 4 discs. You are black. Tap a column arrow.",w:"You won!",l:"Computer won!",dr:"Draw!",your:"Your turn",ai:"Computer thinks...",bn:"New Game",bb:"Menu",wins:"Total wins"},
 uk:{t:"Чотири поспіль",d:"Зібери 4 фішки поспіль. Ти — чорні. Натисни стрілку колонки.",w:"Ви виграли!",l:"Комп'ютер виграв!",dr:"Нічия!",your:"Ваш хід",ai:"Комп'ютер думає...",bn:"Нова гра",bb:"Меню",wins:"Всього перемог"},
 de:{t:"Vier gewinnt",d:"4 Steine in eine Reihe. Du bist Schwarz. Spaltenpfeil tippen.",w:"Gewonnen!",l:"Computer gewann!",dr:"Unentschieden!",your:"Dein Zug",ai:"Computer denkt...",bn:"Neues Spiel",bb:"Menü",wins:"Siege gesamt"},
-pl:{t:"Czwórki",d:"Ułóż 4 żetony w rzędzie. Jesteś czarny. Kliknij strzałkę kolumny.",w:"Wygrałeś!",l:"Komputer wygrał!",dr:"Remis!",your:"Twój ruch",ai:"Komputer myśli...",bn:"Nowa gra",bb:"Menu",wins:"Zwycięstwa"}};
+pl:{t:"Czwórki",d:"Ułóż 4 żetony w rzędzie. Jesteś czarny. Kliknij strzałkę kolumny.",w:"Wygrałeś!",l:"Komputer wygrał!",dr:"Remis!",your:"Twój ruch",ai:"Komputer myśli...",bn:"Nowa gra",bb:"Menu",wins:"Zwycięstwa"},
+es:{t:"Conecta 4",d:"Alinea 4 fichas en una fila. Tú eres negro. Toca la flecha de la columna.",w:"¡Ganaste!",l:"¡Ganó el ordenador!",dr:"¡Empate!",your:"Tu turno",ai:"El ordenador piensa...",bn:"Nueva partida",bb:"Menú",wins:"Victorias totales"},
+it:{t:"Connect 4",d:"Metti in fila 4 dischi. Tu sei il nero. Tocca la freccia di una colonna.",w:"Hai vinto!",l:"Ha vinto il computer!",dr:"Patta!",your:"Turno tuo",ai:"Il computer pensa...",bn:"Nuova partita",bb:"Menu",wins:"Vittorie totali"}};
 let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
 let b=Array(42).fill(0),over=false,gameId=0,aiTimer=null;
 function info(s){document.getElementById('info').textContent=s;}

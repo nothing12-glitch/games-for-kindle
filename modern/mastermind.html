@@ -33,7 +33,9 @@ const L={
 en:{t:"Mastermind",d:"Crack the secret code of 4 symbols. ● = right place, ○ = wrong place.",try:"Try",best:"Best",w:"Cracked!",l:"Out of tries! Code:",bn:"New Game",bb:"Menu",ok:"Submit",cl:"Clear",full:"Pick 4 symbols first!"},
 uk:{t:"Mastermind",d:"Розгадай секретний код із 4 символів. ● = своє місце, ○ = не своє місце.",try:"Спроба",best:"Рекорд",w:"Розгадано!",l:"Спроби скінчились! Код:",bn:"Нова гра",bb:"Меню",ok:"Готово",cl:"Скинути",full:"Спочатку обери 4 символи!"},
 de:{t:"Mastermind",d:"Knackle den 4-Symbol-Code. ● = richtige Stelle, ○ = falsche Stelle.",try:"Versuch",best:"Best",w:"Geknackt!",l:"Keine Versuche! Code:",bn:"Neues Spiel",bb:"Menü",ok:"OK",cl:"Leeren",full:"Wähle zuerst 4 Symbole!"},
-pl:{t:"Mastermind",d:"Złam 4-symbolowy kod. ● = dobra pozycja, ○ = zła pozycja.",try:"Próba",best:"Rekord",w:"Złamano!",l:"Koniec prób! Kod:",bn:"Nowa gra",bb:"Menu",ok:"OK",cl:"Wyczyść",full:"Najpierw wybierz 4 symbole!"}};
+pl:{t:"Mastermind",d:"Złam 4-symbolowy kod. ● = dobra pozycja, ○ = zła pozycja.",try:"Próba",best:"Rekord",w:"Złamano!",l:"Koniec prób! Kod:",bn:"Nowa gra",bb:"Menu",ok:"OK",cl:"Wyczyść",full:"Najpierw wybierz 4 symbole!"},
+es:{t:"Mastermind",d:"Descifra un código de 4 símbolos. ● = posición correcta, ○ = posición incorrecta.",try:"Intento",best:"Récord",w:"¡Código descifrado!",l:"¡Intentos agotados! Código:",bn:"Nueva partida",bb:"Menú",ok:"OK",cl:"Borrar",full:"¡Primero elige 4 símbolos!"},
+it:{t:"Mastermind",d:"Decifra un codice di 4 simboli. ● = posizione giusta, ○ = posizione sbagliata.",try:"Tentativo",best:"Record",w:"Decifrato!",l:"Tentativi esauriti! Codice:",bn:"Nuova partita",bb:"Menu",ok:"OK",cl:"Cancella",full:"Prima scegli 4 simboli!"}};
 let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
 let code,cur,hist,over;
 function init(){code=[];for(let i=0;i<4;i++)code.push(SY[Math.floor(Math.random()*4)]);

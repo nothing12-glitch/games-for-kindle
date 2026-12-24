@@ -25,7 +25,9 @@ const L={
 en:{t:"Melody Memory",d:"Listen to the melody, then repeat it on the pads.",lv:"Level",b:"Best",go:"Wrong note!",ready:"Listen...",go2:"Your turn!",bs:"Start",bb:"Menu"},
 uk:{t:"Музична пам'ять",d:"Прослухай мелодію, потім повтори її на кнопках.",lv:"Рівень",b:"Рекорд",go:"Фальшива нота!",ready:"Слухай...",go2:"Твоя черга!",bs:"Старт",bb:"Меню"},
 de:{t:"Melodie-Gedächtnis",d:"Höre die Melodie, dann wiederhole sie.",lv:"Level",b:"Best",go:"Falscher Ton!",ready:"Hören...",go2:"Du bist dran!",bs:"Start",bb:"Menü"},
-pl:{t:"Pamięć melodii",d:"Posłuchaj melodii, potem ją powtórz.",lv:"Poziom",b:"Rekord",go:"Fałszywa nuta!",ready:"Słuchaj...",go2:"Twoja kolej!",bs:"Start",bb:"Menu"}};
+pl:{t:"Pamięć melodii",d:"Posłuchaj melodii, potem ją powtórz.",lv:"Poziom",b:"Rekord",go:"Fałszywa nuta!",ready:"Słuchaj...",go2:"Twoja kolej!",bs:"Start",bb:"Menu"},
+es:{t:"Memoria musical",d:"Escucha la melodía y luego repítela.",lv:"Nivel",b:"Récord",go:"¡Nota falsa!",ready:"Escucha...",go2:"¡Tu turno!",bs:"Iniciar",bb:"Menú"},
+it:{t:"Memoria melodica",d:"Ascolta la melodia, poi ripetila.",lv:"Livello",b:"Record",go:"Nota sbagliata!",ready:"Ascolta...",go2:"Tocca a te!",bs:"Avvia",bb:"Menu"}};
 let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
 let seq=[],pos=0,accept=false,actx=null;
 const padsEl=document.getElementById('pads');

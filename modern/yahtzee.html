@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dice (Yahtzee)</title>
+<style>
+body{font-family:Georgia,serif;text-align:center;padding:15px;background:#fff;color:#000;max-width:520px;margin:0 auto}
+h1{font-size:26px}
+#dice{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.die{width:56px;height:56px;font-size:30px;font-weight:bold;border:3px solid #000;border-radius:8px;background:#fff;color:#000;cursor:pointer;font-family:Georgia,serif}
+.die.held{background:#000;color:#fff}
+#rolls{font-size:18px;margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+td{border:2px solid #000;padding:6px;font-size:15px}
+button.cat{width:100%;padding:6px;font-size:15px;border:none;background:#fff;color:#000;cursor:pointer;font-family:Georgia,serif;text-align:left}
+button.cat.used{text-align:right;font-weight:bold}
+button.cat:disabled{color:#999;cursor:default}
+td.lab{text-align:left}
+#total{font-size:19px;font-weight:bold;margin:8px 0}
+button.btn,a.btn{padding:12px 24px;font-size:18px;border:2px solid #000;background:#fff;color:#000;border-radius:6px;cursor:pointer;text-decoration:none;font-weight:bold;margin:5px;display:inline-block}
+button.btn:active,a.btn:active{background:#000;color:#fff}
+button.btn:disabled{color:#999;border-color:#999;cursor:default}
+#msg{font-size:18px;min-height:24px}
+</style>
+</head>
+<body>
+<h1 id="t"></h1>
+<p id="d" style="font-size:15px"></p>
+<div id="dice"></div>
+<div id="rolls"></div>
+<div><button class="btn" id="broll" onclick="roll()"></button> <button class="btn" id="bn"></button> <a class="btn" href="index.html" id="bb"></a></div>
+<div id="msg"></div>
+<table id="card"></table>
+<div id="total"></div>
+<script>
+const L={
+en:{t:"Dice (Yahtzee)",d:"Roll 5 dice, tap a die to hold it, then score a category. 13 rounds.",roll:"Roll dice",held:"tap die to hold/release",best:"Best",total:"Total",over:"Game over!",bn:"New Game",bb:"Menu",
+ones:"Ones (sum of 1s)",twos:"Twos (sum of 2s)",threes:"Threes (sum of 3s)",fours:"Fours (sum of 4s)",fives:"Fives (sum of 5s)",sixes:"Sixes (sum of 6s)",
+three:"Three of a kind (all dice)",four:"Four of a kind (all dice)",full:"Full house (25)",small:"Small straight (30)",large:"Large straight (40)",yzt:"Yahtzee (50)",chance:"Chance (all dice)",
+rollsN:"Rolls left",pick:"Pick a category or roll",used:"Already used"},
+uk:{t:"Кості (Yahtzee)",d:"Кидай 5 косток, натискай на кістку, щоб залишити, і обирай категорію. 13 раундів.",roll:"Кинути кості",held:"натисни кістку, щоб залишити",best:"Рекорд",total:"Разом",over:"Гра завершена!",bn:"Нова гра",bb:"Меню",
+ones:"Одиниці (сума 1)",twos:"Двійки (сума 2)",threes:"Трійки (сума 3)",fours:"Чвірки (сума 4)",fives:"П'ятірки (сума 5)",sixes:"Шістки (сума 6)",
+three:"Три однакові (усі кості)",four:"Чотири однакові (усі кості)",full:"Фул-хаус (25)",small:"Малий стрит (30)",large:"Великий стрит (40)",yzt:"Ятце (50)",chance:"Шанс (усі кості)",
+rollsN:"Залишилось кидків",pick:"Обери категорію або кидай",used:"Уже використано"},
+de:{t:"Würfel (Yahtzee)",d:"5 Würfel rollen, Würfel antippen zum Halten, Kategorie wählen. 13 Runden.",roll:"Würfeln",held:"Würfel antippen zum Halten",best:"Best",total:"Gesamt",over:"Spiel vorbei!",bn:"Neues Spiel",bb:"Menü",
+ones:"Einser (Summe der 1en)",twos:"Zweier (Summe der 2en)",threes:"Dreier (Summe der 3en)",fours:"Vierer (Summe der 4en)",fives:"Fünfer (Summe der 5en)",sixes:"Sechser (Summe der 6en)",
+three:"Drilling (alle Würfel)",four:"Vierling (alle Würfel)",full:"Full House (25)",small:"Kleine Straße (30)",large:"Große Straße (40)",yzt:"Yahtzee (50)",chance:"Chance (alle Würfel)",
+rollsN:"Würfe übrig",pick:"Kategorie wählen oder würfeln",used:"Schon benutzt"},
+pl:{t:"Kości (Yahtzee)",d:"Rzuć 5 kośćmi, stuknij kość, by ją zatrzymać, wybierz kategorię. 13 rund.",roll:"Rzuć kośćmi",held:"stuknij kość, by zatrzymać",best:"Rekord",total:"Razem",over:"Koniec gry!",bn:"Nowa gra",bb:"Menu",
+ones:"Jedynki (suma 1)",twos:"Dwójki (suma 2)",threes:"Trójki (suma 3)",fours:"Czwórki (suma 4)",fives:"Piątki (suma 5)",sixes:"Szóstki (suma 6)",
+three:"Trójka jednakowych (wszystkie)",four:"Czwórka jednakowych (wszystkie)",full:"Full (25)",small:"Mały strit (30)",large:"Duży strit (40)",yzt:"Jamb (50)",chance:"Szansa (wszystkie)",
+rollsN:"Rzutów zostało",pick:"Wybierz kategorię lub rzuć",used:"Już użyto"},
+es:{t:"Dados (Yahtzee)",d:"Tira 5 dados, toca un dado para reservarlo y elige categoría. 13 rondas.",roll:"Tirar dados",held:"toca el dado para reservarlo",best:"Mejor",total:"Total",over:"¡Fin de la partida!",bn:"Nueva partida",bb:"Menú",
+ones:"Unos (suma de 1)",twos:"Doses (suma de 2)",threes:"Treses (suma de 3)",fours:"Cuatros (suma de 4)",fives:"Cincos (suma de 5)",sixes:"Seises (suma de 6)",
+three:"Tres iguales (todos los dados)",four:"Cuatro iguales (todos los dados)",full:"Full (25)",small:"Escalera pequeña (30)",large:"Escalera grande (40)",yzt:"Yahtzee (50)",chance:"Suerte (todos los dados)",
+rollsN:"Tiras restantes",pick:"Elige categoría o tira",used:"Ya usada"},
+it:{t:"Dadi (Yahtzee)",d:"Lancia 5 dadi, tocca un dado per tenerlo, scegli una categoria. 13 turni.",roll:"Lancia i dadi",held:"tocca il dado per trattenerlo",best:"Record",total:"Totale",over:"Partita finita!",bn:"Nuova partita",bb:"Menu",
+ones:"Assi (somma degli 1)",twos:"Binali (somma dei 2)",threes:"Ternari (somma dei 3)",fours:"Quaternari (somma dei 4)",fives:"Cinquine (somma dei 5)",sixes:"Sestine (somma dei 6)",
+three:"Tris (tutti i dadi)",four:"Poker (tutti i dadi)",full:"Full (25)",small:"Scala piccola (30)",large:"Scala grande (40)",yzt:"Yahtzee (50)",chance:"Occhio (tutti i dadi)",
+rollsN:"Lanci rimasti",pick:"Scegli una categoria o lancia",used:"Già usata"}};
+let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';const S=L[lang];
+const CATS=['ones','twos','threes','fours','fives','sixes','three','four','full','small','large','yzt','chance'];
+let dice=[0,0,0,0,0],held=[0,0,0,0,0],rollsLeft=3,scores={},rolled=false;
+function counts(){const c=[0,0,0,0,0,0,0];dice.forEach(v=>c[v]++);return c}
+function sumOf(f){return dice.reduce((a,v)=>a+(v===f?v:0),0)}
+function total(){return dice.reduce((a,v)=>a+v,0)}
+function calc(cat){const c=counts();
+switch(cat){
+case'ones':return sumOf(1);case'twos':return sumOf(2);case'threes':return sumOf(3);
+case'fours':return sumOf(4);case'fives':return sumOf(5);case'sixes':return sumOf(6);
+case'three':return c.some(x=>x>=3)?total():0;
+case'four':return c.some(x=>x>=4)?total():0;
+case'full':return(c.some(x=>x===3)&&c.some(x=>x===2))?25:0;
+case'small':for(let s=1;s<=3;s++){let ok=true;for(let v=s;v<s+4;v++)if(c[v]<1){ok=false;break}if(ok)return 30}return 0;
+case'large':for(let s=1;s<=2;s++){let ok=true;for(let v=s;v<s+5;v++)if(c[v]<1){ok=false;break}if(ok)return 40}return 0;
+case'yzt':return c.some(x=>x===5)?50:0;
+default:return total();}}
+function init(){dice=[0,0,0,0,0];held=[0,0,0,0,0];rollsLeft=3;scores={};rolled=false;
+CATS.forEach(k=>scores[k]=-1);render()}
+function roll(){if(rollsLeft<=0)return;
+for(let i=0;i<5;i++)if(!held[i])dice[i]=1+Math.floor(Math.random()*6);
+rollsLeft--;rolled=true;render()}
+function tapDie(i){if(!rolled)return;held[i]=held[i]?0:1;render()}
+function pick(cat){if(!rolled){alertText(S.pick);return}
+if(scores[cat]!==-1){alertText(S.used);return}
+scores[cat]=calc(cat);held=[0,0,0,0,0];rollsLeft=3;rolled=false;
+if(CATS.every(k=>scores[k]!==-1)){let t=0;CATS.forEach(k=>t+=scores[k]);
+const b=+(localStorage.getItem('best_yahtzee')||0);
+if(t>b)try{localStorage.setItem('best_yahtzee',''+t)}catch(e){}
+alertText(S.over)}
+render()}
+function alertText(x){document.getElementById('msg').textContent=x}
+function render(){
+document.getElementById('t').textContent=S.t;
+document.getElementById('d').textContent=S.d;
+document.getElementById('broll').textContent=S.roll;
+document.getElementById('broll').disabled=rollsLeft<=0;
+document.getElementById('bn').textContent=S.bn;
+document.getElementById('bb').textContent=S.bb;
+document.getElementById('rolls').textContent=S.rollsN+': '+rollsLeft;
+let dh='';for(let i=0;i<5;i++){dh+='<button class="die'+(held[i]?' held':'')+'" onclick="tapDie('+i+')">'+(dice[i]||'-')+'</button>'}
+document.getElementById('dice').innerHTML=dh;
+let rows='';let sum=0;
+CATS.forEach(k=>{const v=scores[k];if(v!==-1)sum+=v;
+rows+='<tr><td class="lab">'+S[k]+'</td><td>'+(v===-1?'<button class="cat" onclick="pick(\''+k+'\')">'+(rolled?calc(k):'?')+'</button>':'<b>'+v+'</b>')+'</td></tr>'});
+document.getElementById('card').innerHTML=rows;
+const b=+(localStorage.getItem('best_yahtzee')||0);
+document.getElementById('total').textContent=S.total+': '+sum+' | '+S.best+': '+(b>sum?b:sum);
+}
+document.getElementById('bn').onclick=init;
+init();
+</script>
+</body>
+</html>

@@ -31,7 +31,9 @@ const L={
 en:{t:"Solitaire Golf",d:"Remove column cards that are ±1 in rank from the waste card. Clear all columns!",draw:"Draw",stock:"Stock",w:"You won!",l:"No moves left!",bn:"New Game",bb:"Menu"},
 uk:{t:"Пасьянс Golf",d:"Прибирай карти з колонок, що на ±1 за рангом від карти скиду. Очисти всі колонки!",draw:"Взяти",stock:"Колода",w:"Ти виграв!",l:"Більше немає ходів!",bn:"Нова гра",bb:"Меню"},
 de:{t:"Solitaire Golf",d:"Entferne Spaltenkarten mit Rang ±1 zur Ablage. Alle Spalten leeren!",draw:"Ziehen",stock:"Stapel",w:"Gewonnen!",l:"Keine Züge mehr!",bn:"Neues Spiel",bb:"Menü"},
-pl:{t:"Pasjans Golf",d:"Usuwaj karty z kolumn o randze ±1 od karty zrzutu. Oczyść wszystkie kolumny!",draw:"Dobierz",stock:"Talia",w:"Wygrałeś!",l:"Brak ruchów!",bn:"Nowa gra",bb:"Menu"}};
+pl:{t:"Pasjans Golf",d:"Usuwaj karty z kolumn o randze ±1 od karty zrzutu. Oczyść wszystkie kolumny!",draw:"Dobierz",stock:"Talia",w:"Wygrałeś!",l:"Brak ruchów!",bn:"Nowa gra",bb:"Menu"},
+es:{t:"Solitario Golf",d:"Retira de las columnas las cartas de rango ±1 respecto a la carta de descarte. ¡Vacía todas las columnas!",draw:"Robar",stock:"Montón",w:"¡Ganaste!",l:"¡Sin movimientos!",bn:"Nueva partida",bb:"Menú"},
+it:{t:"Solitario Golf",d:"Rimuovi dalle colonne le carte di rango ±1 rispetto alla carta di scarto. Svuota tutte le colonne!",draw:"Pesca",stock:"Mazzo",w:"Hai vinto!",l:"Nessuna mossa!",bn:"Nuova partita",bb:"Menu"}};
 let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
 let cols,stock,waste,over;
 function init(){const deck=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)deck.push({r:r,s:s});
