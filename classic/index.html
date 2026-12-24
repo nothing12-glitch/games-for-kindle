@@ -32,9 +32,9 @@ h2{font-size:22px;margin-top:30px;margin-bottom:15px}
 <h2 id="quests-title">Text Quests</h2>
 <div class="game-list">
 <a href="lighthouse.html" onclick="track('q_lighthouse')" id="quest1">Lighthouse Mystery</a>
-<a href="spacestation.html" onclick="track('q_spacestation')" id="quest2">Space Station</a>
-<a href="castle.html" onclick="track('q_castle')" id="quest3">Castle of Shadows</a>
-<a href="detective.html" onclick="track('q_detective')" id="quest4">Detective Case #47</a>
+<a href="spacestation/index.html" onclick="track('q_spacestation')" id="quest2">Space Station</a>
+<a href="castle/index.html" onclick="track('q_castle')" id="quest3">Castle of Shadows</a>
+<a href="detective/index.html" onclick="track('q_detective')" id="quest4">Detective Case #47</a>
 <a href="shipwreck.html" onclick="track('q_shipwreck')" id="quest5">Shipwreck Survival</a>
 <a href="train.html" onclick="track('q_train')" id="quest6">Train No. 7 "Comet"</a>
 </div>
@@ -50,7 +50,13 @@ h2{font-size:22px;margin-top:30px;margin-bottom:15px}
 <a href="../index.html" class="back-link" id="back-btn">Back to Home</a>
 
 <script>
-function track(g){localStorage.setItem('play_'+g,''+((+(localStorage.getItem('play_'+g)||0))+1));}
+function track(g){try{localStorage.setItem('play_'+g,''+((+(localStorage.getItem('play_'+g)||0))+1));}catch(e){}}
+/* JS available: upgrade to interactive 4-language quest versions */
+try{
+document.getElementById('quest2').href='spacestation.html';
+document.getElementById('quest3').href='castle.html';
+document.getElementById('quest4').href='detective.html';
+}catch(e){}
 const T={
 en:{title:"Classic Games",subtitle:"Optimized for Kindle with buttons",questsTitle:"Text Quests",otherTitle:"Other Games",back:"Back to Home",
 quest1:"Lighthouse Mystery",quest2:"Space Station",quest3:"Castle of Shadows",quest4:"Detective Case #47",quest5:"Shipwreck Survival",quest6:"Train No. 7 \"Comet\"",
@@ -70,8 +76,8 @@ document.getElementById('lang-en').selected=(lang==='en');
 document.getElementById('lang-uk').selected=(lang==='uk');
 document.getElementById('lang-de').selected=(lang==='de');
 document.getElementById('lang-pl').selected=(lang==='pl');
-localStorage.setItem('language',lang);}
-window.onload=function(){changeLanguage(localStorage.getItem('language')||'en');};
+try{localStorage.setItem('language',lang)}catch(e){}}
+window.onload=function(){var l='en';try{l=localStorage.getItem('language')}catch(e){}changeLanguage(l||'en');};
 </script>
 </body>
 </html>
