@@ -37,6 +37,7 @@ h2{font-size:22px;margin-top:30px;margin-bottom:15px}
 <a href="detective/index.html" onclick="track('q_detective')" id="quest4">Detective Case #47</a>
 <a href="shipwreck.html" onclick="track('q_shipwreck')" id="quest5">Shipwreck Survival</a>
 <a href="train.html" onclick="track('q_train')" id="quest6">Train No. 7 "Comet"</a>
+<a href="mine/index.html" onclick="track('q_mine')" id="quest7">The Forgotten Mine</a>
 </div>
 
 <h2 id="other-title">Other Games</h2>
@@ -59,16 +60,16 @@ document.getElementById('quest4').href='detective.html';
 }catch(e){}
 const T={
 en:{title:"Classic Games",subtitle:"Optimized for Kindle with buttons",questsTitle:"Text Quests",otherTitle:"Other Games",back:"Back to Home",
-quest1:"Lighthouse Mystery",quest2:"Space Station",quest3:"Castle of Shadows",quest4:"Detective Case #47",quest5:"Shipwreck Survival",quest6:"Train No. 7 \"Comet\"",
+quest1:"Lighthouse Mystery",quest2:"Space Station",quest3:"Castle of Shadows",quest4:"Detective Case #47",quest5:"Shipwreck Survival",quest6:"Train No. 7 \"Comet\"",quest7:"The Forgotten Mine",
 game1:"World Capitals - quiz",game2:"Maze - adventure",game3:"Book of Riddles (20)",game4:"Records Table"},
 uk:{title:"Класичні ігри",subtitle:"Оптимізовано для Kindle з кнопками",questsTitle:"Текстові квести",otherTitle:"Інші ігри",back:"На головну",
-quest1:"Таємниця маяка",quest2:"Космічна станція",quest3:"Замок Тіней",quest4:"Справа №47",quest5:"Загублений корабель",quest6:"Поїзд №7 «Комета»",
+quest1:"Таємниця маяка",quest2:"Космічна станція",quest3:"Замок Тіней",quest4:"Справа №47",quest5:"Загублений корабель",quest6:"Поїзд №7 «Комета»",quest7:"Забута шахта",
 game1:"Столиці світу",game2:"Лабіринт",game3:"Книга загадок (20)",game4:"Таблиця рекордів"},
 de:{title:"Klassische Spiele",subtitle:"Optimiert für Kindle mit Tasten",questsTitle:"Text-Quests",otherTitle:"Andere Spiele",back:"Zurück",
-quest1:"Leuchtturm-Mystery",quest2:"Raumstation",quest3:"Schloss der Schatten",quest4:"Detektivfall #47",quest5:"Schiffbruch",quest6:"Zug Nr. 7 \"Komet\"",
+quest1:"Leuchtturm-Mystery",quest2:"Raumstation",quest3:"Schloss der Schatten",quest4:"Detektivfall #47",quest5:"Schiffbruch",quest6:"Zug Nr. 7 \"Komet\"",quest7:"Die vergessene Mine",
 game1:"Hauptstädte - Quiz",game2:"Labyrinth",game3:"Rätselbuch (20)",game4:"Bestenliste"},
 pl:{title:"Gry klasyczne",subtitle:"Zoptymalizowane dla Kindle z przyciskami",questsTitle:"Questy tekstowe",otherTitle:"Inne gry",back:"Powrót",
-quest1:"Tajemnica latarni",quest2:"Stacja kosmiczna",quest3:"Zamek Cieni",quest4:"Sprawa #47",quest5:"Rozbitek",quest6:"Pociąg nr 7 \"Kometa\"",
+quest1:"Tajemnica latarni",quest2:"Stacja kosmiczna",quest3:"Zamek Cieni",quest4:"Sprawa #47",quest5:"Rozbitek",quest6:"Pociąg nr 7 \"Kometa\"",quest7:"Zapomniana kopalnia",
 game1:"Stolice świata",game2:"Labirynt",game3:"Księga zagadek (20)",game4:"Tabela rekordów"}};
 function changeLanguage(lang){if(!T[lang])lang='en';const t=T[lang];
 Object.keys(t).forEach(function(k){const el=document.getElementById(k);if(el)el.textContent=t[k];});
