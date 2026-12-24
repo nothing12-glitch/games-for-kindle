@@ -1,4 +1,4 @@
-const CACHE = 'kindle-games-v3.5';
+const CACHE = 'kindle-games-v3.6';
 
 const CORE = [
   './', 'index.html', 'manifest.json', 'icon.svg',
@@ -6,16 +6,16 @@ const CORE = [
   'modern/index.html', 'classic/index.html',
   'modern/sudoku.html', 'modern/minesweeper.html', 'modern/puzzle15.html',
   'modern/game2048.html', 'modern/tetris.html', 'modern/lightsout.html',
-  'modern/hanoi.html', 'modern/mastermind.html', 'modern/solitaire.html',
+  'modern/mastermind.html', 'modern/solitaire.html',
   'modern/snake.html', 'modern/reaction.html', 'modern/tictactoe.html',
   'modern/memory.html', 'modern/simon.html', 'modern/pong.html',
   'modern/bowling.html', 'modern/melody.html', 'modern/whack.html',
   'modern/hangman.html', 'modern/wordle.html', 'modern/quiz.html',
   'modern/chess.html', 'modern/connect4.html', 'modern/reversi.html',
-  'modern/yahtzee.html',
+  'modern/battleship.html', 'modern/checkers.html',
   'classic/lighthouse.html', 'classic/spacestation.html', 'classic/castle.html',
   'classic/detective.html', 'classic/shipwreck.html', 'classic/train.html',
-  'classic/pirate.html', 'classic/riddles.html',
+  'classic/riddles.html',
   'classic/capitals/index.html', 'classic/maze/index.html'
 ];
 
