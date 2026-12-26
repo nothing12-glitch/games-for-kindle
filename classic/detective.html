@@ -23,7 +23,7 @@ p{font-size:18px;margin-bottom:15px}
 <noscript><p style="border:2px solid #000;padding:12px;"><strong>JavaScript inactivated.</strong> Text version of this quest works without JS: <a href="detective/index.html">Справа №47 (text version)</a></p></noscript>
 <div class="langsel">
 <select onchange="setLang(this.value)">
-<option value="en">English</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="pl">Polski</option>
+<option value="en">English</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="es" id="lang-es">Español</option><option value="it" id="lang-it">Italiano</option>
 </select>
 </div>
 <h1 id="qtitle"></h1>
@@ -38,7 +38,9 @@ const UI={
 en:{title:"Detective Case #47",back:"Back to Menu",restart:"From the beginning",saved:"Progress restored (chapter %s)."},
 uk:{title:"Справа №47",back:"До меню",restart:"Спочатку",saved:"Прогрес відновлено (розділ %s)."},
 de:{title:"Detektivfall #47",back:"Zum Menü",restart:"Von vorn",saved:"Fortschritt wiederhergestellt (Kapitel %s)."},
-pl:{title:"Sprawa #47",back:"Do menu",restart:"Od początku",saved:"Przywrócono postęp (rozdział %s)."}};
+pl:{title:"Sprawa #47",back:"Do menu",restart:"Od początku",saved:"Przywrócono postęp (rozdział %s)."},
+es:{title:"Caso del detective #47",back:"Volver al menú",restart:"Empezar de nuevo",saved:"Progreso restaurado (capítulo %s)."},
+it:{title:"Caso del detective #47",back:"Torna al menu",restart:"Ricominciare",saved:"Progresso ripristinato (capitolo %s)."}};
 const S={
 en:{
 1:{st:"Chapter 1: Crime Scene",tx:["You are a police detective. Last night the museum's diamond 'Ocean Tears' worth $2 million was stolen.","The case is broken but the alarm never fired - the thief had the code. Three suspects: the guard, the curator, the cleaner."],ch:[["Question the guard",2],["Question the curator",3],["Question the cleaner",4]]},
@@ -79,7 +81,27 @@ pl:{
 6:{st:"Finał: Pomyłka",tx:["Aresztujesz stróża. Tydzień później łapią prawdziwą złodziejkę - kuratorkę. Stróża zwalniają.","Twoja reputacja ucierpiała; przenoszą cię."],fin:"SPRAWA NIEROZWIĄZANA"},
 7:{st:"Finał: Sprawiedliwość",tx:["Aresztujesz kuratorkę Olenę Koval. Przyznaje: 'Potrzebowałam pieniędzy. Mąż chorował; leczenie kosztowało miliony.'","Użyła kodu, rozbiła witrynę, wzięła diament. Mąż dał alibi, ale kamery nagrały wszystko. Diament w jej sejfie."],fin:"SPRAWA ROZWIĄZANA!"},
 8:{st:"Finał: Pomyłka",tx:["Aresztujesz sprzątaczkę. Jest niewinna - kartę podrzucono. Prawdziwy złodziej ucieka z diamentem.","Miesiąc później znajdują go za granicą. Sprawę zamykają."],fin:"SPRAWA NIEROZWIĄZANA"},
-9:{st:"Finał: Łaska",tx:["Dowiadujesz się: mąż kuratorki miał raka; leczenie kosztowało miliony. Ukradła, by go uratować.","Zmarł tydzień temu. Olena płacze: 'Zrobiłam to dla niego.' Oddajesz sprawę sądowi; łagodny wyrok. Diament wraca do muzeum."],fin:"ROZWIĄZANA Z ŁASKĄ"}}};
+9:{st:"Finał: Łaska",tx:["Dowiadujesz się: mąż kuratorki miał raka; leczenie kosztowało miliony. Ukradła, by go uratować.","Zmarł tydzień temu. Olena płacze: 'Zrobiłam to dla niego.' Oddajesz sprawę sądowi; łagodny wyrok. Diament wraca do muzeum."],fin:"ROZWIĄZANA Z ŁASKĄ"}},
+es:{
+1:{st:"Capítulo 1: La escena del crimen",tx:["Eres un detective de la policía. Anoche robaron del museo el diamante 'Lágrimas del océano', valorado en dos millones de dólares.","La vitrina está rota, pero la alarma no sonó - el ladrón tenía el código. Tres sospechosos: el vigilante, la conservadora, la limpiadora."],ch:[["Interrogar al vigilante",2],["Interrogar a la conservadora",3],["Interrogar a la limpiadora",4]]},
+2:{st:"Capítulo 2: El vigilante",tx:["El vigilante Ivan Petrenko fuma nervioso: 'No vi nada. Mi turno era de 22:00 a 06:00. A las 03:00 recorrí el perímetro; todo tranquilo.'","Los registros muestran movimiento junto a la vitrina a las 03:15 - pero él afirma que estaba en el otro extremo del edificio."],ch:[["Comprobar la coartada de la conservadora",3],["Comprobar la coartada de la limpiadora",4],["Acusar al vigilante",6]]},
+3:{st:"Capítulo 2: La conservadora",tx:["La conservadora Olena Koval está serena: 'Estaba en casa; mi marido lo confirma. Por cierto, sé quién fue - Maria, la limpiadora. Tenía las llaves.'","Las cámaras la muestran saliendo a las 20:00, pero regresando a las 23:30 - una hora después del cierre."],ch:[["Volver al vigilante",2],["Interrogar a la limpiadora",4],["Buscar una cámara oculta",5],["Acusar a la conservadora",7]]},
+4:{st:"Capítulo 2: La limpiadora",tx:["La limpiadora Maria llora: 'Vine a las 06:00, como siempre. La vitrina ya estaba rota. Llamé a la policía enseguida.'","Su teléfono confirma una llamada a las 06:17. Pero en su bolso hay una tarjeta-llave del museo."],ch:[["Volver al vigilante",2],["Volver a la conservadora",3],["Buscar una cámara oculta",5],["Acusar a la limpiadora",8]]},
+5:{st:"Capítulo 3: La cámara oculta",tx:["Encuentras una cámara oculta. La grabación muestra a la conservadora Olena Koval rompiendo la vitrina a las 02:30.","Usó su propio código para desactivar la alarma. Todo estaba planeado."],ch:[["Detener a la conservadora",7],["Averiguar por qué lo hizo",9]]},
+6:{st:"Final: Error de cálculo",tx:["Detienes al vigilante. Una semana después atrapan a la verdadera ladrona - la conservadora. Liberan al vigilante.","Tu reputación queda dañada; te transfieren."],fin:"CASO SIN RESOLVER"},
+7:{st:"Final: Justicia",tx:["Detienes a la conservadora Olena Koval. Confiesa: 'Necesitaba dinero. Mi marido estaba enfermo; el tratamiento costaba millones.'","Usó su código, rompió la vitrina y tomó el diamante. Su marido le dio coartada, pero las cámaras lo grabaron todo. El diamante aparece en su caja fuerte."],fin:"¡CASO RESUELTO!"},
+8:{st:"Final: Error de cálculo",tx:["Detienes a la limpiadora. Es inocente - la tarjeta-llave fue colocada en su bolso. La verdadera ladrona escapa con el diamante.","Un mes después la encuentran en el extranjero. El caso se cierra."],fin:"CASO SIN RESOLVER"},
+9:{st:"Final: Clemencia",tx:["Averiguas que el marido de la conservadora tenía cáncer; el tratamiento costaba millones. Robó para salvarlo.","Él murió hace una semana. Olena llora: 'Lo hice por él.' Entregas el caso al tribunal; la condenan con una pena reducida. El diamante vuelve al museo."],fin:"RESUELTO CON CLEMENCIA"}},
+it:{
+1:{st:"Capitolo 1: La scena del crimine",tx:["Sei un detective della polizia. Ieri notte dal museo è stato rubato il diamante 'Lacrime dell'oceano', del valore di due milioni di dollari.","La teca è rotta, ma l'allarme non è scattato - il ladro aveva il codice. Tre sospettati: la guardia, la curatrice, la donna delle pulizie."],ch:[["Interrogare la guardia",2],["Interrogare la curatrice",3],["Interrogare la donna delle pulizie",4]]},
+2:{st:"Capitolo 2: La guardia",tx:["La guardia Ivan Petrenko fuma nervoso: 'Non ho visto nulla. Il mio turno era 22:00-06:00. Alle 03:00 ho fatto il giro del perimetro; tutto tranquillo.'","I registri mostrano un movimento presso la teca alle 03:15 - ma lui sostiene di essere stato all'altro capo dell'edificio."],ch:[["Controllare l'alibi della curatrice",3],["Controllare l'alibi della donna delle pulizie",4],["Accusare la guardia",6]]},
+3:{st:"Capitolo 2: La curatrice",tx:["La curatrice Olena Koval è calma: 'Ero a casa; mio marito lo confermerà. A proposito, so chi è stata - Maria, la donna delle pulizie. Aveva le chiavi.'","Le telecamere la mostrano uscire alle 20:00, ma tornare alle 23:30 - un'ora dopo la chiusura."],ch:[["Tornare alla guardia",2],["Interrogare la donna delle pulizie",4],["Cercare una telecamera nascosta",5],["Accusare la curatrice",7]]},
+4:{st:"Capitolo 2: La donna delle pulizie",tx:["Maria piange: 'Sono venuta alle 06:00, come sempre. La teca era già rotta. Ho chiamato subito la polizia.'","Il suo telefono conferma la chiamata alle 06:17. Ma nella borsa c'è una tessera del museo."],ch:[["Tornare alla guardia",2],["Tornare alla curatrice",3],["Cercare una telecamera nascosta",5],["Accusare Maria",8]]},
+5:{st:"Capitolo 3: La telecamera nascosta",tx:["Trovi una telecamera nascosta. Il filmato mostra la curatrice Olena Koval che rompe la teca alle 02:30.","Usò il proprio codice per disattivare l'allarme. Tutto era pianificato."],ch:[["Arrestare la curatrice",7],["Scoprire perché l'ha fatto",9]]},
+6:{st:"Finale: Svista",tx:["Arresti la guardia. Una settimana dopo la vera ladra - la curatrice - viene presa. La guardia è liberata.","La tua reputazione è danneggiata; vieni trasferito."],fin:"CASO IRRESO"},
+7:{st:"Finale: Giustizia",tx:["Arresti la curatrice Olena Koval. Confessa: 'Avevo bisogno di denaro. Mio marito era malato; le cure costavano milioni.'","Usò il suo codice, ruppe la teca, prese il diamante. Il marito le diede un alibi, ma le telecamere hanno registrato tutto. Il diamante viene trovato nella sua cassaforte."],fin:"CASO RISOLTO!"},
+8:{st:"Finale: Svista",tx:["Arresti la donna delle pulizie. È innocente - la tessera le è stata messa nella borsa. La vera ladra fugge col diamante.","Un mese dopo viene trovata all'estero. Il caso viene archiviato."],fin:"CASO IRRESO"},
+9:{st:"Finale: Clemenza",tx:["Scopri che il marito della curatrice aveva un tumore; le cure costavano milioni. Rubò per salvarlo.","Lui è morto una settimana fa. Olena piange: 'L'ho fatto per lui.' Consegni il caso al tribunale; viene condannata con mitezza. Il diamante torna al museo."],fin:"RISOLTO CON CLEMENZA"}}};
 let lang=localStorage.getItem('language')||'en';if(!S[lang])lang='en';
 let cur=1;
 function setLang(l){lang=l;localStorage.setItem('language',l);render(cur,true);}

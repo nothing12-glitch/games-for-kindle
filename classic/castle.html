@@ -23,7 +23,7 @@ p{font-size:18px;margin-bottom:15px}
 <noscript><p style="border:2px solid #000;padding:12px;"><strong>JavaScript inactivated.</strong> Text version of this quest works without JS: <a href="castle/index.html">Замок Тіней (text version)</a></p></noscript>
 <div class="langsel">
 <select onchange="setLang(this.value)">
-<option value="en">English</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="pl">Polski</option>
+<option value="en">English</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="es" id="lang-es">Español</option><option value="it" id="lang-it">Italiano</option>
 </select>
 </div>
 <h1 id="qtitle"></h1>
@@ -38,7 +38,9 @@ const UI={
 en:{title:"Castle of Shadows",back:"Back to Menu",restart:"From the beginning",saved:"Progress restored (chapter %s)."},
 uk:{title:"Замок Тіней",back:"До меню",restart:"Спочатку",saved:"Прогрес відновлено (розділ %s)."},
 de:{title:"Schloss der Schatten",back:"Zum Menü",restart:"Von vorn",saved:"Fortschritt wiederhergestellt (Kapitel %s)."},
-pl:{title:"Zamek Cieni",back:"Do menu",restart:"Od początku",saved:"Przywrócono postęp (rozdział %s)."}};
+pl:{title:"Zamek Cieni",back:"Do menu",restart:"Od początku",saved:"Przywrócono postęp (rozdział %s)."},
+es:{title:"El castillo de las sombras",back:"Volver al menú",restart:"Empezar de nuevo",saved:"Progreso restaurado (capítulo %s)."},
+it:{title:"Il castello delle ombre",back:"Torna al menu",restart:"Ricominciare",saved:"Progresso ripristinato (capitolo %s)."}};
 const S={
 en:{
 1:{st:"Chapter 1: The Gate",tx:["You are a knight sent by the king to rescue the princess kidnapped by the black sorcerer. The castle towers before you, wrapped in fog.","The great oak gate is closed. Beside it, a small wicket door stands half-open. On the wall, written in blood: \"Who enters shall not leave.\""],ch:[["Try to open the main gate",2],["Slip through the wicket",3]]},
@@ -63,7 +65,19 @@ pl:{
 2:{st:"Rozdział 2: Strażnik",tx:["Pchasz bramę. Otwiera się z okropnym skrzypieniem. Przed tobą stoi duch w rycerskiej zbroi.","\"Aby przejść, odpowiedz na zagadkę\" - mówi. \"Co ma korzenie, ale nie rośnie? Ma pień, ale nie jest drzewem?\""],ch:[["Odpowiedź: \"Drzewo genealogiczne\"",4],["Odpowiedź: \"Statek\"",5]]},
 3:{st:"Rozdział 2: Tajne przejście",tx:["Wchodzisz w ciemny korytarz. Pochodnia oświetla stare freski na ścianach.","Korytarz się rozwidla. Prawo - słychać muzykę. Lewo - zapach jedzenia."],ch:[["Idź za muzyką",4],["Idź za zapachem jedzenia",5]]},
 4:{st:"Finał: Prawda",tx:["Duch kiwa głową i znika. Wchodzisz do sali tronowej. Czarny mag siedzi na tronie, ale księżniczka stoi obok - nie niewolnica, lecz jego uczennica!","\"Nie porwałem jej\" - mówi mag. \"Uciekła przed przymusowym małżeństwem z królem. Chronię ją.\"","Uświadamiasz sobie, że to król jest łotrem. Postanawiasz pomóc księżniczce uciec."],fin:"ZNALAZŁEŚ PRAWDĘ!"},
-5:{st:"Finał: Pułapka",tx:["Zła odpowiedź! Podłoga się zapada, wpadasz do ciemnego lochu. Drzwi się zamykają.","W ciemności słyszysz kroki. Ktoś się zbliża..."],fin:"WPADŁEŚ W PUŁAPKĘ"}}};
+5:{st:"Finał: Pułapka",tx:["Zła odpowiedź! Podłoga się zapada, wpadasz do ciemnego lochu. Drzwi się zamykają.","W ciemności słyszysz kroki. Ktoś się zbliża..."],fin:"WPADŁEŚ W PUŁAPKĘ"}},
+es:{
+1:{st:"Capítulo 1: La puerta",tx:["Eres un caballero enviado por el rey para rescatar a la princesa secuestrada por el mago negro. El castillo se alza ante ti, envuelto en la niebla.","La gran puerta de roble está cerrada. A su lado, una portezuela quedó medio abierta. En el muro, escrito en sangre: \"Quien entre, no saldrá.\""],ch:[["Intentar abrir la puerta principal",2],["Colarse por la portezuela",3]]},
+2:{st:"Capítulo 2: El guardián",tx:["Empujas la puerta. Se abre con un chirrido espantoso. Ante ti hay un fantasma con armadura de caballero.","\"Para pasar, responde a mi adivinanza\", dice. \"¿Qué tiene raíces y no crece? ¿Tiene tronco y no es un árbol?\""],ch:[["Responder: \"Un árbol genealógico\"",4],["Responder: \"Un barco\"",5]]},
+3:{st:"Capítulo 2: El pasaje secreto",tx:["Te deslizas por un corredor oscuro. Una antorcha ilumina viejos frescos en las paredes.","El corredor se bifurca. A la derecha - se oye música. A la izquierda - olor a comida."],ch:[["Ir hacia la música",4],["Seguir el olor a comida",5]]},
+4:{st:"Final: La verdad",tx:["El fantasma asiente y se disipa. Entras en el salón del trono. El mago negro ocupa el trono, pero la princesa está de pie a su lado - ¡no es una cautiva, es su aprendiza!","\"No la secuestré\", dice el mago. \"Huyó de un matrimonio forzado con el rey. Yo la protejo.\"","Comprendes que el rey es el villano. Decides ayudar a la princesa a escapar."],fin:"¡HAS ENCONTRADO LA VERDAD!"},
+5:{st:"Final: La trampa",tx:["¡Respuesta incorrecta! El suelo se abre y caes a una mazmorra oscura. La puerta se cierra.","En la oscuridad oyes pasos. Alguien se acerca..."],fin:"HAS CAÍDO EN UNA TRAMPA"}},
+it:{
+1:{st:"Capitolo 1: Il portone",tx:["Sei un cavaliere inviato dal re per salvare la principessa rapita dal mago nero. Il castello si erge davanti a te, avvolto nella nebbia.","Il grande portone di quercia è chiuso. Accanto, una porticina è socchiusa. Sul muro, scritto nel sangue: \"Chi entra, non uscirà.\""],ch:[["Provare ad aprire il portone principale",2],["Infilarsi dalla porticina",3]]},
+2:{st:"Capitolo 2: Il guardiano",tx:["Spingi il portone. Si apre con uno scricchiolio terribile. Davanti a te c'è un fantasma in armatura da cavaliere.","\"Per passare, rispondi al mio indovinello\", dice. \"Cos'ha radici ma non cresce? Ha un tronco ma non è un albero?\""],ch:[["Rispondere: \"Un albero genealogico\"",4],["Rispondere: \"Una nave\"",5]]},
+3:{st:"Capitolo 2: Il passaggio segreto",tx:["Ti infili in un corridoio buio. Una torcia illumina antichi affreschi sulle pareti.","Il corridoio si dirama. A destra - si sente musica. A sinistra - odore di cibo."],ch:[["Andare verso la musica",4],["Seguire l'odore di cibo",5]]},
+4:{st:"Finale: La verità",tx:["Il fantasma annuisce e svanisce. Entri nella sala del trono. Il mago nero siede sul trono, ma la principessa è in piedi accanto a lui - non prigioniera, bensì sua allieva!","\"Non l'ho rapita\", dice il mago. \"È fuggita da un matrimonio forzato con il re. Io la proteggo.\"","Capisci che il re è il cattivo. Decidi di aiutare la principessa a fuggire."],fin:"HAI TROVATO LA VERITÀ!"},
+5:{st:"Finale: La trappola",tx:["Risposta sbagliata! Il pavimento cede e cadi in una segreta buia. La porta si chiude.","Nel buio senti dei passi. Qualcuno si avvicina..."],fin:"SEI CADUTO IN UNA TRAPPOLA"}}};
 let lang=localStorage.getItem('language')||'en';if(!S[lang])lang='en';
 let cur=1;
 function setLang(l){lang=l;localStorage.setItem('language',l);render(cur,true);}
