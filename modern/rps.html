@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors</title>
+<style>
+body{font-family:Georgia,serif;text-align:center;padding:15px;background:#fff;color:#000;max-width:520px;margin:0 auto}
+h1{font-size:26px}
+#arena{display:flex;justify-content:center;gap:20px;margin:15px 0;font-size:18px}
+.side{border:2px solid #000;border-radius:8px;padding:14px 18px;min-width:120px}
+.side b{display:block;font-size:22px;margin-top:6px}
+#msg{font-size:19px;min-height:28px;margin:10px 0;font-weight:bold}
+#score{font-size:18px;margin:8px 0}
+button.opt{padding:14px 18px;font-size:18px;border:2px solid #000;background:#fff;color:#000;border-radius:6px;cursor:pointer;font-weight:bold;margin:5px;font-family:Georgia,serif}
+button.opt:active{background:#000;color:#fff}
+button.btn,a.btn{padding:12px 24px;font-size:18px;border:2px solid #000;background:#fff;color:#000;border-radius:6px;cursor:pointer;text-decoration:none;font-weight:bold;margin:5px;display:inline-block}
+button.btn:active,a.btn:active{background:#000;color:#fff}
+</style>
+</head>
+<body>
+<h1 id="t"></h1>
+<p id="d" style="font-size:15px"></p>
+<div id="arena">
+<div class="side"><span id="ly"></span><b id="cy">-</b></div>
+<div class="side"><span id="lc"></span><b id="cc">-</b></div>
+</div>
+<div id="msg"></div>
+<div id="score"></div>
+<div>
+<button class="opt" id="o0" onclick="play(0)"></button>
+<button class="opt" id="o1" onclick="play(1)"></button>
+<button class="opt" id="o2" onclick="play(2)"></button>
+</div>
+<div><button class="btn" id="bn"></button> <a class="btn" href="index.html" id="bb"></a></div>
+<script>
+const L={
+en:{t:"Rock Paper Scissors",d:"Beat the computer. Wins are saved between games.",rock:"Rock",paper:"Paper",scissors:"Scissors",you:"You",cpu:"Computer",win:"You win the round!",lose:"Computer wins!",draw:"Draw!",score:"Session",all:"All-time wins",bn:"Reset Session",bb:"Menu"},
+uk:{t:"Камінь-Ножиці-Папір",d:"Обіграй комп'ютер. Перемоги зберігаються між іграми.",rock:"Камінь",paper:"Папір",scissors:"Ножиці",you:"Ви",cpu:"Комп'ютер",win:"Ви виграли раунд!",lose:"Переміг комп'ютер!",draw:"Нічия!",score:"Сесія",all:"Перемог усього",bn:"Скинути сесію",bb:"Меню"},
+de:{t:"Schere Stein Papier",d:"Schlage den Computer. Siege werden gespeichert.",rock:"Stein",paper:"Papier",scissors:"Schere",you:"Du",cpu:"Computer",win:"Du gewinnst die Runde!",lose:"Computer gewinnt!",draw:"Unentschieden!",score:"Sitzung",all:"Siege gesamt",bn:"Sitzung zurücksetzen",bb:"Menü"},
+pl:{t:"Papier Kamień Nożyce",d:"Pokonaj komputer. Zwycięstwa są zapisywane.",rock:"Kamień",paper:"Papier",scissors:"Nożyce",you:"Ty",cpu:"Komputer",win:"Wygrałeś rundę!",lose:"Komputer wygrywa!",draw:"Remis!",score:"Sesja",all:"Zwycięstw razem",bn:"Resetuj sesję",bb:"Menu"},
+es:{t:"Piedra Papel Tijera",d:"Vence a la computadora. Las victorias se guardan.",rock:"Piedra",paper:"Papel",scissors:"Tijera",you:"Tú",cpu:"Computadora",win:"¡Ganas la ronda!",lose:"¡Gana la computadora!",draw:"¡Empate!",score:"Sesión",all:"Victorias totales",bn:"Reiniciar sesión",bb:"Menú"},
+it:{t:"Sasso Carta Forbici",d:"Batti il computer. Le vittorie vengono salvate.",rock:"Sasso",paper:"Carta",scissors:"Forbici",you:"Tu",cpu:"Computer",win:"Vinci il round!",lose:"Vince il computer!",draw:"Pareggio!",score:"Sessione",all:"Vittorie totali",bn:"Azzera sessione",bb:"Menu"}};
+let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';const S=L[lang];
+const NAMES=[S.rock,S.paper,S.scissors];
+let w=0,l=0,dr=0;
+function play(i){const c=Math.floor(Math.random()*3);
+document.getElementById('cy').textContent=NAMES[i];
+document.getElementById('cc').textContent=NAMES[c];
+let m;
+if(i===c){dr++;m=S.draw}
+else if((i+2)%3===c){w++;l1();m=S.win}
+else{l++;m=S.lose}
+document.getElementById('msg').textContent=m;
+document.getElementById('score').textContent=S.score+': '+w+' - '+l+' - '+dr+' | '+S.all+': '+(+(localStorage.getItem('stats_rps_wins')||0))}
+function l1(){try{localStorage.setItem('stats_rps_wins',''+((+(localStorage.getItem('stats_rps_wins')||0))+1))}catch(e){}}
+function init(){w=0;l=0;dr=0;
+document.getElementById('t').textContent=S.t;
+document.getElementById('d').textContent=S.d;
+document.getElementById('ly').textContent=S.you;
+document.getElementById('lc').textContent=S.cpu;
+document.getElementById('cy').textContent='-';
+document.getElementById('cc').textContent='-';
+document.getElementById('msg').textContent='';
+document.getElementById('o0').textContent=S.rock;
+document.getElementById('o1').textContent=S.paper;
+document.getElementById('o2').textContent=S.scissors;
+document.getElementById('bb').textContent=S.bb;
+document.getElementById('score').textContent=S.score+': 0 - 0 - 0 | '+S.all+': '+(+(localStorage.getItem('stats_rps_wins')||0))}
+document.getElementById('bn').onclick=init;
+init();
+</script>
+</body>
+</html>
