@@ -1,4 +1,4 @@
-const CACHE = 'kindle-games-v4.1';
+const CACHE = 'kindle-games-v4.2';
 
 const CORE = [
   './', 'index.html', 'manifest.json', 'icon.svg',
@@ -18,7 +18,7 @@ const CORE = [
   'classic/detective.html', 'classic/shipwreck.html', 'classic/train.html',
   'classic/riddles.html',
   'classic/capitals/index.html', 'classic/maze/index.html', 'classic/mine/index.html',
-  'classic/radio/index.html'
+  'classic/radio/index.html', 'classic/lodge/index.html'
 ];
 
 self.addEventListener('install', function(e) {
