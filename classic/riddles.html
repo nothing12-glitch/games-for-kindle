@@ -98,7 +98,9 @@
         function toggleAnswer(num) {
             var el = document.getElementById('answer' + num);
             if (!el) return;
-            el.className = el.className.indexOf('show') === -1 ? 'answer show' : 'answer';
+            var opening = el.className.indexOf('show') === -1;
+            el.className = opening ? 'answer show' : 'answer';
+            if (opening) { try { localStorage.setItem('riddles_revealed', '' + ((+(localStorage.getItem('riddles_revealed') || 0)) + 1)); } catch (e) {} }
         }
     </script>
 </body>

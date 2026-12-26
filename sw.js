@@ -1,4 +1,4 @@
-const CACHE = 'kindle-games-v4.2';
+const CACHE = 'kindle-games-v4.3';
 
 const CORE = [
   './', 'index.html', 'manifest.json', 'icon.svg',
