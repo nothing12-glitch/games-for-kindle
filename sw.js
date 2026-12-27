@@ -1,4 +1,4 @@
-var CACHE = 'kindle-games-v5.7';
+var CACHE = 'kindle-games-v5.8';
 
 var CORE = [
   './', 'index.html', 'manifest.json', 'icon.svg', 'style.css',
