@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anagram</title>
+<style>
+body{font-family:Georgia,serif;text-align:center;padding:15px;background:#fff;color:#000;max-width:520px;margin:0 auto}
+h1{font-size:26px}
+#word{margin:20px auto;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:480px}
+.ltr{border:2px solid #000;border-radius:6px;width:38px;height:44px;font-size:22px;font-weight:bold;background:#fff;color:#000;cursor:pointer;font-family:Georgia,serif}
+.ltr:active{background:#000;color:#fff}
+.ltr.used{opacity:.25;pointer-events:none}
+#guess{border:2px solid #000;border-radius:6px;padding:10px;min-height:38px;margin:10px auto;max-width:480px;font-size:24px;letter-spacing:3px;font-weight:bold;text-align:center}
+#hint{font-size:15px;min-height:22px;margin:8px 0;color:#333}
+#msg{font-size:18px;min-height:26px;margin:8px 0;font-weight:bold}
+#score{font-size:17px;margin:8px 0}
+button,a.btn{padding:12px 16px;font-size:17px;border:2px solid #000;background:#fff;color:#000;border-radius:6px;cursor:pointer;font-weight:bold;margin:5px;font-family:Georgia,serif;text-decoration:none;display:inline-block}
+button:active,a.btn:active{background:#000;color:#fff}
+</style>
+</head>
+<body>
+<h1 id="t"></h1>
+<p id="d" style="font-size:14px"></p>
+<div id="word"></div>
+<div id="guess"></div>
+<div id="hint"></div>
+<div id="msg"></div>
+<div id="score"></div>
+<div>
+<button id="bsub"></button>
+<button id="bdel"></button>
+<button id="bclr"></button>
+<button id="bhint"></button>
+</div>
+<div><button id="bskip"></button> <a class="btn" href="index.html" id="bb"></a></div>
+<script>
+var L={
+en:{t:"Anagram",d:"Unscramble the hidden word. Keep the streak alive!",hint:"Hint",sub:"Check",del:"Back",clr:"Clear",skip:"Skip",right:"Correct! Streak",wrong:"Not yet - try again",used:"Hint used - streak resets",best:"Best streak",streak:"Streak",bb:"Menu",
+words:[["BRICK","A piece you build walls from"],["CANDLE","It gives light and gets shorter"],["GARDEN","Where flowers grow"],["MARKET","A place full of sellers"],["PIANO","88 keys you can play"],["ROCKET","It flies to space"],["SILVER","A shiny metal between gold"],["WINDOW","You look through it"],["CASTLE","A king lives here"],["LIBRARY","Rows and rows of books"],["VOLCANO","A mountain that can erupt"],["ORANGE","A fruit and a colour"]]},
+uk:{t:"Анаграма",d:"Складіть приховане слово. Тримайте серію!",hint:"Підказка",sub:"Перевірити",del:"Назад",clr:"Очистити",skip:"Інше слово",right:"Правильно! Серія",wrong:"Ще ні - спробуйте далі",used:"Підказку використано - серія скидається",best:"Найкраща серія",streak:"Серія",bb:"Меню",
+words:[["ЦЕГЛИНА","З неї мурують стіни"],["СВІЧКА","Світить і тане"],["САД","Там ростуть яблука"],["РИНОК","Місце повне продавців"],["ФОРТЕПІАНО","У нього 88 клавіш"],["РАКЕТА","Летить у космос"],["СРІБЛО","Блискучий метал"],["ВІКНО","Крізь нього дивляться"],["ЗАМОК","Тут живе король"],["БІБЛІОТЕКА","Багато книжок"],["ВОЛКАН","Гора, що вивергається"],["АНАНАС","Жовтий тропічний плід"]]},
+de:{t:"Anagramm",d:"Bilde das versteckte Wort. Halte die Serie!",hint:"Tipp",sub:"Pruefen",del:"Zurueck",clr:"Loschen",skip:"Neues Wort",right:"Richtig! Serie",wrong:"Noch nicht - nochmal",used:"Tipp genutzt - Serie null",best:"Beste Serie",streak:"Serie",bb:"Menue",
+words:[["ZIEGEL","Stein fuer Mauern"],["KERZE","Leuchtet und schmilzt"],["GARTEN","Hier wachsen Blumen"],["MARKT","Voll mit Verkaeufern"],["KLAVIER","88 Tasten"],["RAKETE","Fliegt ins All"],["SILBER","Glanzendes Metall"],["FENSTER","Man schaut hindurch"],["SCHLOSS","Hier wohnt ein Koenig"],["BUCHER","Viele zum Lesen"],["VULKAN","Berg mit Feuer"],["ORANGE","Frucht und Farbe"]]},
+pl:{t:"Anagram",d:"Ułóż ukryte słowo. Utrzymaj serie!",hint:"Podpowiedz",sub:"Sprawdz",del:"Back",clr:"Wyczysc",skip:"Inne słowo",right:"Dobrze! Seria",wrong:"Jeszcze nie - sprobuj",used:"Podpowiedz - seria zero",best:"Najlepsza seria",streak:"Seria",bb:"Menu",
+words:[["CEGŁA","Mur z niej murowany"],["ŚWIECA","Świeci i topnieje"],["OGRÓD","Rosną tu kwiaty"],["RYNEK","Pełno sprzedawców"],["KLAWIATURA","Ma klawisze"],["RAKIETA","Leci w kosmos"],["SREBRO","Błyszczący metal"],["OKNO","Przez nie patrzysz"],["ZAMEK","Mieszka tu król"],["BIBLIOTEKA","Dużo książek"],["WULKAN","Góra z ogniem"],["ANANAS","Tropikalny owoc"]]},
+es:{t:"Anagrama",d:"Forma la palabra oculta. ¡Mantén la racha!",hint:"Pista",sub:"Comprobar",del:"Borrar",clr:"Limpiar",skip:"Otra palabra",right:"Correcto. Racha",wrong:"Aun no - intenta",used:"Pista usada - racha cero",best:"Mejor racha",streak:"Racha",bb:"Menu",
+words:[["LADRILLO","Con el se construyen muros"],["VELA","Da luz y se achica"],["JARDIN","Crecen las flores"],["MERCADO","Lleno de vendedores"],["PIANO","88 teclas"],["COHETE","Vuela al espacio"],["PLATA","Metal brillante"],["VENTANA","Se mira a traves"],["CASTILLO","Vive un rey"],["BIBLIOTECA","Muchos libros"],["VOLCAN","Montana que erupciona"],["NARANJA","Fruta y color"]]},
+it:{t:"Anagramma",d:"Forma la parola nascosta. Mantieni la serie!",hint:"Suggerimento",sub:"Controlla",del:"Indietro",clr:"Pulisci",skip:"Altra parola",right:"Corretto! Serie",wrong:"Non ancora - riprova",used:"Suggerimento - serie zero",best:"Serie migliore",streak:"Serie",bb:"Menu",
+words:[["MATONE","Per costruire muri"],["CANDELA","Da luce e si scioglie"],["GIARDINO","Crescono i fiori"],["MERCATO","Pieno di venditori"],["PIANO","88 tasti"],["RAZETTO","Vola nello spazio"],["ARGENTO","Metallo lucido"],["FINESTRA","Si guarda attraverso"],["CASTELLO","Ci abita un re"],["BIBLIOTECA","Tanti libri"],["VULCANO","Montagna che erutta"],["ARANCIA","Frutto e colore"]]}};
+var lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';var S=L[lang];
+var WORDS=S.words;
+var cur=null,scram='',guess='',streak=0,usedHint=false;
+function gLS(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function sLS(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function zeros(n){var a=[],i;for(i=0;i<n;i++)a.push(0);return a;}
+function next(){var idx=Math.floor(Math.random()*WORDS.length);cur=WORDS[idx];usedHint=false;guess='';
+var letters=cur[0].split(''),i,tmp,j;
+do{scram=letters.slice();for(i=scram.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));tmp=scram[i];scram[i]=scram[j];scram[j]=tmp;}}while(scram.join('')===cur[0]&&letters.length>3);
+draw();}
+function draw(){var w=document.getElementById('word');w.innerHTML='';
+for(var i=0;i<scram.length;i++){(function(i){var b=document.createElement('button');b.className='ltr';b.textContent=scram[i];
+b.onclick=function(){if(guess.indexOf('|'+i)!==-1)return;guess+=(guess?'|':'')+i;b.className='ltr used';red();};
+w.appendChild(b);})(i);}
+red();document.getElementById('hint').textContent=usedHint?cur[1]:'';}
+function red(){var g=guess?guess.split('|'):[];var s='';for(var i=0;i<g.length;i++)s+=scram[+g[i]];document.getElementById('guess').textContent=s;}
+function del(){var g=guess?guess.split('|'):[];if(!g.length)return;g.pop();guess=g.join('|');red();markUsed();}
+function markUsed(){var g={};for(var i=0;i<guess.split('|').length;i++)g[guess.split('|')[i]]=1;var bs=document.getElementById('word').children,i;for(i=0;i<bs.length;i++)bs[i].className=g[i]?'ltr used':'ltr';}
+function clr(){guess='';red();markUsed();}
+function sub(){if(!guess){return;}var g=guess.split('|');var s='';for(var i=0;i<g.length;i++)s+=scram[+g[i]];
+if(s===cur[0]){streak++;if(streak>(+gLS('best_anagram')||0))sLS('best_anagram',''+streak);document.getElementById('msg').textContent=S.right+': '+streak;if(usedHint)streak=0;}
+else document.getElementById('msg').textContent=S.wrong;sc();}
+function sc(){document.getElementById('score').textContent=S.streak+': '+streak+'  |  '+S.best+': '+(+gLS('best_anagram')||0);}
+function init(){document.getElementById('t').textContent=S.t;document.getElementById('d').textContent=S.d;
+document.getElementById('bsub').textContent=S.sub;document.getElementById('bdel').textContent=S.del;
+document.getElementById('bclr').textContent=S.clr;document.getElementById('bhint').textContent=S.hint;
+document.getElementById('bskip').textContent=S.skip;document.getElementById('bb').textContent=S.bb;
+document.getElementById('bsub').onclick=function(){sub();if(document.getElementById('msg').textContent.indexOf(S.right)===0)setTimeout(next,700);};
+document.getElementById('bdel').onclick=del;document.getElementById('bclr').onclick=clr;
+document.getElementById('bhint').onclick=function(){usedHint=true;streak=0;document.getElementById('msg').textContent=S.used;document.getElementById('hint').textContent=cur[1];sc();};
+document.getElementById('bskip').onclick=function(){streak=0;sc();next();};
+sc();next();}
+init();
+</script>
+</body>
+</html>

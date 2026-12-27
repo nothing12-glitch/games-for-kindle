@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blackjack 21</title>
+<style>
+body{font-family:Georgia,serif;text-align:center;padding:15px;background:#fff;color:#000;max-width:520px;margin:0 auto}
+h1{font-size:26px}
+.side{border:2px solid #000;border-radius:8px;padding:10px;margin:10px 0;min-height:44px}
+.side b{display:block;font-size:15px;margin-bottom:6px}
+.cards{font-size:24px;letter-spacing:4px;min-height:30px}
+#msg{font-size:18px;min-height:26px;margin:10px 0;font-weight:bold}
+#chips{font-size:18px;margin:8px 0;font-weight:bold}
+button,a.btn{padding:12px 16px;font-size:17px;border:2px solid #000;background:#fff;color:#000;border-radius:6px;cursor:pointer;font-weight:bold;margin:5px;font-family:Georgia,serif;text-decoration:none;display:inline-block}
+button:active,a.btn:active{background:#000;color:#fff}
+button:disabled{opacity:.35;cursor:default}
+</style>
+</head>
+<body>
+<h1 id="t"></h1>
+<p id="d" style="font-size:14px"></p>
+<div id="chips"></div>
+<div class="side"><b id="lc"></b><div class="cards" id="dcards"></div></div>
+<div class="side"><b id="lp"></b><div class="cards" id="pcards"></div></div>
+<div id="msg"></div>
+<div>
+<button id="bhit"></button>
+<button id="bstand"></button>
+<button id="bdoub"></button>
+</div>
+<div>
+<button id="bnew"></button>
+<a class="btn" href="index.html" id="bb"></a>
+</div>
+<script>
+var L={
+en:{t:"Blackjack 21",d:"Get closer to 21 than the dealer without busting. Blackjack pays 3:2.",you:"You",cpu:"Dealer",chips:"Chips",bet:"Bet 10",hit:"Hit",stand:"Stand",double:"Double",newr:"New Round",win:"You win +",lose:"Dealer wins",push:"Push - bets back",bust:"Bust! Dealer wins",bj:"Blackjack! You win",dbust:"Double bust - you lose",bb:"Menu",hidden:"?"},
+uk:{t:"Блекджек 21",d:"Наберіть ближче до 21, ніж дилер, не перевищивши. Блекджек платить 3:2.",you:"Ви",cpu:"Дилер",chips:"Фішки",bet:"Ставка 10",hit:"Ще",stand:"Хватить",double:"Подвоїти",newr:"Новий раунд",win:"Ви виграли +",lose:"Дилер виграв",push:"Нічия - ставку повернуто",bust:"Перебір! Дилер виграв",bj:"Блекджек! Ви виграли",dbust:"Подвоєння з перебором - програш",bb:"Меню",hidden:"?"},
+de:{t:"Blackjack 21",d:"Komme dem Dealer naeher an 21 ohne ueberkauf. Blackjack zahlt 3:2.",you:"Du",cpu:"Dealer",chips:"Chips",bet:"Einsatz 10",hit:"Karte",stand:"Stop",double:"Verdoppeln",newr:"Neue Runde",win:"Du gewinnst +",lose:"Dealer gewinnt",push:"Push - Einsatz zurueck",bust:"Uberkauf! Dealer gewinnt",bj:"Blackjack! Du gewinnst",dbust:"Verdopplter Uberkauf - verloren",bb:"Menue",hidden:"?"},
+pl:{t:"Blackjack 21",d:"Bedz blizej 21 niz krupier nie przekraczajac. Blackjack placa 3:2.",you:"Ty",cpu:"Krupier",chips:"Zetony",bet:"Zaklad 10",hit:"Dokup",stand:"Stoj",double:"Podwoj",newr:"Nowa runda",win:"Wygrywasz +",lose:"Krupier wygrywa",push:"Remis - zaklad wrocil",bust:"Przekupienie! Krupier wygrywa",bj:"Blackjack! Wygrywasz",dbust:"Podwojone przekupienie - przegrana",bb:"Menu",hidden:"?"},
+es:{t:"Blackjack 21",d:"Acercate mas a 21 que la banca sin pasarte. El blackjack paga 3:2.",you:"Tu",cpu:"Banca",chips:"Fichas",bet:"Apuesta 10",hit:"Pedir",stand:"Plantarse",double:"Doblar",newr:"Nueva ronda",win:"Ganas +",lose:"Gana la banca",push:"Empate - apuesta devuelta",bust:"Te pasaste! Gana la banca",bj:"Blackjack! Ganas",dbust:"Doble con pasada - pierdes",bb:"Menu",hidden:"?"},
+it:{t:"Blackjack 21",d:"Avvicinati piu del banco a 21 senza sballare. Il blackjack paga 3:2.",you:"Tu",cpu:"Banco",chips:"Fiche",bet:"Puntata 10",hit:"Carta",stand:"Stai",double:"Raddoppia",newr:"Nuovo giro",win:"Vinci +",lose:"Vince il banco",push:"Pareggio - puntata resa",bust:"Sbusto! Vince il banco",bj:"Blackjack! Vinci",dbust:"Raddoppio sballato - perdi",bb:"Menu",hidden:"?"}};
+var lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';var S=L[lang];
+var SUITS=['S','H','D','C'],SY={'S':'♠','H':'♥','D':'♦','C':'♣'};
+var deck=[],ph=[],dh=[],chips=0,bet=0,over=true;
+function gLS(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function sLS(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function newDeck(){deck=[];for(var s=0;s<4;s++)for(var v=1;v<=13;v++)deck.push(SUITS[s]+v);for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=deck[i];deck[i]=deck[j];deck[j]=tmp;}}
+function draw(){if(deck.length<15)newDeck();return deck.pop();}
+function val(c){var v=+c.slice(1);if(v===1)return 11;if(v>10)return 10;return v;}
+function total(h){var t=0,a=0,i;for(i=0;i<h.length;i++){t+=val(h[i]);if(val(h[i])===11)a++;}for(i=0;i<h.length;i++){if(t>21&&a>0&&val(h[i])===11){t-=10;a--;}}return t;}
+function isBJ(h){return h.length===2&&total(h)===21;}
+function lbl(v){if(v===1)return 'A';if(v===11)return 'J';if(v===12)return 'Q';if(v===13)return 'K';return ''+v;}
+function txt(h,hide){if(hide)return S.hidden;var s='',i;for(i=0;i<h.length;i++)s+=SY[h[i].charAt(0)]+lbl(+h[i].slice(1));return s;}
+function render(hide){document.getElementById('dcards').textContent=txt(dh,hide)+'  ('+(hide?val(dh[0]):total(dh))+')';document.getElementById('pcards').textContent=txt(ph)+'  ('+total(ph)+')';document.getElementById('chips').textContent=S.chips+': '+chips+'  |  '+S.bet;}
+function setBtns(on){document.getElementById('bhit').disabled=!on;document.getElementById('bstand').disabled=!on;document.getElementById('bdoub').disabled=!on||(ph.length!==2||chips<bet);}
+function newRound(){if(over&&chips<10){chips=100;sLS('bj_chips','100');}bet=10;chips-=bet;ph=[draw(),draw()];dh=[draw(),draw()];over=false;document.getElementById('msg').textContent='';
+if(isBJ(ph)){var db=isBJ(dh);if(!db){chips+=Math.floor(bet*2.5);win();document.getElementById('msg').textContent=S.bj+' +'+Math.floor(bet*1.5);over=true;}else push();}
+render(true);setBtns(!over);}
+function push(){chips+=bet;document.getElementById('msg').textContent=S.push;over=true;}
+function win(){sLS('stats_bj_wins',''+((+gLS('stats_bj_wins')||0)+1));}
+function finish(){over=true;render(false);setBtns(false);}
+function decide(){var pt=total(ph),dt=total(dh);
+if(dt>21||pt>dt){chips+=bet*2;win();document.getElementById('msg').textContent=S.win+bet;finish();}
+else if(pt===dt)finishBeforePush();else{document.getElementById('msg').textContent=S.lose;finish();}}
+function finishBeforePush(){push();finish();}
+function hit(){if(over)return;ph.push(draw());render(total(dh)<17?true:false);if(total(ph)>21){document.getElementById('msg').textContent=S.bust;finish();return;}if(total(ph)===21){while(total(dh)<17)dh.push(draw());decide();return;}setBtns(true);}
+function stand(){if(over)return;render(false);while(total(dh)<17)dh.push(draw());decide();}
+function dbl(){if(over||ph.length!==2||chips<bet)return;chips-=bet;bet*=2;ph.push(draw());
+if(total(ph)>21){document.getElementById('msg').textContent=S.dbust;finish();return;}
+render(false);while(total(dh)<17)dh.push(draw());decide();}
+function init(){chips=+gLS('bj_chips')||100;newDeck();
+document.getElementById('t').textContent=S.t;document.getElementById('d').textContent=S.d;
+document.getElementById('lp').textContent=S.you;document.getElementById('lc').textContent=S.cpu;
+document.getElementById('bhit').textContent=S.hit;document.getElementById('bstand').textContent=S.stand;
+document.getElementById('bdoub').textContent=S.double;document.getElementById('bnew').textContent=S.newr;
+document.getElementById('bb').textContent=S.bb;
+ph=[];dh=[];over=true;document.getElementById('msg').textContent='';
+document.getElementById('dcards').textContent='-';document.getElementById('pcards').textContent='-';
+document.getElementById('chips').textContent=S.chips+': '+chips+'  |  '+S.bet;setBtns(false);}
+document.getElementById('bhit').onclick=hit;
+document.getElementById('bstand').onclick=stand;
+document.getElementById('bdoub').onclick=dbl;
+document.getElementById('bnew').onclick=newRound;
+window.onbeforeunload=function(){sLS('bj_chips',''+chips);};
+init();
+</script>
+</body>
+</html>
