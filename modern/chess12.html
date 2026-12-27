@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chess Puzzles</title>
+<style>
+body{font-family:Georgia,serif;text-align:center;padding:15px;background:#fff;color:#000;max-width:560px;margin:0 auto}
+h1{font-size:26px}
+#msg{font-size:18px;min-height:26px;margin:8px 0;font-weight:bold}
+#stat{font-size:15px;margin:6px 0;color:#333}
+#wrap{display:inline-block;margin:8px auto}
+#board{border:3px solid #000}
+.sq{width:40px;height:40px;display:inline-block;font-size:30px;line-height:40px;vertical-align:middle;cursor:pointer;margin:0}
+.l{background:#fff}
+.d{background:#c9c9c9}
+.sel{outline:4px solid #000;outline-offset:-4px}
+.row{white-space:nowrap}
+.rlab{display:inline-block;width:16px;font-size:13px;font-weight:bold;color:#333;text-align:right;margin-right:3px}
+.clab{display:inline-block;width:40px;font-size:13px;font-weight:bold;color:#333}
+button,a.btn{padding:12px 16px;font-size:17px;border:2px solid #000;background:#fff;color:#000;border-radius:6px;cursor:pointer;font-weight:bold;margin:5px;font-family:Georgia,serif;text-decoration:none;display:inline-block}
+button:active,a.btn:active{background:#000;color:#fff}
+</style>
+</head>
+<body>
+<script src="sound.js"></script>
+<h1 id="t"></h1>
+<p id="d" style="font-size:14px"></p>
+<div id="stat"></div>
+<div id="wrap"></div>
+<div id="msg"></div>
+<div>
+<button id="btry"></button>
+<button id="bb"></button>
+</div>
+<script>
+var L={
+en:{t:"Chess Puzzles",d:"White to move — find the forcing move that leads to mate. Tap a piece, then its destination.",wrong:"Not the key move — try again",right:"Yes! That is the winning first move",sel:"Piece selected",solved:"Solved",moves:"Pick the first move",pn:"Puzzle",bb:"Menu"},
+uk:{t:"Шахові задачі",d:"Ходи білих — знайди силу-хід, що веде до мату. Натисни фігуру, потім поле призначення.",wrong:"Не той хід — спробуй ще",right:"Так! Це виграшний перший хід",sel:"Фігуру вибрано",solved:"Розв'язано",moves:"Обери перший хід",pn:"Задача",bb:"Меню"},
+de:{t:"Schachraetsel",d:"Weiss zieht — finde den Schluesselzug zur Matte. Tippe Figur, dann Zielfeld.",wrong:"Nicht der Schluesselzug - nochmal",right:"Ja! Das ist der Gewinnzug",sel:"Figur gewaehlt",solved:"Geloesst",moves:"Waehle den ersten Zug",pn:"Raetsel",bb:"Menue"},
+pl:{t:"Zadania szachowe",d:"Biale graja — znajdz ruch prowadzacy do mata. Dotknij figure, potem pole.",wrong:"Nie ten ruch - sprobuj ponownie",right:"Tak! To wlasciwy pierwszy ruch",sel:"Wybrano figure",solved:"Rozwiazane",moves:"Wybierz pierwszy ruch",pn:"Zadanie",bb:"Menu"},
+es:{t:"Problemas de ajedrez",d:"Juegan blancas: halla la jugada clave del mate. Toca la pieza y luego la casilla.",wrong:"No es la jugada clave - intenta otra",right:"Si! Esa es la jugada ganadora",sel:"Pieza elegida",solved:"Resuelto",moves:"Elige la primera jugada",pn:"Problema",bb:"Menu"},
+it:{t:"Problemi di scacchi",d:"Il bianco muove: trova la mossa chiave del matto. Tocca il pezzo e la casella.",wrong:"Non e la mossa chiave - riprova",right:"Si! Questa e la mossa vincente",sel:"Pezzo scelto",solved:"Risolto",moves:"Scegli la prima mossa",pn:"Problema",bb:"Menu"}};
+var lang="en";try{lang=localStorage.getItem("language")||"en"}catch(e){}
+if(!L[lang])lang="en";var S=L[lang];
+var PUZZ=[{"pos":".Q.....k......................R......................pppr......K","w":[["h1","g2"]]},{"pos":".Q.....k..............................R..............pppr......K","w":[["h1","g2"]]},{"pos":".Q.....k..............R..............................pppr......K","w":[["h1","g2"],["h1","h2"]]},{"pos":".Q.....k.............................................pppr.....RK","w":[["h1","g2"]]},{"pos":"..Q....k..............R..............................pppr......K","w":[["h1","g2"],["h1","h2"]]},{"pos":"..Q....k......................R......................pppr......K","w":[["h1","g2"],["h1","h2"]]},{"pos":"..Q....k......................................R......pppr......K","w":[["h1","g2"],["h1","h2"]]},{"pos":"..Q....k.............................................pppr.....RK","w":[["h1","g2"],["h1","h2"]]},{"pos":"...Q...k..............R..............................pppr......K","w":[["h1","g2"],["h1","h2"]]},{"pos":"...Q...k..............................R..............pppr......K","w":[["h1","g2"],["h1","h2"]]}];
+var SYM={K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+var cur=0,sel=-1;
+function gLS(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function sLS(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function render(){
+var p=PUZZ[cur],h="",i,j,al;
+for(i=0;i<8;i++){h+='<div class="row"><span class="rlab">'+(8-i)+"</span>";
+for(j=0;j<8;j++){var k=i*8+j,piece=p.pos.charAt(k);
+h+='<span class="sq '+((i+j)%2?"d":"l")+(sel===k?" sel":"")+'" id="s'+k+'">'+(SYM[piece]||"")+"</span>";}
+h+="</div>";}
+h+='<div><span class="rlab"></span>';
+for(j=0;j<8;j++)h+='<span class="clab">'+String.fromCharCode(97+j)+"</span>";
+h+="</div>";
+document.getElementById("wrap").innerHTML=h;
+for(i=0;i<64;i++){(function(n){var el=document.getElementById("s"+n);if(el)el.onclick=function(){tap(n)};})(i);}
+var solvedN=+gLS("stats_cp_solved")||0;
+document.getElementById("stat").textContent=S.pn+" "+(cur+1)+"/"+PUZZ.length+"  |  "+S.solved+": "+solvedN;
+}
+function algOf(k){return String.fromCharCode(97+k%8)+(8-(k/8|0));}
+function tap(k){
+var p=PUZZ[cur],piece=p.pos.charAt(k);
+if(sel<0){
+if(piece&&piece===piece.toUpperCase()&&piece!=="K"||piece==="K"){sel=k;document.getElementById("msg").textContent=S.sel+": "+algOf(k);render();}
+return;}
+var from=sel,wasDone=false;
+if(k===sel){sel=-1;document.getElementById("msg").textContent="";render();return;}
+sel=-1;
+var i;for(i=0;i<p.w.length;i++){if(p.w[i][0]===algOf(from)&&p.w[i][1]===algOf(k))wasDone=true;}
+if(wasDone){
+sLS("stats_cp_solved",""+((+gLS("stats_cp_solved")||0)+1));
+sLS("chess_puzzles_done","1");
+if(window.KBSnd)KBSnd.win();
+document.getElementById("msg").textContent=S.right+"!";
+if(cur<PUZZ.length-1){cur++;}
+render();
+}else{
+if(window.KBSnd)KBSnd.bad();
+document.getElementById("msg").textContent=S.wrong+" ("+algOf(from)+"→"+algOf(k)+")";
+render();
+}}
+function nextP(){cur=(cur+1)%PUZZ.length;sel=-1;document.getElementById("msg").textContent="";render();}
+function init(){
+document.getElementById("t").textContent=S.t;
+document.getElementById("d").textContent=S.d;
+document.getElementById("btry").textContent=S.moves;
+document.getElementById("bb").textContent=S.bb;
+document.getElementById("btry").onclick=nextP;
+document.getElementById("bb").setAttribute("href","index.html");
+render();}
+init();
+</script>
+</body>
+</html>

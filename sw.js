@@ -1,4 +1,4 @@
-var CACHE = 'kindle-games-v5.6';
+var CACHE = 'kindle-games-v5.7';
 
 var CORE = [
   './', 'index.html', 'manifest.json', 'icon.svg', 'style.css',
@@ -13,7 +13,7 @@ var CORE = [
   'modern/hangman.html', 'modern/wordle.html', 'modern/quiz.html',
   'modern/chess.html', 'modern/connect4.html', 'modern/reversi.html',
   'modern/battleship.html', 'modern/checkers.html', 'modern/yahtzee.html',
-  'modern/hanoi.html', 'modern/rps.html', 'modern/blackjack.html', 'modern/anagram.html','modern/nonogram.html', 'modern/sound.js',
+  'modern/hanoi.html', 'modern/rps.html', 'modern/blackjack.html', 'modern/anagram.html','modern/nonogram.html', 'modern/sound.js', 'modern/chess12.html',
   'classic/lighthouse.html', 'classic/spacestation.html', 'classic/castle.html',
   'classic/detective.html', 'classic/shipwreck.html', 'classic/train.html',
   'classic/riddles.html',
