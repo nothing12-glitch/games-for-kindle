@@ -1,4 +1,4 @@
-var CACHE = 'kindle-games-v4.9';
+var CACHE = 'kindle-games-v5.0';
 
 var CORE = [
   './', 'index.html', 'manifest.json', 'icon.svg', 'style.css',
@@ -18,7 +18,7 @@ var CORE = [
   'classic/detective.html', 'classic/shipwreck.html', 'classic/train.html',
   'classic/riddles.html',
   'classic/capitals/index.html', 'classic/maze/index.html', 'classic/mine/index.html',
-  'classic/radio/index.html', 'classic/lodge/index.html'
+  'classic/radio/index.html', 'classic/lodge/index.html', 'classic/lighthouse/index.html'
 ];
 
 self.addEventListener('install', function(e) {

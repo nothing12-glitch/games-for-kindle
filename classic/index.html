@@ -33,7 +33,7 @@ h2{font-size:22px;margin-top:30px;margin-bottom:15px}
 
 <h2 id="quests-title">Text Quests</h2>
 <div class="game-list">
-<a href="lighthouse.html" onclick="track('q_lighthouse')" id="quest1">Lighthouse Mystery</a>
+<a href="lighthouse/index.html" onclick="track('q_lighthouse')" id="quest1">Lighthouse Mystery</a>
 <a href="spacestation/index.html" onclick="track('q_spacestation')" id="quest2">Space Station</a>
 <a href="castle/index.html" onclick="track('q_castle')" id="quest3">Castle of Shadows</a>
 <a href="detective/index.html" onclick="track('q_detective')" id="quest4">Detective Case #47</a>
@@ -58,6 +58,7 @@ h2{font-size:22px;margin-top:30px;margin-bottom:15px}
 function track(g){try{localStorage.setItem('play_'+g,''+((+(localStorage.getItem('play_'+g)||0))+1));}catch(e){}}
 /* JS available: upgrade to interactive 4-language quest versions */
 try{
+document.getElementById('quest1').href='lighthouse.html';
 document.getElementById('quest2').href='spacestation.html';
 document.getElementById('quest3').href='castle.html';
 document.getElementById('quest4').href='detective.html';
