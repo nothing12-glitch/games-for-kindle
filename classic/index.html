@@ -14,9 +14,9 @@ h2{font-size:22px;margin-top:30px;margin-bottom:15px}
 .back-link{display:inline-block;margin-top:30px;padding:12px 25px;background:#ddd;border:2px solid #000;text-decoration:none;color:#000;font-weight:bold;font-size:18px;box-shadow:3px 3px 0 #000}
 .language-selector{position:absolute;top:10px;right:10px;z-index:1000}
 .language-selector select{padding:8px;font-size:14px;border:2px solid #000;border-radius:4px;background:#fff;cursor:pointer;font-family:Georgia,serif}
-</style>
+html.ink{-webkit-filter:invert(1);filter:invert(1)}</style>
 </head>
-<body>
+<body><script>(function(){function g(){try{return localStorage.getItem('ink_mode')}catch(e){return null}}window.toggleInk=function(){var on=g()==='1';try{localStorage.setItem('ink_mode',on?'0':'1')}catch(e){}var c=document.documentElement.className;document.documentElement.className=on?c.replace(' ink',''):c+' ink';};if(g()==='1')document.documentElement.className+=' ink';})();</script>
 <div class="language-selector">
 <select onchange="changeLanguage(this.value)">
 <option value="en" id="lang-en" selected>English</option>
@@ -25,7 +25,7 @@ h2{font-size:22px;margin-top:30px;margin-bottom:15px}
 <option value="pl" id="lang-pl">Polski</option>
 <option value="es" id="lang-es">Español</option>
 <option value="it" id="lang-it">Italiano</option>
-</select>
+</select><button onclick="toggleInk()" aria-label="Ink mode" title="Ink / Paper" style="font-size:16px;padding:6px 10px;border:2px solid #000;background:#fff;color:#000;border-radius:6px;cursor:pointer;font-weight:bold">&#9680;</button>
 </div>
 
 <h1 id="title">Classic Games</h1>

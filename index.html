@@ -145,9 +145,9 @@ footer .heart{font-style:normal}
   footer .center,footer .right{text-align:left}
   .masthead .wrap{flex-direction:column;align-items:flex-start}
 }
-</style>
+html.ink{-webkit-filter:invert(1);filter:invert(1)}</style>
 </head>
-<body>
+<body><script>(function(){function g(){try{return localStorage.getItem('ink_mode')}catch(e){return null}}window.toggleInk=function(){var on=g()==='1';try{localStorage.setItem('ink_mode',on?'0':'1')}catch(e){}var c=document.documentElement.className;document.documentElement.className=on?c.replace(' ink',''):c+' ink';};if(g()==='1')document.documentElement.className+=' ink';})();</script>
 
 <header class="masthead">
   <div class="wrap">
@@ -165,7 +165,7 @@ footer .heart{font-style:normal}
         <option value="pl" id="lang-pl">Polski</option>
         <option value="es" id="lang-es">Español</option>
         <option value="it" id="lang-it">Italiano</option>
-      </select>
+      </select><button onclick="toggleInk()" aria-label="Ink mode" title="Ink / Paper" style="font-size:16px;padding:6px 10px;border:2px solid #000;background:#fff;color:#000;border-radius:6px;cursor:pointer;font-weight:bold">&#9680;</button>
     </div>
   </div>
 </header>
