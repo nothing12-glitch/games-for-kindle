@@ -18,7 +18,10 @@ A collection of browser-based games optimized for Amazon Kindle devices.
 - ✅ Large clickable areas for easy navigation
 - ✅ High contrast for E-Ink displays
 - ✅ Serif fonts for comfortable reading
-- ✅ Multi-language support (EN, UK, DE, PL)
+- ✅ Multi-language support (EN, UK, DE, PL, ES, IT)
+- ✅ Ink / Paper night theme and big-text mode
+- ✅ Works offline after first load (service worker)
+- ✅ Optional sound effects with a global mute button
 
 ### Games
 - 📜 **Classic version** (for Kindle with buttons):
@@ -30,10 +33,19 @@ A collection of browser-based games optimized for Amazon Kindle devices.
   - Train No. 7 "Comet" - text quest
   - World Capitals - quiz
   - Maze - adventure
-  - Book of Riddles
+  - Book of Riddles (45 riddles)
+  - The Forgotten Mine - text quest
+  - Radio Station Khvylya - text quest
+  - The Mountain Lodge - text quest
+  - The Night of the 31st - New Year text quest
   - Stats & Achievements
 
 - 📱 **Modern version** (for touch Kindle):
+  - Blackjack 21
+  - Anagram
+  - Nonogram
+  - Chess Puzzles (mate in 2)
+  - Word Search
   - Sudoku
   - Hangman
   - Minesweeper
@@ -256,3 +268,24 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+---
+
+## Changelog
+
+### v5.12 — Winter update series
+- Blackjack 21, Anagram and Nonogram games (records + achievements)
+- Chess Puzzles: 10 engine-verified mate-in-2 positions
+- Word Search with per-language word pools
+- The Night of the 31st — six-page New Year text quest with two endings
+- Seasonal snow on the home page
+- Live search + category chips in the Modern catalog, search in Classic menu
+- Revived Lighthouse Mystery quest for the old Kindle
+- Book of Riddles extended to 45 riddles
+- Ink / Paper night theme, big-text mode, noscript fallbacks
+- Shared sound engine with global mute on six games
+- Records v2: score cards + launches-by-game chart
+- Achievements a29-a35
+- Full ES5 conversion, storage guards and cache v4 fixes
+- Six languages throughout: EN, UK, DE, PL, ES, IT
