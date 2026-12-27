@@ -1,9 +1,9 @@
-var CACHE = 'kindle-games-v5.8';
+var CACHE = 'kindle-games-v5.9';
 
 var CORE = [
   './', 'index.html', 'manifest.json', 'icon.svg', 'style.css',
   'about.html', 'stats.html', 'records.html', '404.html',
-  'modern/index.html', 'classic/index.html',
+  'modern/index.html', 'guide.html', 'classic/index.html',
   'modern/sudoku.html', 'modern/minesweeper.html', 'modern/puzzle15.html',
   'modern/game2048.html', 'modern/tetris.html', 'modern/lightsout.html',
   'modern/mastermind.html', 'modern/solitaire.html',

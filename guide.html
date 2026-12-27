@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Play</title>
+<style>
+body{font-family:Georgia,"Times New Roman",serif;padding:20px;background:#fff;color:#000;max-width:600px;margin:0 auto;line-height:1.6;font-size:18px}
+h1{font-size:28px;border-bottom:2px solid #000;padding-bottom:10px}
+.g{border:2px solid #000;border-radius:8px;padding:12px 14px;margin:14px 0;background:#f9f9f9}
+.g h2{font-size:21px;margin:0 0 8px}
+.g p{margin:4px 0;font-size:16px}
+.sel{margin:10px 0}
+select{font-size:17px;padding:6px;border:2px solid #000;background:#fff;font-family:Georgia,serif}
+a.btn{display:inline-block;margin-top:20px;padding:12px 25px;background:#ddd;border:2px solid #000;text-decoration:none;color:#000;font-weight:bold;border-radius:6px}
+</style>
+</head>
+<body>
+<h1 id="t"></h1>
+<div class="sel"><select id="lang-select" onchange="changeLanguage(this.value)">
+<option value="en">English</option>
+<option value="uk">Українська</option>
+<option value="de">Deutsch</option>
+<option value="pl">Polski</option>
+<option value="es">Español</option>
+<option value="it">Italiano</option>
+</select></div>
+<div id="list"></div>
+<a href="index.html" class="btn" id="bb"></a>
+<script>
+var UI={
+t:{en:"How to Play",uk:"Як грати",de:"Spielanleitung",pl:"Jak grac",es:"Como jugar",it:"Come si gioca"},
+bb:{en:"Home",uk:"Додому",de:"Start",pl:"Menu",es:"Inicio",it:"Menu"}};
+var G=[
+{id:"2048",n:{en:"2048",uk:"2048",de:"2048",pl:"2048",es:"2048",it:"2048"},
+r:{en:["Swipe or use arrow keys to slide all tiles.","Equal numbers merge and double: 2+2=4.","Reach the 2048 tile, then keep going for a high score."],
+uk:["Гортай свайпом або стрілками, щоб зсунути всі плитки.","Однакові числа зливаються й подвоюються: 2+2=4.","Дійди до плитки 2048 — і грай далі на рекорд."],
+de:["Wische oder nutze Pfeiltasten, um alle Steine zu schieben.","Gleiche Zahlen verschmelzen und verdoppeln: 2+2=4.","Erreiche die 2048 und spiele weiter auf Rekordjagd."],
+pl:["Przesuwaj strzałkami lub swipeem wszystkie kafelki.","Takie same liczby łączą się: 2+2=4.","Osiągnij 2048 i graj dalej o najlepszy wynik."],
+es:["Desliza con flechas o gestos todas las fichas.","Los numeros iguales se unen y duplican: 2+2=4.","Llega al 2048 y sigue para batir tu record."],
+it:["Scorri con frecce o swipe tutte le tessere.","I numeri uguali si uniscono e raddoppiano: 2+2=4.","Arriva al 2048 e continua per il punteggio."]}},
+{id:"nonogram",n:{en:"Nonogram",uk:"Нонотограма",de:"Nonogramm",pl:"Nonogram",es:"Nonograma",it:"Nonogramma"},
+r:{en:["Numbers beside each row and column show blocks of filled cells.","A clue like 3-2 means a block of 3, a gap, then a block of 2.","Fill cells in Fill mode, mark empties in Erase mode.","When the grid matches all clues, the hidden picture is solved."],
+uk:["Числа біля рядка й стовпця показують блоки заповнених клітинок.","Підказка 3-2 означає блок із 3, пропуск, потім блок із 2.","Заповнюй клітинки в режимі «Заповнити», позначай порожні в «Стерти».","Коли сітка збігається з усіма числами — малюнок розв'язано."],
+de:["Die Zahlen an Zeile und Spalte zeigen Blockgroessen.","3-2 heisst: Block von 3, eine Luecke, Block von 2.","Fuelle Felder im Modus Fuellen, markiere leere im Modus Loeschen.","Passt das Raster zu allen Zahlen, ist das Bild geloest."],
+pl:["Liczby przy wierszu i kolumnie pokazuja bloki pol.","Wskazowka 3-2 to blok 3, przerwa, blok 2.","Wypelniaj pola w trybie Wpelic, zaznaczaj puste w Scierac.","Gdy siatka zgadza sie z liczbami — obrazek rozwiazany."],
+es:["Los numeros junto a filas y columnas marcan bloques de casillas.","Un 3-2 significa bloque de 3, hueco, bloque de 2.","Pinta en modo Pintar, marca vacios en modo Borrar.","Cuando la cuadricula encaja, la imagen esta resuelta."],
+it:["I numeri accanto a righe e colonne indicano i blocchi.","Un 3-2 significa blocco da 3, spazio, blocco da 2.","Riempi in modalita Riempi, segna i vuoti in Cancella.","Quando la griglia combacia, l'immagine e risolta."]}},
+{id:"blackjack",n:{en:"Blackjack 21",uk:"Блекджек 21",de:"Blackjack 21",pl:"Blackjack 21",es:"Blackjack 21",it:"Blackjack 21"},
+r:{en:["Goal: beat the dealer without going over 21.","Cards count face value, picture cards 10, ace 1 or 11.","Hit for another card, Stand to keep your total, Double doubles the bet for one last card.","Dealer must draw to 17. Blackjack pays 3:2."],
+uk:["Мета: обіграти дилера й не переборшити 21.","Карти рахуються за номіналом, фігурні — 10, туз — 1 або 11.","Ще — наступна карта; Хватить — зупинитись; Подвоїти — подвоєна ставка й одна карта.","Дилер бере карти до 17. Блекджек платить 3:2."],
+de:["Ziel: den Dealer schlagen, ohne ueber 21 zu gehen.","Karten zaehlen nach Wert, Bilder 10, Ass 1 oder 11.","Karte zieht weiter, Stop haelt an, Verdoppeln verdoppelt den Einsatz fuer eine letzte Karte.","Der Dealer muss bis 17 ziehen. Blackjack zahlt 3:2."],
+pl:["Cel: pokonaj krupiera nie przekraczajac 21.","Karty warte swoja liczbe, figury 10, as 1 lub 11.","Dokup — nastepna karta, Stoj — koniec, Podwoj — podwojna stawka i jedna karta.","Krupier dobiera do 17. Blackjack placa 3:2."],
+es:["Objetivo: vencer a la banca sin pasarte de 21.","Las cartas valen su numero, las figuras 10, el as 1 u 11.","Pedir saca carta, Plantarse se queda, Doblar duplica la apuesta por una carta.","La banca pide hasta 17. El blackjack paga 3:2."],
+it:["Scopo: battere il banco senza superare 21.","Le carte valgono il loro numero, le figure 10, l'asso 1 o 11.","Carta pesca, Stai ti fermi, Raddoppia raddoppia la puntata per una sola carta.","Il banco pesca fino a 17. Il blackjack paga 3:2."]}},
+{id:"anagram",n:{en:"Anagram",uk:"Анаграма",de:"Anagramm",pl:"Anagram",es:"Anagrama",it:"Anagramma"},
+r:{en:["Letters of a hidden word are shuffled.","Tap the letters in the right order to rebuild the word.","A correct answer grows your streak; the hint resets it.","Your best streak is saved in the records."],
+uk:["Літери прихованого слова перемішані.","Натискай літери в правильному порядку, щоб скласти слово.","Правильна відповідь подовжує серію; підказка її скидає.","Найкраща серія зберігається у рекордах."],
+de:["Die Buchstaben eines versteckten Wortes sind gemischt.","Tippe die Buchstaben in richtiger Reihenfolge.","Eine richtige Antwort verlangert die Serie; der Tipp setzt sie zurueck.","Die beste Serie wird gespeichert."],
+pl:["Litery ukrytego slowa są przetasowane.","Klikaj litery w dobrej kolejnosci, aby ułozyc slowo.","Dobra odpowied zwieksza serie; podpowiedz ja zeruje.","Najlepsza seria trafia do rekordow."],
+es:["Las letras de una palabra oculta estan mezcladas.","Toca las letras en el orden correcto para formar la palabra.","Aciertas increases la racha; la pista la reinicia.","Tu mejor racha se guarda en los records."],
+it:["Le lettere di una parola nascosta sono mescolate.","Tocca le lettere nell'ordine giusto per riformare la parola.","La risposta corretta allunga la serie; l'indovinello la azzera.","La serie migliore viene salvata."]}},
+{id:"yahtzee",n:{en:"Dice (Yahtzee)",uk:"Кості (Yahtzee)",de:"Würfel (Yahtzee)",pl:"Kości (Yahtzee)",es:"Dados (Yahtzee)",it:"Dadi (Yahtzee)"},
+r:{en:["Roll five dice, keep the ones you like, roll up to three times per round.","Fill the scorecard categories: same kind, straights, full house, yacht.","A yacht (all five the same) scores 50 points.","The game ends when all categories are filled — aim for 200+."],
+uk:["Кидай п'ять кубиків, залишай потрібні, перекидай до трьох разів за хід.","Заповнюй категорії: однакові, послідовності, фул-хаус, яхт.","Яхт (п'ять однакових) — 50 очок.","Гра закінчується, коли всі категорії заповнені — меть на 200+."],
+de:["Fuenf Wuerfel werfen, passende behalten, bis zu dreimal pro Runde werfen.","Fuelle das Blatt: Gleiche, Strassen, Full House, Yath.","Ein Yath (fuenf gleiche) bringt 50 Punkte.","Das Spiel endet, wenn alle Felder voll sind — strebe 200+ an."],
+pl:["Rzucaj piecioma koscmi, zostawiaj potrzebne, do trzech rzutow na runde.","Wypelniaj kategorie: jednakowe, szeregi, full, yacht.","Yacht (piec jednakowych) to 50 punktow.","Koniec gry, gdy wszystkie kategorie puste — celuj w 200+."],
+es:["Tira cinco dados, guarda los que quieras, hasta tres tiradas por turno.","Rellena las categorias: iguales, escaleras, full, yacht.","Un yacht (cinco iguales) vale 50 puntos.","La partida acaba cuando se llenan todas — apunta a 200+."],
+it:["Lancia cinque dadi, tieni quelli utili, fino a tre lanci per turno.","Riempi le categorie: uguali, scale, full, yacht.","Uno yacht (cinque uguali) vale 50 punti.","La partita finisce quando tutte le categorie sono piene — punta a 200+."]}},
+{id:"hanoi",n:{en:"Tower of Hanoi",uk:"Вежа Ганоя",de:"Tuerme von Hanoi",pl:"Wieza Hanoi",es:"Torres de Hanoi",it:"Torri di Hanoi"},
+r:{en:["Move the whole stack of disks to the last peg.","Only one disk moves at a time, and never place a bigger disk on a smaller one.","Tap a stack to pick up its top disk, tap another peg to drop it.","Minimum for 5 disks is 31 moves — fewer is better."],
+uk:["Перенеси всю вежу дисків на останній стовпчик.","За раз — один диск; більший не можна кладати на менший.","Натисни на стос, щоб узяти верхній диск, і на інший стовпчик, щоб покласти.","Мінімум для 5 дисків — 31 хід; менше — краще."],
+de:["Verschiebe den gesamten Stapel auf den letzten Stift.","Immer nur eine Scheibe, und nie eine groesse auf eine kleinere.","Tippe einen Stapel an, um die oberste Scheibe zu heben, tippe den Zielstift zum Ablegen.","Minimum fuer 5 Scheiben: 31 Zuege — weniger ist besser."],
+pl:["Przeniez caly stos krazkow na ostatni slupek.","Naraz jeden krazek; wiekszy nigdy na mniejszy.","Klik stos, aby wziac gorny krazek, kliknij inny slupek, aby odlozyc.","Minimum dla 5 krazkow to 31 ruchow — mniej lepiej."],
+es:["Mueve toda la pila de discos a la ultima varilla.","Un disco por turno, nunca uno mayor sobre uno menor.","Toca una pila para coger el disco superior, toca otra varilla para soltarlo.","Minimo con 5 discos: 31 movimientos — menos es mejor."],
+it:["Sposta l'intera pila di dischi sull'ultima asta.","Un disco alla volta, mai uno piu grande sopra uno piu piccolo.","Tocca una pila per prendere il disco sopra, tocca l'altra asta per appoggiarlo.","Minimo con 5 dischi: 31 mosse — meno e meglio."]}},
+{id:"battleship",n:{en:"Battleship",uk:"Морський бій",de:"Schiffe versenken",pl:"Statki",es:"Hundir la flota",it:"Battaglia navale"},
+r:{en:["Your fleet is placed at random; find the enemy fleet first.","Tap a square to fire. Hit or miss is answered immediately.","Sink all five enemy ships before yours are sunk.","Wins are counted in your records."],
+uk:["Твій флот розміщується випадково; знайди ворожий першим.","Натисни клітинку, щоб вистрілити. Влучення або промах — одразу.","Потопи всі п'ять кораблів ворога, раніше ніж потоплять твої.","Перемоги рахуються у рекордах."],
+de:["Deine Flotte steht zufällig; finde zuerst die gegnerische.","Tippe ein Feld, um zu feuern — Treffer oder Wasser sofort.","Versenke alle fuenf Schiffe, bevor deine getroffen werden.","Siege zaehlen in die Rekorde."],
+pl:["Twoja flota jest losowa; znajdz wrogowa pierwsza.","Kliknij pole, aby strzelic — trafienie lub pudlo od razu.","Zatop piec wrogich statkow, zanim padna Twoje.","Zwyciestwa trafia do rekordow."],
+es:["Tu flota se coloca al azar; encuentra la enemiga primero.","Toca un cuadrado para disparar. Agua o impacto al instante.","Hunde los cinco barcos enemigos antes que los tuyos.","Las victorias cuentan en los records."],
+it:["La tua flotta e casuale; trova prima quella nemica.","Tocca una casella per sparare — colpo o acqua subito.","Affonda le cinque navi nemiche prima delle tue.","Le vittorie contano nei record."]}},
+{id:"reversi",n:{en:"Reversi",uk:"Реверсі",de:"Reversi",pl:"Reversi",es:"Reversi",it:"Reversi"},
+r:{en:["Place a disc so it traps enemy discs between yours.","All trapped enemy discs flip to your colour.","You win by holding more discs when the board is full.","Corner squares are the strongest — take them early."],
+uk:["Став фішку так, щоб замкнути ворожі фішки між своїми.","Усі замкнуті фішки перевертаються у твій колір.","Перемагає той, у кого більше фішок, коли дошка заповнена.","Кутові поля найсильніші — бери їх рано."],
+de:["Setze einen Stein, der gegnerische Steine zwischen deine klemmt.","Alle geklemmten Steine drehen sich zu deiner Farbe.","Wer bei vollem Brett mehr Steine hat, gewinnt.","Ecken sind am staerksten — frueh besetzen."],
+pl:["Kladz pion, zamykajac wrogie piony miedzy swoimi.","Otoczone piony zmieniaja kolor na Twoj.","Wygrywa ten, kto ma wiecej pionow przy pelnej planszy.","Rozy sa najmocniejsze — zajmuj wczesnie."],
+es:["Coloca una ficha que encierre fichas rivales entre las tuyas.","Las fichas encerradas se voltean a tu color.","Gana quien tiene mas fichas cuando el tablero se llena.","Las esquinas son lo mejor — tomalas pronto."],
+it:["Posiziona un disco che intrappola dischi nemici tra i tuoi.","I dischi intrappolati si girano al tuo colore.","Vince chi ha piu dischi a scacchiera piena.","Gli angoli sono i piu forti — prendili presto."]}},
+{id:"chess12",n:{en:"Chess Puzzles",uk:"Шахові задачі",de:"Schachraetsel",pl:"Zadania szachowe",es:"Problemas de ajedrez",it:"Problemi di scacchi"},
+r:{en:["Every puzzle: White to move and force mate in two.","Tap a white piece, then the square you want it to move to.","Only the key first move counts as solved — wrong tries are free.","Solved puzzles raise your record and unlock the a34 badge."],
+uk:["У кожній задачі: білі починають — мат у два ходи.","Натисни білу фігуру, потім поле, куди нею піти.","Рахується лише виграшний перший хід — помилки безкоштовні.","Розв'язані задачі ідуть у рекорд і відмикають значок a34."],
+de:["Jedes Raetsel: Weiss am Zug und setzt in zwei Zuegen matt.","Tippe eine weisse Figur, dann das Zielfeld.","Nur der Schluesselzug zaehlt — Irrtuemer sind kostenlos.","Geloeste Raetsel zahlen als Rekord und schalten den Orden a34 frei."],
+pl:["Kazde zadanie: biale graja i daja mata w dwoch ruchach.","Kliknij biala figure, potem pole docelowe.","Liczy sie tylko pierwszy wlasciwy ruch — bledy sa darmowe.","Rozwiazane zadania trafia do rekordu i odblokowuja odznake a34."],
+es:["Cada problema: juegan blancas y dan mate en dos.","Toca una pieza blanca y luego la casilla destino.","Solo vale la jugada clave — los intentos fallidos no cuestan.","Los problemas resueltos suben tu record y desbloquean la medalla a34."],
+it:["Ogni problema: il bianco muove e da matto in due.","Tocca un pezzo bianco, poi la casella di destinazione.","Conta solo la mossa chiave — gli errori sono gratuiti.","I problemi risolti salgono nel record e sbloccano il distintivo a34."]}},
+{id:"connect4",n:{en:"Connect 4",uk:"Чотири поспіль",de:"Vier gewinnt",pl:"Czwórki",es:"Conecta 4",it:"Forza 4"},
+r:{en:["Take turns dropping discs into the columns.","The disc falls to the lowest free cell of that column.","Line up four of your colour — across, down or diagonally — to win.","Block the computer's threes before they become fours."],
+uk:["По черзі кидай фішки в стовпці.","Фішка падає на найнижчу вільну клітинку стовпця.","Вишир чотири свої фішки — ряд, стовпець чи діагональ — і виграй.","Блокуй трійки комп'ютера, перш ніж стануть четвірками."],
+de:["Werft abwechselnd Scheiben in die Spalten.","Die Scheibe faellt ins unterste freie Feld.","Vier deiner Farbe in Reihe, Spalte oder Diaeonal gewinnen.","Blocke die Dreier des Computers, bevor sie Vierer werden."],
+pl:["Na zmiane wrzucaj zeton do kolumn.","Zeton spada na najnizsze wolne pole.","Ułoz cztery swoje — wiersz, kolumna lub przekatna — i wygrywaj.","Blokuj trojki komputera, zanim zostana czworkami."],
+es:["Por turnos deja caer fichas en las columnas.","La ficha cae a la casilla libre mas baja.","Alinea cuatro tuyas — fila, columna o diagonal — para ganar.","Bloquea las tres del ordenador antes de que sean cuatro."],
+it:["A turno fai cadere dischi nelle colonne.","Il disco cade nella casella libera piu bassa.","Allinea quattro tuoi — riga, colonna o diagonale — e vinci.","Blocca i tre del computer prima che diventino quattro."]}}
+];
+var lang="en";try{lang=localStorage.getItem('language')||'en'}catch(e){}
+if(!UI.t[lang])lang="en";
+function render(){
+var h="",i,j;
+for(i=0;i<G.length;i++){h+='<div class="g"><h2>'+G[i].n[lang]+'</h2>';
+for(j=0;j<G[i].r[lang].length;j++)h+='<p>'+G[i].r[lang][j]+'</p>';
+h+='</div>';}
+document.getElementById('list').innerHTML=h;
+document.getElementById('t').textContent=UI.t[lang];
+document.getElementById('bb').textContent=UI.bb[lang];
+}
+function changeLanguage(v){lang=v;try{localStorage.setItem('language',v)}catch(e){}render();}
+(function(){var s=document.getElementById('lang-select');s.value=lang;})();
+render();
+</script>
+</body>
+</html>
