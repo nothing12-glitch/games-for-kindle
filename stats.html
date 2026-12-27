@@ -13,9 +13,10 @@ h1{font-size:28px;border-bottom:2px solid #000;padding-bottom:10px}
 .ach b{display:block;font-size:18px}
 .ach span{font-size:15px;color:#555}
 a.btn{display:inline-block;margin-top:25px;padding:12px 25px;background:#ddd;border:2px solid #000;text-decoration:none;color:#000;font-weight:bold;border-radius:6px}
+html.big body{font-size:27px;line-height:1.75}html.big button,html.big a.btn,html.big a.choice{font-size:20px}
 </style>
 </head>
-<body>
+<body><script>(function(){var v=null;try{v=localStorage.getItem('big_text')}catch(e){}if(v==='1')document.documentElement.className+=' big';window.toggleBig=function(){var on=null;try{on=localStorage.getItem('big_text')}catch(e){}var is=on==='1';try{localStorage.setItem('big_text',is?'0':'1')}catch(e){}var c=document.documentElement.className;document.documentElement.className=is?c.replace(' big',''):c+' big';};})();</script><noscript><div style="border:3px solid #000;padding:12px;margin:10px 0;background:#eee"><b>JavaScript is switched off.</b><br>English: interactive parts of this page need JavaScript, but every quest, riddle and story page works without it. Українською: інтерактив потребує JavaScript, проте всі квести, загадки та історії працюють і без нього.</div></noscript>
 <h1 id="t"></h1>
 <div id="list"></div>
 <a href="index.html" class="btn" id="bb"></a>

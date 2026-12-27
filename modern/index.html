@@ -18,9 +18,10 @@ h1{font-size:28px;text-align:center;margin-bottom:10px}
 .back-btn{display:block;text-align:center;padding:15px;background:#ddd;border:2px solid #000;border-radius:8px;text-decoration:none;color:#000;font-weight:bold;font-size:18px;margin:40px auto;max-width:500px}
 .language-selector{position:absolute;top:10px;right:10px;z-index:1000}
 .language-selector select{padding:8px;font-size:14px;border:2px solid #000;border-radius:4px;background:#fff;cursor:pointer;font-family:Georgia,serif}
-html.ink{-webkit-filter:invert(1);filter:invert(1)}</style>
+html.ink{-webkit-filter:invert(1);filter:invert(1)}html.big body{font-size:27px;line-height:1.75}html.big button,html.big a.btn,html.big a.choice{font-size:20px}
+</style>
 </head>
-<body><script>(function(){function g(){try{return localStorage.getItem('ink_mode')}catch(e){return null}}window.toggleInk=function(){var on=g()==='1';try{localStorage.setItem('ink_mode',on?'0':'1')}catch(e){}var c=document.documentElement.className;document.documentElement.className=on?c.replace(' ink',''):c+' ink';};if(g()==='1')document.documentElement.className+=' ink';})();</script>
+<body><script>(function(){var v=null;try{v=localStorage.getItem('big_text')}catch(e){}if(v==='1')document.documentElement.className+=' big';window.toggleBig=function(){var on=null;try{on=localStorage.getItem('big_text')}catch(e){}var is=on==='1';try{localStorage.setItem('big_text',is?'0':'1')}catch(e){}var c=document.documentElement.className;document.documentElement.className=is?c.replace(' big',''):c+' big';};})();</script><noscript><div style="border:3px solid #000;padding:12px;margin:10px 0;background:#eee"><b>JavaScript is switched off.</b><br>English: interactive parts of this page need JavaScript, but every quest, riddle and story page works without it. Українською: інтерактив потребує JavaScript, проте всі квести, загадки та історії працюють і без нього.</div></noscript><script>(function(){function g(){try{return localStorage.getItem('ink_mode')}catch(e){return null}}window.toggleInk=function(){var on=g()==='1';try{localStorage.setItem('ink_mode',on?'0':'1')}catch(e){}var c=document.documentElement.className;document.documentElement.className=on?c.replace(' ink',''):c+' ink';};if(g()==='1')document.documentElement.className+=' ink';})();</script>
 <div class="language-selector">
 <select onchange="changeLanguage(this.value)">
 <option value="en" id="lang-en" selected>English</option>
@@ -29,7 +30,7 @@ html.ink{-webkit-filter:invert(1);filter:invert(1)}</style>
 <option value="pl" id="lang-pl">Polski</option>
 <option value="es" id="lang-es">Español</option>
 <option value="it" id="lang-it">Italiano</option>
-</select><button onclick="toggleInk()" aria-label="Ink mode" title="Ink / Paper" style="font-size:16px;padding:6px 10px;border:2px solid #000;background:#fff;color:#000;border-radius:6px;cursor:pointer;font-weight:bold">&#9680;</button>
+</select><button onclick="toggleInk()" aria-label="Ink mode" title="Ink / Paper" style="font-size:16px;padding:6px 10px;border:2px solid #000;background:#fff;color:#000;border-radius:6px;cursor:pointer;font-weight:bold">&#9680;</button><button onclick="toggleBig()" aria-label="Big text" title="Big text" style="font-size:16px;padding:6px 10px;border:2px solid #000;background:#fff;color:#000;border-radius:6px;cursor:pointer;font-weight:bold">A+</button>
 </div>
 
 <h1 id="title">Modern Games</h1>
