@@ -145,7 +145,11 @@ footer .heart{font-style:normal}
   footer .center,footer .right{text-align:left}
   .masthead .wrap{flex-direction:column;align-items:flex-start}
 }
-html.ink{-webkit-filter:invert(1);filter:invert(1)}</style>
+html.ink{-webkit-filter:invert(1);filter:invert(1)}.snowlayer{position:fixed;top:0;left:0;right:0;height:100%;pointer-events:none;z-index:5;overflow:hidden}
+.flake{position:absolute;top:-16px;color:#888;font-size:13px;-webkit-animation:fall linear infinite;animation:fall linear infinite}
+@-webkit-keyframes fall{to{-webkit-transform:translateY(900px) translateX(24px);opacity:.2}}
+@keyframes fall{to{transform:translateY(900px) translateX(24px);opacity:.2}}
+</style>
 </head>
 <body><noscript><div style="border:3px solid #000;padding:12px;margin:10px 0;background:#eee"><b>JavaScript is switched off.</b><br>English: interactive parts of this page need JavaScript, but every quest, riddle and story page works without it. Українською: інтерактив потребує JavaScript, проте всі квести, загадки та історії працюють і без нього.</div></noscript><script>(function(){function g(){try{return localStorage.getItem('ink_mode')}catch(e){return null}}window.toggleInk=function(){var on=g()==='1';try{localStorage.setItem('ink_mode',on?'0':'1')}catch(e){}var c=document.documentElement.className;document.documentElement.className=on?c.replace(' ink',''):c+' ink';};if(g()==='1')document.documentElement.className+=' ink';})();</script>
 
@@ -450,6 +454,7 @@ var allGames=[
 {url:"modern/nonogram.html",name:{en:"Nonogram",uk:"Нонотограма",de:"Nonogramm",pl:"Nonogram",es:"Nonograma",it:"Nonogramma"}},
 {url:"modern/chess12.html",name:{en:"Chess Puzzles",uk:"Шахові задачі",de:"Schachraetsel",pl:"Zadania szachowe",es:"Problemas de ajedrez",it:"Problemi di scacchi"}},
 {url:"modern/wordsearch.html",name:{en:"Word Search",uk:"Пошук слів",de:"Wortsuche",pl:"Szukanie slow",es:"Busca palabras",it:"Ricerca parole"}},
+{url:"classic/newyear/index.html",name:{en:"Night of the 31st",uk:"Ніч 31-го",de:"Nacht des 31.",pl:"Noc 31 grudnia",es:"Noche del 31",it:"Notte del 31"}},
 {url:"classic/lodge/index.html",name:{en:"The Mountain Lodge",uk:"Хата на перевалі",de:"Die Berghütte",pl:"Chata na przełęczy",es:"El refugio de montaña",it:"Il rifugio di montagna"}}
 ];
 var challenges=[
@@ -620,5 +625,6 @@ function init(){
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init)}else{init()}
 </script>
+<script>(function(){var d=new Date();var m=d.getMonth(),day=d.getDate();var season=(m===11&&day>=20)||(m===0&&day<=15);var off=null;try{off=localStorage.getItem("snow_off")}catch(e){}if(!season||off==="1")return;var lay=document.createElement("div");lay.className="snowlayer";document.body.appendChild(lay);var i;for(i=0;i<14;i++){var f=document.createElement("span");f.className="flake";f.textContent="*";f.style.left=rnd(100)+"%";f.style.webkitAnimationDuration=(6+rnd(9))+"s";f.style.animationDuration=(6+rnd(9))+"s";f.style.webkitAnimationDelay="-"+rnd(8)+"s";f.style.animationDelay="-"+rnd(8)+"s";lay.appendChild(f);}function rnd(n){return Math.floor(Math.random()*n)}})();</script>
 </body>
 </html>
