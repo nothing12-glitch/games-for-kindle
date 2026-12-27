@@ -84,7 +84,7 @@ h1{font-size:28px;text-align:center;margin-bottom:10px}
 
 <script>
 function track(g){try{localStorage.setItem('play_'+g,''+((+(localStorage.getItem('play_'+g)||0))+1))}catch(e){}}
-const T={
+var T={
 en:{title:"Modern Games",subtitle:"Optimized for touchscreen Kindle",puzzles:"Puzzles & Logic",arcade:"Arcade Games",word:"Word Games",board:"Board Games",progress:"Progress",back:"Back to Home",records:["Records Table","High scores & player stats"],whack:["Whack-a-Mole","Hit moles, build combos"],
 sudoku:["Sudoku","Classic logic puzzle"],minesweeper:["Minesweeper","Find all mines"],puzzle15:["Puzzle 15","Arrange numbers"],game2048:["2048","Combine numbers"],tetris:["Tetris","Block-stacking game"],lightsout:["Lights Out","Turn off all lights"],mastermind:["Mastermind","Crack the secret code"],solitaire:["Solitaire Golf","Clear the columns"],
 snake:["Snake","Classic arcade"],reaction:["Reaction Test","Test your speed"],tictactoe:["Tic-Tac-Toe","Play vs computer"],memory:["Memory","Find matching pairs"],simon:["Simon","Repeat the sequence"],pong:["Pong","Arcade classic vs AI"],bowling:["Bowling","Stop the marker in center"],melody:["Melody Memory","Repeat the melody"],
@@ -115,7 +115,7 @@ sudoku:["Sudoku","Classico rompicapo di logica"],minesweeper:["Campo minato","Tr
 snake:["Snake","Arcade classico"],reaction:["Test dei riflessi","Misura la tua velocità"],tictactoe:["Tris","Gioca contro il computer"],memory:["Memory","Trova le coppie"],simon:["Simon","Ripeti la sequenza"],pong:["Pong","Classico arcade contro l'IA"],bowling:["Bowling","Ferma il marcatore al centro"],melody:["Memoria melodica","Ripeti la melodia"],
 hangman:["Impiccato","Indovina la parola"],wordle:["Indovina la parola","Parola di 5 lettere"],quiz:["Quiz","10 domande"],chess:["Scacchi","Classica scacchiera 8x8"],connect4:["Forza 4","Allinea 4 dischi"],reversi:["Reversi","Gira i dischi"],battleship:["Battaglia navale","Affonda tutte le navi"],checkers:["Dama","Salta e incorona dame"],yahtzee:["Dadi (Yahtzee)","Lancia e totalizza"],hanoi:["Torri di Hanoi","Sposta tutti i dischi"],rps:["Sasso Carta Forbici","Batti il computer"],
 stats:["Statistiche e traguardi","I tuoi record e badge"]}};
-function changeLanguage(lang){if(!T[lang])lang='en';const t=T[lang];
+function changeLanguage(lang){if(!T[lang])lang='en';var t=T[lang];
 document.getElementById('title').textContent=t.title;
 document.getElementById('subtitle').textContent=t.subtitle;
 document.getElementById('puzzles').textContent=t.puzzles;
@@ -125,7 +125,7 @@ document.getElementById('board').textContent=t.board;
 document.getElementById('progress').textContent=t.progress;
 document.getElementById('back-btn').textContent=t.back;
 Object.keys(t).forEach(function(k){if(Array.isArray(t[k])){
-const a=document.getElementById(k+'-t'),b=document.getElementById(k+'-d');
+var a=document.getElementById(k+'-t'),b=document.getElementById(k+'-d');
 if(a)a.textContent=t[k][0];if(b)b.textContent=t[k][1];}});
 document.getElementById('lang-en').selected=(lang==='en');
 document.getElementById('lang-uk').selected=(lang==='uk');

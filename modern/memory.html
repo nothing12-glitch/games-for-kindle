@@ -28,7 +28,7 @@
     <a href="index.html" id="back-btn">До меню</a>
 
     <script>
-        const L={
+        var L={
             en:{t:"Memory",d:"Find all matching pairs",moves:"Moves",pairs:"Pairs found",win:"You won in {n} moves!",best:"Best",bn:"New Game",bb:"Menu"},
             uk:{t:"Меморі",d:"Знайдіть всі пари однакових карток",moves:"Ходів",pairs:"Знайдено пар",win:"Ви виграли за {n} ходів!",best:"Рекорд",bn:"Нова гра",bb:"До меню"},
             de:{t:"Memory",d:"Finde alle Paare",moves:"Züge",pairs:"Gefundene Paare",win:"Gewonnen in {n} Zügen!",best:"Rekord",bn:"Neues Spiel",bb:"Menü"},
@@ -36,7 +36,7 @@
             es:{t:"Memoria",d:"Encuentra todas las parejas",moves:"Movimientos",pairs:"Parejas encontradas",win:"¡Ganaste en {n} movimientos!",best:"Récord",bn:"Nueva partida",bb:"Menú"},
             it:{t:"Memoria",d:"Trova tutte le coppie",moves:"Mosse",pairs:"Coppie trovate",win:"Hai vinto in {n} mosse!",best:"Record",bn:"Nuova partita",bb:"Menu"}
         };
-        let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+        var lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
         document.documentElement.lang=lang;
         document.getElementById('t').textContent=L[lang].t;
         document.title=L[lang].t;
@@ -45,22 +45,28 @@
         document.getElementById('back-btn').textContent=L[lang].bb;
 
         function saveBestLow(key, val) {
-            const prev = +(localStorage.getItem(key) || 0);
-            if (!prev || val < prev) localStorage.setItem(key, '' + val);
+            var prev = +(localStorage.getItem(key) || 0);
+            if (!prev || val < prev) try{localStorage.setItem(key, '' + val);}catch(e){}
         }
 
-        const symbols = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
-        let cards, flipped, matched, moves, canFlip, revealTimer = null;
+        var symbols = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+        var cards, flipped, matched, moves, canFlip, revealTimer = null;
+
+        function falses(n) {
+            var a = [], i;
+            for (i = 0; i < n; i++) a.push(false);
+            return a;
+        }
 
         function initGame() {
             if (revealTimer !== null) {
                 clearTimeout(revealTimer);
                 revealTimer = null;
             }
-            const pairs = [...symbols, ...symbols];
-            cards = pairs.sort(() => Math.random() - 0.5);
+            var pairs = symbols.concat(symbols);
+            cards = pairs.sort(function() { return Math.random() - 0.5; });
             flipped = [];
-            matched = Array(16).fill(false);
+            matched = falses(16);
             moves = 0;
             canFlip = true;
             updateInfo();
@@ -68,28 +74,28 @@
         }
 
         function updateInfo() {
-            const found = matched.filter(m => m).length / 2;
+            var found = matched.filter(function(m){ return m; }).length / 2;
             document.getElementById('info').textContent = L[lang].moves + ': ' + moves + ' | ' + L[lang].pairs + ': ' + found + '/8';
         }
 
         function renderBoard() {
-            const boardEl = document.getElementById('board');
+            var boardEl = document.getElementById('board');
             boardEl.innerHTML = '';
-            for (let i = 0; i < 16; i++) {
-                const card = document.createElement('div');
+            for (var i = 0; i < 16; i++) {
+                var card = document.createElement('div');
                 card.className = 'card';
-                if (flipped.includes(i) || matched[i]) {
+                if (flipped.indexOf(i) !== -1 || matched[i]) {
                     card.textContent = cards[i];
                     card.classList.add('flipped');
                     if (matched[i]) card.classList.add('matched');
                 }
-                card.onclick = () => flipCard(i);
+                card.onclick = (function(ii){ return function(){ flipCard(ii); }; })(i);
                 boardEl.appendChild(card);
             }
         }
 
         function flipCard(index) {
-            if (!canFlip || flipped.includes(index) || matched[index]) return;
+            if (!canFlip || flipped.indexOf(index) !== -1 || matched[index]) return;
             
             flipped.push(index);
             renderBoard();
@@ -97,7 +103,7 @@
             if (flipped.length === 2) {
                 moves++;
                 canFlip = false;
-                const [i, j] = flipped;
+                var i = flipped[0], j = flipped[1];
                 
                 if (cards[i] === cards[j]) {
                     matched[i] = true;
@@ -107,12 +113,12 @@
                     updateInfo();
                     renderBoard();
                     
-                    if (matched.every(m => m)) {
+                    if (matched.every(function(m){ return m; })) {
                         saveBestLow('best_memory', moves);
                         document.getElementById('info').textContent = L[lang].win.replace('{n}', moves) + ' ' + L[lang].best + ': ' + localStorage.getItem('best_memory');
                     }
                 } else {
-                    revealTimer = setTimeout(() => {
+                    revealTimer = setTimeout(function() {
                         revealTimer = null;
                         flipped = [];
                         canFlip = true;

@@ -27,7 +27,7 @@
     <a href="index.html" id="back-btn">До меню</a>
 
     <script>
-        const L={
+        var L={
             en:{t:"Tic-Tac-Toe",d:"You play X. The computer plays O.",your:"Your turn",ai:"Computer is thinking...",win:"You won!",lose:"Computer won!",draw:"Draw!",bn:"New Game",bb:"Menu"},
             uk:{t:"Хрестики-нулики",d:"Ви граєте за X. Комп'ютер грає за O.",your:"Ваш хід",ai:"Хід комп'ютера...",win:"Ви виграли!",lose:"Комп'ютер виграв!",draw:"Нічия!",bn:"Нова гра",bb:"До меню"},
             de:{t:"Tic-Tac-Toe",d:"Du spielst X. Der Computer spielt O.",your:"Du bist dran",ai:"Computer denkt...",win:"Du hast gewonnen!",lose:"Computer hat gewonnen!",draw:"Unentschieden!",bn:"Neues Spiel",bb:"Menü"},
@@ -35,7 +35,7 @@
             es:{t:"Tres en línea",d:"Tú juegas con X. El ordenador juega con O.",your:"Tu turno",ai:"El ordenador está pensando...",win:"¡Ganaste!",lose:"¡Ganó el ordenador!",draw:"¡Empate!",bn:"Nueva partida",bb:"Menú"},
             it:{t:"Tris",d:"Tu giochi con X. Il computer gioca con O.",your:"Tuo turno",ai:"Il computer sta pensando...",win:"Hai vinto!",lose:"Ha vinto il computer!",draw:"Pareggio!",bn:"Nuova partita",bb:"Menu"}
         };
-        let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+        var lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
         document.documentElement.lang=lang;
         document.getElementById('t').textContent=L[lang].t;
         document.title=L[lang].t;
@@ -44,15 +44,21 @@
         document.getElementById('back-btn').textContent=L[lang].bb;
 
         function bump(key) {
-            localStorage.setItem(key, '' + (+(localStorage.getItem(key) || 0) + 1));
+            try{localStorage.setItem(key, '' + (+(localStorage.getItem(key) || 0) + 1));}catch(e){}
         }
 
-        let board, currentPlayer, gameOver, gameId = 0, aiTimer = null;
+        var board, currentPlayer, gameOver, gameId = 0, aiTimer = null;
+
+        function emptyBoard() {
+            var b = [], i;
+            for (i = 0; i < 9; i++) b.push('');
+            return b;
+        }
 
         function initGame() {
             gameId++;
             if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
-            board = Array(9).fill('');
+            board = emptyBoard();
             currentPlayer = 'X';
             gameOver = false;
             document.getElementById('status').textContent = L[lang].your;
@@ -60,13 +66,13 @@
         }
 
         function renderBoard() {
-            const boardEl = document.getElementById('board');
+            var boardEl = document.getElementById('board');
             boardEl.innerHTML = '';
-            for (let i = 0; i < 9; i++) {
-                const cell = document.createElement('div');
+            for (var i = 0; i < 9; i++) {
+                var cell = document.createElement('div');
                 cell.className = 'cell';
                 cell.textContent = board[i];
-                cell.onclick = () => makeMove(i);
+                cell.onclick = (function(ii){ return function(){ makeMove(ii); }; })(i);
                 boardEl.appendChild(cell);
             }
         }
@@ -84,7 +90,7 @@
                 return;
             }
             
-            if (board.every(cell => cell)) {
+            if (board.every(function(cell){ return cell; })) {
                 bump('stats_ttt_draws');
                 document.getElementById('status').textContent = L[lang].draw;
                 gameOver = true;
@@ -93,46 +99,62 @@
             
             currentPlayer = 'O';
             document.getElementById('status').textContent = L[lang].ai;
-            const myGame = gameId;
+            var myGame = gameId;
             aiTimer = setTimeout(function () { if (myGame === gameId) computerMove(); }, 500);
         }
 
-        const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+        var LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 
         function winnerOf(b) {
-            for (let i = 0; i < LINES.length; i++) {
-                const [a, c, d] = LINES[i];
+            for (var i = 0; i < LINES.length; i++) {
+                var a = LINES[i][0], c = LINES[i][1], d = LINES[i][2];
                 if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
             }
-            return b.every(cell => cell) ? 'draw' : '';
+            return b.every(function(cell){ return cell; }) ? 'draw' : '';
         }
 
         // Minimax with depth preference: the AI never loses and wins as fast as it can.
-        function scorePosition(b, depth) {
-            const w = winnerOf(b);
+        // Players alternate by depth so the model actually blocks the human.
+        function scorePosition(b, depth, player) {
+            var w = winnerOf(b);
             if (w === 'O') return 10 - depth;
             if (w === 'X') return depth - 10;
             if (w === 'draw') return 0;
-            let best = -Infinity;
-            for (let i = 0; i < 9; i++) {
-                if (!b[i]) {
-                    b[i] = 'O';
-                    best = Math.max(best, scorePosition(b, depth + 1));
-                    b[i] = '';
+            var i, v;
+            if (player === 'O') {
+                var best = -Infinity;
+                for (i = 0; i < 9; i++) {
+                    if (!b[i]) {
+                        b[i] = 'O';
+                        v = scorePosition(b, depth + 1, 'X');
+                        b[i] = '';
+                        if (v > best) best = v;
+                    }
                 }
+                return best;
+            } else {
+                var worst = Infinity;
+                for (i = 0; i < 9; i++) {
+                    if (!b[i]) {
+                        b[i] = 'X';
+                        v = scorePosition(b, depth + 1, 'O');
+                        b[i] = '';
+                        if (v < worst) worst = v;
+                    }
+                }
+                return worst;
             }
-            return best;
         }
 
         function bestMove() {
-            const free = [];
-            for (let i = 0; i < 9; i++) if (!board[i]) free.push(i);
+            var free = [];
+            for (var i = 0; i < 9; i++) if (!board[i]) free.push(i);
             // Occasionally slip up so the player can still win.
             if (Math.random() < 0.25) return free[Math.floor(Math.random() * free.length)];
-            let best = -Infinity, pick = free[0];
-            for (let i = 0; i < free.length; i++) {
+            var best = -Infinity, pick = free[0];
+            for (var i = 0; i < free.length; i++) {
                 board[free[i]] = 'O';
-                const s = scorePosition(board, 1);
+                var s = scorePosition(board, 1, 'X');
                 board[free[i]] = '';
                 if (s > best) { best = s; pick = free[i]; }
             }
@@ -153,7 +175,7 @@
                 return;
             }
             
-            if (board.every(cell => cell)) {
+            if (board.every(function(cell){ return cell; })) {
                 bump('stats_ttt_draws');
                 document.getElementById('status').textContent = L[lang].draw;
                 gameOver = true;

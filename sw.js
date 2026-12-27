@@ -1,7 +1,7 @@
-const CACHE = 'kindle-games-v4.5';
+var CACHE = 'kindle-games-v4.7';
 
-const CORE = [
-  './', 'index.html', 'manifest.json', 'icon.svg',
+var CORE = [
+  './', 'index.html', 'manifest.json', 'icon.svg', 'style.css',
   'about.html', 'stats.html', 'records.html', '404.html',
   'modern/index.html', 'classic/index.html',
   'modern/sudoku.html', 'modern/minesweeper.html', 'modern/puzzle15.html',
@@ -45,7 +45,8 @@ self.addEventListener('fetch', function(e) {
   var url = new URL(e.request.url);
   var sameOrigin = url.origin === self.location.origin;
   var isHTML = e.request.mode === 'navigate' ||
-    (sameOrigin && (url.pathname.endsWith('.html') || url.pathname.endsWith('/')));
+    (sameOrigin && (url.pathname.endsWith('.html') || url.pathname.endsWith('/') ||
+      url.pathname.endsWith('.css') || url.pathname.endsWith('.js')));
 
   if (isHTML) {
     // NETWORK-FIRST: свіжий деплой завжди видно онлайн; офлайн — кеш
@@ -53,7 +54,7 @@ self.addEventListener('fetch', function(e) {
       fetch(e.request).then(function(resp) {
         if (resp.ok) {
           var clone = resp.clone();
-          caches.open(CACHE).then(function(c) { c.put(e.request, clone); });
+          e.waitUntil(caches.open(CACHE).then(function(c) { return c.put(e.request, clone); }));
         }
         return resp;
       }).catch(function() {
@@ -72,11 +73,9 @@ self.addEventListener('fetch', function(e) {
       return fetch(e.request).then(function(resp) {
         if (resp.ok && sameOrigin) {
           var clone = resp.clone();
-          caches.open(CACHE).then(function(c) { c.put(e.request, clone); });
+          e.waitUntil(caches.open(CACHE).then(function(c) { return c.put(e.request, clone); }));
         }
         return resp;
-      }).catch(function() {
-        return caches.match('404.html');
       });
     })
   );

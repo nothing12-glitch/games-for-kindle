@@ -27,32 +27,32 @@ button.btn:active{background:#000;color:#fff}
 <div><button class="btn" id="bstop" onclick="stop()"></button></div>
 <div><button class="btn" id="bn" onclick="init()"></button> <a class="btn" href="index.html" id="bb"></a></div>
 <script>
-const L={
+var L={
 en:{t:"Bowling",d:"Press STOP when the marker is in the center! 10 frames.",stop:"STOP!",frame:"Frame",total:"Total",best:"Best",over:"Game over!",bn:"New Game",bb:"Menu"},
 uk:{t:"Боулінг",d:"Натисни STOP, коли маркер у центрі! 10 фреймів.",stop:"STOP!",frame:"Фрейм",total:"Разом",best:"Рекорд",over:"Гра завершена!",bn:"Нова гра",bb:"Меню"},
 de:{t:"Bowling",d:"Drücke STOP, wenn die Markierung in der Mitte ist! 10 Durchgänge.",stop:"STOP!",frame:"Durchgang",total:"Gesamt",best:"Best",over:"Spiel vorbei!",bn:"Neues Spiel",bb:"Menü"},
 pl:{t:"Kręgle",d:"Naciśnij STOP, gdy znacznik jest na środku! 10 rund.",stop:"STOP!",frame:"Runda",total:"Razem",best:"Rekord",over:"Koniec gry!",bn:"Nowa gra",bb:"Menu"},
 es:{t:"Bolos",d:"¡Pulsa STOP cuando el marcador esté en el centro! 10 turnos.",stop:"¡STOP!",frame:"Turno",total:"Total",best:"Récord",over:"¡Fin de la partida!",bn:"Nueva partida",bb:"Menú"},
 it:{t:"Bowling",d:"Premi STOP quando il marcatore è al centro! 10 frame.",stop:"STOP!",frame:"Frame",total:"Totale",best:"Record",over:"Partita finita!",bn:"Nuova partita",bb:"Menu"}};
-let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
-let frames,fi,standing,pos,dir,loop,over;
-const bar=document.getElementById('bar'),cur=document.getElementById('cur');
+var lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+var frames,fi,standing,pos,dir,loop,over;
+var bar=document.getElementById('bar'),cur=document.getElementById('cur');
 function init(){frames=[[],[],[],[],[],[],[],[],[],[]];fi=0;standing=10;over=false;pos=0;dir=1;
 if(loop)clearInterval(loop);
 loop=setInterval(function(){pos+=dir*4;if(pos>=100){pos=100;dir=-1}if(pos<=0){pos=0;dir=1}
 cur.style.left=Math.round((pos/100)*(bar.clientWidth-6))+'px';},40);
 render();}
 function stop(){if(over)return;
-const q=1-Math.abs(50-pos)/50;
-const pins=Math.min(standing,Math.max(0,Math.round(q*8+Math.random()*4-1)));
-const f=frames[fi];f.push(pins);
+var q=1-Math.abs(50-pos)/50;
+var pins=Math.min(standing,Math.max(0,Math.round(q*8+Math.random()*4-1)));
+var f=frames[fi];f.push(pins);
 if(fi<9){
 if(pins===10||f.length===2){fi++;standing=10;}
 else{standing=10-pins;}
 }else{
 if(f.length===1){standing=(pins===10)?10:10-pins;}
 else if(f.length===2){
-const bonus=(f[0]===10||f[0]+f[1]===10);
+var bonus=(f[0]===10||f[0]+f[1]===10);
 if(!bonus){over=true;}
 else{standing=(f[0]===10&&f[1]!==10)?10-f[1]:10;}
 }
@@ -60,14 +60,14 @@ else if(f.length===3){over=true;}
 }
 if(over)endGame();
 render();}
-function flat(){const a=[];frames.forEach(function(f){f.forEach(function(v){a.push(v)})});return a}
-function frameComplete(i){const f=frames[i];
+function flat(){var a=[];frames.forEach(function(f){f.forEach(function(v){a.push(v)})});return a}
+function frameComplete(i){var f=frames[i];
 if(i<9)return f.length===2||f[0]===10;
 return f.length===3||(f.length===2&&f[0]!==10&&f[0]+f[1]!==10);}
-function scores(){const fl=flat();const out=[];let idx=0,tot=0,chain=true;
-for(let i=0;i<10;i++){const f=frames[i];
+function scores(){var fl=flat();var out=[];var idx=0,tot=0,chain=true;
+for(var i=0;i<10;i++){var f=frames[i];
 if(!f.length||!chain){out.push(null);if(f.length)idx+=f.length;continue;}
-let s=null;
+var s=null;
 if(i<9){
 if(f[0]===10){if(fl[idx+1]!==undefined&&fl[idx+2]!==undefined)s=10+fl[idx+1]+fl[idx+2];idx+=1;}
 else if(f.length===2){if(f[0]+f[1]===10){if(fl[idx+2]!==undefined)s=10+fl[idx+2];}else s=f[0]+f[1];idx+=2;}
@@ -79,17 +79,17 @@ idx+=f.length;
 if(s!==null&&frameComplete(i)){tot+=s;out.push(tot);}else{out.push(null);chain=false;}
 }
 return out;}
-function endGame(){const sc=scores();const tot=sc[9]||0;
-const b=localStorage.getItem('best_bowling');if(!b||tot>+b)localStorage.setItem('best_bowling',''+tot);
-if(tot>=100)localStorage.setItem('bowling_100','1');
+function endGame(){var sc=scores();var tot=sc[9]||0;
+var b=localStorage.getItem('best_bowling');if(!b||tot>+b)try{localStorage.setItem('best_bowling',''+tot);}catch(e){}
+if(tot>=100)try{localStorage.setItem('bowling_100','1');}catch(e){}
 clearInterval(loop);}
 function rollSymbols(f,isTenth){
 if(!isTenth){
-const a=f[0]!==undefined?(f[0]===10?'X':(f[0]===0?'-':f[0])):'';
-const b=f[1]!==undefined?((f[0]!==10&&f[0]+f[1]===10)?'/':(f[1]===0?'-':f[1])):'';
+var a=f[0]!==undefined?(f[0]===10?'X':(f[0]===0?'-':f[0])):'';
+var b=f[1]!==undefined?((f[0]!==10&&f[0]+f[1]===10)?'/':(f[1]===0?'-':f[1])):'';
 return (a+' '+b).trim();}
-let stand=10,prev='',out=[];
-for(let k=0;k<f.length;k++){const v=f[k];let sym;
+var stand=10,prev='',out=[];
+for(var k=0;k<f.length;k++){var v=f[k];var sym;
 if(v===10&&(k===0||prev==='X'||prev==='/'))sym='X';
 else if(v===stand&&stand<10)sym='/';
 else sym=(v===0?'-':v);
@@ -97,12 +97,12 @@ out.push(sym);
 if(sym==='X'||sym==='/')stand=10;else stand-=v;
 prev=sym;}
 return out.join(' ');}
-function render(){const el=document.getElementById('frames');el.innerHTML='';const sc=scores();
-for(let i=0;i<10;i++){const d=document.createElement('div');d.className='fr'+(i===fi&&!over?' cur':'');
+function render(){var el=document.getElementById('frames');el.innerHTML='';var sc=scores();
+for(var i=0;i<10;i++){var d=document.createElement('div');d.className='fr'+(i===fi&&!over?' cur':'');
 d.innerHTML='<div class="rl">'+rollSymbols(frames[i],i===9)+'</div><div class="sc">'+(sc[i]!==null&&sc[i]!==undefined?sc[i]:'')+'</div>';
 el.appendChild(d);}
-const last=sc.filter(function(x){return x!==null}).pop()||0;
-let msg=L[lang].frame+': '+Math.min(fi+1,10)+' | '+L[lang].total+': '+last+' | '+L[lang].best+': '+(localStorage.getItem('best_bowling')||'-');
+var last=sc.filter(function(x){return x!==null}).pop()||0;
+var msg=L[lang].frame+': '+Math.min(fi+1,10)+' | '+L[lang].total+': '+last+' | '+L[lang].best+': '+(localStorage.getItem('best_bowling')||'-');
 if(over)msg=L[lang].over+' '+L[lang].total+': '+(sc[9]||0);
 document.getElementById('info').textContent=msg;
 document.getElementById('bstop').style.display=over?'none':'inline-block';}

@@ -21,16 +21,16 @@ button.btn,a.btn{padding:12px 25px;font-size:18px;border:2px solid #000;backgrou
 <div id="ctl"><button id="bl">◀</button><button id="br">▶</button></div>
 <div><button class="btn" id="bn" onclick="init()"></button> <a class="btn" href="index.html" id="bb"></a></div>
 <script>
-const L={
+var L={
 en:{t:"Pong",d:"First to 5 points wins. Hold ◀ ▶ to move.",you:"You",ai:"CPU",w:"You won!",l:"CPU won!",bn:"New Game",bb:"Menu"},
 uk:{t:"Понг",d:"Перший до 5 очок виграє. Тримай ◀ ▶ для руху.",you:"Ти",ai:"ПК",w:"Ти виграв!",l:"ПК виграв!",bn:"Нова гра",bb:"Меню"},
 de:{t:"Pong",d:"Wer zuerst 5 Punkte hat, gewinnt. ◀ ▶ halten.",you:"Du",ai:"CPU",w:"Du hast gewonnen!",l:"CPU gewann!",bn:"Neues Spiel",bb:"Menü"},
 pl:{t:"Pong",d:"Kto pierwszy zdobędzie 5 punktów, wygrywa. Trzymaj ◀ ▶.",you:"Ty",ai:"CPU",w:"Wygrałeś!",l:"CPU wygrał!",bn:"Nowa gra",bb:"Menu"},
 es:{t:"Pong",d:"Gana el primero que llegue a 5 puntos. Mantén ◀ ▶ para mover.",you:"Tú",ai:"CPU",w:"¡Ganaste!",l:"¡Ganó la CPU!",bn:"Nueva partida",bb:"Menú"},
 it:{t:"Pong",d:"Vince il primo che arriva a 5 punti. Tieni ◀ ▶ per muoverti.",you:"Tu",ai:"CPU",w:"Hai vinto!",l:"Ha vinto la CPU!",bn:"Nuova partita",bb:"Menu"}};
-let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
-const cv=document.getElementById('cv'),cx=cv.getContext('2d');
-let px,ax,bx,by,vx,vy,ps,as,over,loop,mv=0;
+var lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+var cv=document.getElementById('cv'),cx=cv.getContext('2d');
+var px,ax,bx,by,vx,vy,ps,as,over,loop,mv=0;
 function init(){px=115;ax=115;ps=0;as=0;over=false;serve(1);if(loop)clearInterval(loop);loop=setInterval(step,33);draw();info();}
 function serve(dir){bx=150;by=200;vx=(Math.random()<.5?2:-2);vy=3*dir;}
 function info(){document.getElementById('info').textContent=L[lang].you+': '+ps+' | '+L[lang].ai+': '+as+(over?' — '+(ps>as?L[lang].w:L[lang].l):'');}
@@ -45,16 +45,28 @@ if(by<0){ps++;point();}
 if(by>400){as++;point();}
 draw();}
 function point(){if(ps>=5||as>=5){over=true;
-if(ps>as){localStorage.setItem('pong_won','1');localStorage.setItem('stats_pong_wins',''+((+(localStorage.getItem('stats_pong_wins')||0))+1));}
+if(ps>as){try{localStorage.setItem('pong_won','1');}catch(e){}try{localStorage.setItem('stats_pong_wins',''+((+(localStorage.getItem('stats_pong_wins')||0))+1));}catch(e){}}
 info();return;}
 serve(by<0?1:-1);info();}
 function draw(){cx.fillStyle='#fff';cx.fillRect(0,0,300,400);
 cx.fillStyle='#000';cx.fillRect(148,0,4,400);
 cx.fillRect(px,385,70,10);cx.fillRect(ax,5,70,10);
 cx.beginPath();cx.arc(bx,by,6,0,7);cx.fill();}
-function hold(el,dir){el.onpointerdown=function(){mv=dir;};el.onpointerup=function(){mv=0;};el.onpointerleave=function(){mv=0;};}
+function stopMove(){mv=0;}
+function bind(el,fn){
+el.onpointerdown=fn;el.onpointerup=stopMove;el.onpointerleave=stopMove;
+el.onmousedown=fn;el.onmouseup=stopMove;el.onmouseleave=stopMove;
+el.ontouchstart=function(e){if(e&&e.preventDefault)e.preventDefault();fn();};
+el.ontouchmove=function(e){if(e&&e.preventDefault)e.preventDefault();};
+el.ontouchend=function(e){if(e&&e.preventDefault)e.preventDefault();stopMove();};
+}
+function hold(el,dir){bind(el,function(){mv=dir;});}
 hold(document.getElementById('bl'),-1);hold(document.getElementById('br'),1);
-document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')mv=-1;if(e.key==='ArrowRight')mv=1;});
+document.addEventListener('keydown',function(e){
+var k=e.keyCode||e.which;
+if(e.key==='ArrowLeft'||k===37){if(e.preventDefault)e.preventDefault();mv=-1;}
+if(e.key==='ArrowRight'||k===39){if(e.preventDefault)e.preventDefault();mv=1;}
+});
 document.addEventListener('keyup',function(){mv=0;});
 document.getElementById('t').textContent=L[lang].t;
 document.getElementById('d').textContent=L[lang].d;

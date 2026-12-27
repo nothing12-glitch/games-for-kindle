@@ -30,7 +30,7 @@
     <a href="index.html" id="back-btn">До меню</a>
 
     <script>
-        const L={
+        var L={
             en:{t:"Quiz",q:"Question",correct:"Correct",done:"Quiz finished!",result:"Result",best:"Best",bn:"New Game",bb:"Menu",
                 questions:[
                     {q:'What is the capital of Ukraine?',a:['Kyiv','Lviv','Odesa','Kharkiv'],correct:0},
@@ -110,16 +110,16 @@
                     {q:'Quale oceano è il più grande?',a:['Atlantico','Indiano','Pacifico','Artico'],correct:2}
                 ]}
         };
-        let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+        var lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
         document.documentElement.lang=lang;
         document.getElementById('t').textContent=L[lang].t;
         document.title=L[lang].t;
         document.getElementById('new-game').textContent=L[lang].bn;
         document.getElementById('back-btn').textContent=L[lang].bb;
 
-        const questions = L[lang].questions;
+        var questions = L[lang].questions;
         
-        let currentQ, score, answered, gameToken = 0, advanceTimer = null;
+        var currentQ, score, answered, gameToken = 0, advanceTimer = null;
 
         function initGame() {
             gameToken++;
@@ -132,7 +132,7 @@
 
         function showQuestion() {
             if (currentQ >= questions.length) {
-                if (score > +(localStorage.getItem('best_quiz') || 0)) localStorage.setItem('best_quiz', '' + score);
+                if (score > +(localStorage.getItem('best_quiz') || 0)) try{localStorage.setItem('best_quiz', '' + score);}catch(e){}
                 document.getElementById('question').textContent = L[lang].done;
                 document.getElementById('answers').innerHTML = '';
                 document.getElementById('score').textContent = L[lang].result + ': ' + score + '/' + questions.length + ' | ' + L[lang].best + ': ' + (localStorage.getItem('best_quiz') || 0) + '/' + questions.length;
@@ -140,18 +140,18 @@
             }
             
             answered = false;
-            const q = questions[currentQ];
+            var q = questions[currentQ];
             document.getElementById('question').textContent = q.q;
             document.getElementById('score').textContent = L[lang].q + ': ' + (currentQ + 1) + '/' + questions.length + ' | ' + L[lang].correct + ': ' + score;
             
-            const answersEl = document.getElementById('answers');
+            var answersEl = document.getElementById('answers');
             answersEl.innerHTML = '';
             
-            q.a.forEach((answer, i) => {
-                const btn = document.createElement('button');
+            q.a.forEach(function(answer, i) {
+                var btn = document.createElement('button');
                 btn.className = 'answer-btn';
                 btn.textContent = answer;
-                btn.onclick = () => selectAnswer(i, btn);
+                btn.onclick = function() { selectAnswer(i, btn); };
                 answersEl.appendChild(btn);
             });
         }
@@ -160,8 +160,8 @@
             if (answered) return;
             answered = true;
             
-            const q = questions[currentQ];
-            const buttons = document.querySelectorAll('.answer-btn');
+            var q = questions[currentQ];
+            var buttons = document.querySelectorAll('.answer-btn');
             
             if (index === q.correct) {
                 btn.classList.add('correct');
@@ -171,8 +171,8 @@
                 buttons[q.correct].classList.add('correct');
             }
             
-            const token = gameToken;
-            advanceTimer = setTimeout(() => {
+            var token = gameToken;
+            advanceTimer = setTimeout(function() {
                 advanceTimer = null;
                 if (token !== gameToken) return;
                 currentQ++;

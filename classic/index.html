@@ -62,7 +62,7 @@ document.getElementById('quest2').href='spacestation.html';
 document.getElementById('quest3').href='castle.html';
 document.getElementById('quest4').href='detective.html';
 }catch(e){}
-const T={
+var T={
 en:{title:"Classic Games",subtitle:"Optimized for Kindle with buttons",questsTitle:"Text Quests",otherTitle:"Other Games",back:"Back to Home",
 quest1:"Lighthouse Mystery",quest2:"Space Station",quest3:"Castle of Shadows",quest4:"Detective Case #47",quest5:"Shipwreck Survival",quest6:"Train No. 7 \"Comet\"",quest7:"The Forgotten Mine",quest8:"The Radio Station",quest9:"The Mountain Lodge",
 game1:"World Capitals - quiz",game2:"Maze - adventure",game3:"Book of Riddles (30)",game4:"Records Table"},
@@ -81,8 +81,8 @@ game1:"Capitales del mundo - quiz",game2:"Laberinto - aventura",game3:"Libro de 
 it:{title:"Giochi classici",subtitle:"Ottimizzati per il Kindle con pulsanti",questsTitle:"Avventure testuali",otherTitle:"Altri giochi",back:"Torna alla home",
 quest1:"Il mistero del faro",quest2:"Stazione spaziale",quest3:"Il castello delle ombre",quest4:"Caso del detective #47",quest5:"Sopravvissuto al naufragio",quest6:"Treno n. 7 \"Comet\"",quest7:"La miniera dimenticata",quest8:"La stazione radio",quest9:"Il rifugio di montagna",
 game1:"Capitali del mondo - quiz",game2:"Labirinto - avventura",game3:"Libro degli indovinelli (30)",game4:"Tabella dei record"}};
-function changeLanguage(lang){if(!T[lang])lang='en';const t=T[lang];
-Object.keys(t).forEach(function(k){const el=document.getElementById(k);if(el)el.textContent=t[k];});
+function changeLanguage(lang){if(!T[lang])lang='en';var t=T[lang];
+Object.keys(t).forEach(function(k){var el=document.getElementById(k);if(el)el.textContent=t[k];});
 document.getElementById('lang-en').selected=(lang==='en');
 document.getElementById('lang-uk').selected=(lang==='uk');
 document.getElementById('lang-de').selected=(lang==='de');

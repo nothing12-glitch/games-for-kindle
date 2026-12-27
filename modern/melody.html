@@ -20,39 +20,43 @@ button.btn,a.btn{padding:12px 25px;font-size:18px;border:2px solid #000;backgrou
 <div id="pads"></div>
 <div><button class="btn" onclick="start()" id="bs"></button> <a class="btn" href="index.html" id="bb"></a></div>
 <script>
-const NOTES=[{n:'Do',f:261.63},{n:'Re',f:293.66},{n:'Mi',f:329.63},{n:'Fa',f:349.23}];
-const L={
+var NOTES=[{n:'Do',f:261.63},{n:'Re',f:293.66},{n:'Mi',f:329.63},{n:'Fa',f:349.23}];
+var L={
 en:{t:"Melody Memory",d:"Listen to the melody, then repeat it on the pads.",lv:"Level",b:"Best",go:"Wrong note!",ready:"Listen...",go2:"Your turn!",bs:"Start",bb:"Menu"},
 uk:{t:"Музична пам'ять",d:"Прослухай мелодію, потім повтори її на кнопках.",lv:"Рівень",b:"Рекорд",go:"Фальшива нота!",ready:"Слухай...",go2:"Твоя черга!",bs:"Старт",bb:"Меню"},
 de:{t:"Melodie-Gedächtnis",d:"Höre die Melodie, dann wiederhole sie.",lv:"Level",b:"Best",go:"Falscher Ton!",ready:"Hören...",go2:"Du bist dran!",bs:"Start",bb:"Menü"},
 pl:{t:"Pamięć melodii",d:"Posłuchaj melodii, potem ją powtórz.",lv:"Poziom",b:"Rekord",go:"Fałszywa nuta!",ready:"Słuchaj...",go2:"Twoja kolej!",bs:"Start",bb:"Menu"},
 es:{t:"Memoria musical",d:"Escucha la melodía y luego repítela.",lv:"Nivel",b:"Récord",go:"¡Nota falsa!",ready:"Escucha...",go2:"¡Tu turno!",bs:"Iniciar",bb:"Menú"},
 it:{t:"Memoria melodica",d:"Ascolta la melodia, poi ripetila.",lv:"Livello",b:"Record",go:"Nota sbagliata!",ready:"Ascolta...",go2:"Tocca a te!",bs:"Avvia",bb:"Menu"}};
-let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
-let seq=[],pos=0,accept=false,actx=null;
-const padsEl=document.getElementById('pads');
-NOTES.forEach(function(nt,i){const d=document.createElement('div');d.className='pad';d.textContent=nt.n;
+var lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+var seq=[],pos=0,accept=false,actx=null,gameId=0,pending=null;
+var padsEl=document.getElementById('pads');
+NOTES.forEach(function(nt,i){var d=document.createElement('div');d.className='pad';d.textContent=nt.n;
 d.onclick=function(){tap(i);};padsEl.appendChild(d);});
 function beep(f){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
-const o=actx.createOscillator(),g=actx.createGain();
+var o=actx.createOscillator(),g=actx.createGain();
 o.frequency.value=f;o.type='sine';g.gain.value=0.3;
 o.connect(g);g.connect(actx.destination);o.start();
 setTimeout(function(){o.stop();},280);}catch(e){}}
 function info(s){document.getElementById('info').textContent=s;}
-function start(){seq=[];next();}
+function cancelPending(){if(pending!==null){clearTimeout(pending);pending=null;}}
+function later(fn,ms){var myGame=gameId;cancelPending();
+pending=setTimeout(function(){pending=null;if(myGame===gameId)fn();},ms);}
+function darkPads(){for(var i=0;i<4;i++)padsEl.children[i].classList.remove('lit');}
+function start(){gameId++;cancelPending();darkPads();seq=[];pos=0;accept=false;next();}
 function next(){seq.push(Math.floor(Math.random()*4));pos=0;accept=false;
 info(L[lang].ready+' '+L[lang].lv+' '+seq.length);play(0);}
 function play(i){if(i>=seq.length){accept=true;info(L[lang].go2);return;}
-const p=padsEl.children[seq[i]];p.classList.add('lit');beep(NOTES[seq[i]].f);
-setTimeout(function(){p.classList.remove('lit');setTimeout(function(){play(i+1);},180);},340);}
+var p=padsEl.children[seq[i]];p.classList.add('lit');beep(NOTES[seq[i]].f);
+later(function(){p.classList.remove('lit');later(function(){play(i+1);},180);},340);}
 function tap(i){if(!accept)return;
-const p=padsEl.children[i];p.classList.add('lit');beep(NOTES[i].f);
+var p=padsEl.children[i];p.classList.add('lit');beep(NOTES[i].f);
 setTimeout(function(){p.classList.remove('lit');},200);
 if(i===seq[pos]){pos++;
 if(pos===seq.length){accept=false;
-const best=+(localStorage.getItem('best_melody')||0);
-if(seq.length>best)localStorage.setItem('best_melody',''+seq.length);
-setTimeout(next,700);}}
+var best=+(localStorage.getItem('best_melody')||0);
+if(seq.length>best)try{localStorage.setItem('best_melody',''+seq.length);}catch(e){}
+later(next,700);}}
 else{accept=false;info(L[lang].go+' '+L[lang].b+': '+(localStorage.getItem('best_melody')||'0'));}}
 document.getElementById('t').textContent=L[lang].t;
 document.getElementById('d').textContent=L[lang].d;

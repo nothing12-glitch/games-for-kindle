@@ -28,7 +28,7 @@
     <a href="index.html" id="back-btn">До меню</a>
 
     <script>
-        const L={
+        var L={
             en:{t:"Puzzle 15",d:"Arrange the numbers from 1 to 15",moves:"Moves",win:"You won in {n} moves!",best:"Best",bn:"New Game",bb:"Menu"},
             uk:{t:"П'ятнашки",d:"Розташуйте числа по порядку від 1 до 15",moves:"Ходів",win:"Ви виграли за {n} ходів!",best:"Рекорд",bn:"Нова гра",bb:"До меню"},
             de:{t:"Puzzle 15",d:"Ordne die Zahlen von 1 bis 15",moves:"Züge",win:"Gewonnen in {n} Zügen!",best:"Rekord",bn:"Neues Spiel",bb:"Menü"},
@@ -36,7 +36,7 @@
             es:{t:"Puzzle 15",d:"Ordena los números del 1 al 15",moves:"Movimientos",win:"¡Ganaste en {n} movimientos!",best:"Récord",bn:"Nueva partida",bb:"Menú"},
             it:{t:"Puzzle 15",d:"Metti in ordine i numeri da 1 a 15",moves:"Mosse",win:"Hai vinto in {n} mosse!",best:"Record",bn:"Nuova partita",bb:"Menu"}
         };
-        let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+        var lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
         document.documentElement.lang=lang;
         document.getElementById('t').textContent=L[lang].t;
         document.title=L[lang].t;
@@ -45,23 +45,23 @@
         document.getElementById('back-btn').textContent=L[lang].bb;
 
         function saveBestLow(key, val) {
-            const prev = +(localStorage.getItem(key) || 0);
-            if (!prev || val < prev) localStorage.setItem(key, '' + val);
+            var prev = +(localStorage.getItem(key) || 0);
+            if (!prev || val < prev) try{localStorage.setItem(key, '' + val);}catch(e){}
         }
 
-        let tiles, emptyPos, moves;
+        var tiles, emptyPos, moves;
 
         function initGame() {
             tiles = [];
-            for (let i = 1; i <= 15; i++) tiles.push(i);
+            for (var i = 1; i <= 15; i++) tiles.push(i);
             tiles.push(0);
             emptyPos = 15;
             moves = 0;
             
             // Перемішуємо
-            for (let i = 0; i < 100; i++) {
-                const neighbors = getNeighbors(emptyPos);
-                const randomNeighbor = neighbors[Math.floor(Math.random() * neighbors.length)];
+            for (var i = 0; i < 100; i++) {
+                var neighbors = getNeighbors(emptyPos);
+                var randomNeighbor = neighbors[Math.floor(Math.random() * neighbors.length)];
                 swap(emptyPos, randomNeighbor);
                 emptyPos = randomNeighbor;
             }
@@ -70,9 +70,9 @@
         }
 
         function getNeighbors(pos) {
-            const row = Math.floor(pos / 4);
-            const col = pos % 4;
-            const neighbors = [];
+            var row = Math.floor(pos / 4);
+            var col = pos % 4;
+            var neighbors = [];
             
             if (row > 0) neighbors.push(pos - 4);
             if (row < 3) neighbors.push(pos + 4);
@@ -83,23 +83,25 @@
         }
 
         function swap(pos1, pos2) {
-            [tiles[pos1], tiles[pos2]] = [tiles[pos2], tiles[pos1]];
+            var tmp = tiles[pos1];
+            tiles[pos1] = tiles[pos2];
+            tiles[pos2] = tmp;
         }
 
         function updateDisplay() {
-            const boardEl = document.getElementById('board');
+            var boardEl = document.getElementById('board');
             boardEl.innerHTML = '';
             document.getElementById('moves').textContent = L[lang].moves + ': ' + moves;
             
-            tiles.forEach((tile, index) => {
-                const tileEl = document.createElement('div');
+            tiles.forEach(function(tile, index) {
+                var tileEl = document.createElement('div');
                 tileEl.className = 'tile';
                 
                 if (tile === 0) {
                     tileEl.classList.add('empty');
                 } else {
                     tileEl.textContent = tile;
-                    tileEl.onclick = () => moveTile(index);
+                    tileEl.onclick = function(){ moveTile(index); };
                 }
                 
                 boardEl.appendChild(tileEl);
@@ -109,8 +111,8 @@
         }
 
         function moveTile(pos) {
-            const neighbors = getNeighbors(emptyPos);
-            if (neighbors.includes(pos)) {
+            var neighbors = getNeighbors(emptyPos);
+            if (neighbors.indexOf(pos) !== -1) {
                 swap(pos, emptyPos);
                 emptyPos = pos;
                 moves++;
@@ -119,7 +121,7 @@
         }
 
         function checkWin() {
-            for (let i = 0; i < 15; i++) {
+            for (var i = 0; i < 15; i++) {
                 if (tiles[i] !== i + 1) return;
             }
             saveBestLow('best_puzzle15', moves);

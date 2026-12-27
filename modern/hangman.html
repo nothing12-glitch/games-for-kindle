@@ -33,7 +33,7 @@
     <a href="index.html" id="back-btn">До меню</a>
 
     <script>
-        const L={
+        var L={
             en:{t:"Hangman",d:"Guess the word by tapping letters",left:"Attempts left",win:"You won!",lose:"You lost! The word was: ",wins:"Wins",bn:"New Game",bb:"Menu",
                 words:['BOOK','SCREEN','WORD','GRAPH','TEXT','PAGE','CHAPTER','AUTHOR','STORY','LIBRARY'],
                 letters:'ABCDEFGHIJKLMNOPQRSTUVWXYZ'},
@@ -53,7 +53,7 @@
                 words:['LIBRO','SCHERMO','PAROLA','GRAFICO','TESTO','PAGINA','CAPITOLO','AUTORE','STORIA','BIBLIOTECA'],
                 letters:'ABCDEFGHIJKLMNOPQRSTUVWXYZ'}
         };
-        let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+        var lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
         document.documentElement.lang=lang;
         document.getElementById('t').textContent=L[lang].t;
         document.title=L[lang].t;
@@ -62,15 +62,21 @@
         document.getElementById('back-btn').textContent=L[lang].bb;
 
         function bump(key) {
-            localStorage.setItem(key, '' + (+(localStorage.getItem(key) || 0) + 1));
+            try{localStorage.setItem(key, '' + (+(localStorage.getItem(key) || 0) + 1));}catch(e){}
         }
 
-        const words = L[lang].words;
-        let word, guessed, attempts, gameOver;
+        var words = L[lang].words;
+        var word, guessed, attempts, gameOver;
+
+        function zeros(n) {
+            var a = [];
+            for (var i = 0; i < n; i++) a.push(false);
+            return a;
+        }
 
         function initGame() {
             word = words[Math.floor(Math.random() * words.length)];
-            guessed = Array(word.length).fill(false);
+            guessed = zeros(word.length);
             attempts = 6;
             gameOver = false;
             document.getElementById('message').textContent = '';
@@ -79,15 +85,15 @@
         }
 
         function updateDisplay() {
-            let display = '';
-            for (let i = 0; i < word.length; i++) {
+            var display = '';
+            for (var i = 0; i < word.length; i++) {
                 display += guessed[i] ? word[i] : '_';
                 if (i < word.length - 1) display += ' ';
             }
             document.getElementById('word').textContent = display;
             document.getElementById('attempts').textContent = L[lang].left + ': ' + attempts;
             
-            if (guessed.every(g => g)) {
+            if (guessed.every(function(g){return g;})) {
                 bump('stats_hangman_wins');
                 bump('stats_hangman_games');
                 document.getElementById('message').textContent = L[lang].win + ' | ' + L[lang].wins + ': ' + localStorage.getItem('stats_hangman_wins');
@@ -96,14 +102,15 @@
         }
 
         function createKeyboard() {
-            const keyboard = document.getElementById('keyboard');
+            var keyboard = document.getElementById('keyboard');
             keyboard.innerHTML = '';
-            const letters = L[lang].letters;
-            for (let letter of letters) {
-                const btn = document.createElement('button');
+            var letters = L[lang].letters;
+            for (var li = 0; li < letters.length; li++) {
+                var letter = letters.charAt(li);
+                var btn = document.createElement('button');
                 btn.className = 'letter-btn';
                 btn.textContent = letter;
-                btn.onclick = () => guessLetter(letter, btn);
+                btn.onclick = (function(l,b){return function(){guessLetter(l,b);};})(letter, btn);
                 keyboard.appendChild(btn);
             }
         }
@@ -112,8 +119,8 @@
             if (gameOver) return;
             btn.disabled = true;
             
-            if (word.includes(letter)) {
-                for (let i = 0; i < word.length; i++) {
+            if (word.indexOf(letter) !== -1) {
+                for (var i = 0; i < word.length; i++) {
                     if (word[i] === letter) guessed[i] = true;
                 }
                 updateDisplay();

@@ -242,7 +242,7 @@
             for(i=0;i<81;i++)if(bad[i])return;
             solved=true;
             var wins=+(localStorage.getItem('stats_sudoku_wins')||0)+1;
-            localStorage.setItem('stats_sudoku_wins',''+wins);
+            try{localStorage.setItem('stats_sudoku_wins',''+wins);}catch(e){}
             document.getElementById('status').textContent=L[lang].win+' '+L[lang].wins+': '+wins;
         }
 

@@ -41,7 +41,7 @@
     <a href="index.html" id="back-btn">До меню</a>
 
     <script>
-        const L={
+        var L={
             en:{t:"Word Guess",d:"Guess the 5-letter word in 6 tries",need:"Enter 5 letters!",win:"You won!",lose:"You lost! The word was: ",enter:"ENTER",best:"Best",bn:"New Game",bb:"Menu"},
             uk:{t:"Вгадай слово",d:"Вгадайте слово з 5 літер за 6 спроб",need:"Введіть 5 літер!",win:"Ви виграли!",lose:"Ви програли! Слово було: ",enter:"ВВІД",best:"Рекорд",bn:"Нова гра",bb:"До меню"},
             de:{t:"Wort-Raten",d:"Errate das 5-Buchstaben-Wort in 6 Versuchen",need:"Gib 5 Buchstaben ein!",win:"Gewonnen!",lose:"Verloren! Das Wort war: ",enter:"EINGABE",best:"Rekord",bn:"Neues Spiel",bb:"Menü"},
@@ -49,7 +49,7 @@
             es:{t:"Adivina la palabra",d:"Adivina la palabra de 5 letras en 6 intentos",need:"¡Escribe 5 letras!",win:"¡Ganaste!",lose:"¡Perdiste! La palabra era: ",enter:"ENTRAR",best:"Récord",bn:"Nueva partida",bb:"Menú"},
             it:{t:"Indovina la parola",d:"Indovina la parola di 5 lettere in 6 tentativi",need:"Inserisci 5 lettere!",win:"Hai vinto!",lose:"Hai perso! La parola era: ",enter:"INVIA",best:"Record",bn:"Nuova partita",bb:"Menu"}
         };
-        let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+        var lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
         document.documentElement.lang=lang;
         document.getElementById('t').textContent=L[lang].t;
         document.title=L[lang].t;
@@ -58,15 +58,15 @@
         document.getElementById('back-btn').textContent=L[lang].bb;
 
         function bump(key) {
-            localStorage.setItem(key, '' + (+(localStorage.getItem(key) || 0) + 1));
+            try{localStorage.setItem(key, '' + (+(localStorage.getItem(key) || 0) + 1));}catch(e){}
         }
 
         function saveBestLow(key, val) {
-            const prev = +(localStorage.getItem(key) || 0);
-            if (!prev || val < prev) localStorage.setItem(key, '' + val);
+            var prev = +(localStorage.getItem(key) || 0);
+            if (!prev || val < prev) try{localStorage.setItem(key, '' + val);}catch(e){}
         }
 
-        const words = {
+        var words = {
             uk: ['КНИГА', 'ЕКРАН', 'СЛОВО', 'ТЕКСТ', 'АВТОР', 'ГЛАВА', 'СЦЕНА', 'ФІЛЬМ', 'ПІСНЯ', 'ВІТЕР', 'ЗЕМЛЯ', 'СОНЦЕ', 'ЗІРКА', 'РІЧКА', 'ХМАРА', 'ЛІТАК', 'ПОЇЗД', 'МІСТО', 'КВІТИ', 'ДЗВІН'],
             en: ['HOUSE', 'WATER', 'EARTH', 'MUSIC', 'LIGHT', 'DREAM', 'HEART', 'SMILE', 'DANCE', 'OCEAN', 'RIVER', 'FIELD', 'CLOUD', 'STORM', 'BEACH', 'TRAIN', 'CHAIR', 'TABLE', 'BREAD', 'STONE'],
             de: ['WOLKE', 'FLUSS', 'TRAUM', 'LICHT', 'MUSIK', 'OZEAN', 'STERN', 'SONNE', 'REGEN', 'BLUME', 'TISCH', 'STUHL', 'KRAFT', 'PFERD', 'VOGEL', 'APFEL', 'BIRNE', 'ZIEGE', 'KATZE', 'WIESE'],
@@ -75,7 +75,7 @@
             it: ['MONDO', 'LIBRO', 'NOTTE', 'CIELO', 'SOGNO', 'VERDE', 'DOLCE', 'PONTE', 'FIORE', 'MONTI', 'LETTO', 'TETTO', 'VENTO', 'ACQUE', 'ISOLA', 'MAGIA', 'NONNO', 'NONNA', 'PAESE', 'PRETE']
         };
         
-        const keyboardLayout = {
+        var keyboardLayout = {
             uk: [
                 ['Й','Ц','У','К','Е','Н','Г','Ш','Щ','З','Х','Ї'],
                 ['Ф','І','В','А','П','Р','О','Л','Д','Ж','Є'],
@@ -99,11 +99,17 @@
             ]
         };
 
-        let target, guesses, gameOver, currentGuess, currentLang;
+        var target, guesses, gameOver, currentGuess, currentLang;
+
+        function absentArr(n) {
+            var a = [];
+            for (var i = 0; i < n; i++) a.push('absent');
+            return a;
+        }
 
         function initGame() {
             currentLang = lang;
-            const wordList = words[currentLang] || words.en;
+            var wordList = words[currentLang] || words.en;
             target = wordList[Math.floor(Math.random() * wordList.length)];
             guesses = [];
             gameOver = false;
@@ -115,15 +121,15 @@
         }
 
         function renderGuesses() {
-            const guessesEl = document.getElementById('guesses');
+            var guessesEl = document.getElementById('guesses');
             guessesEl.innerHTML = '';
             
-            for (let i = 0; i < 6; i++) {
-                const row = document.createElement('div');
+            for (var i = 0; i < 6; i++) {
+                var row = document.createElement('div');
                 row.className = 'row';
                 
-                for (let j = 0; j < 5; j++) {
-                    const letter = document.createElement('div');
+                for (var j = 0; j < 5; j++) {
+                    var letter = document.createElement('div');
                     letter.className = 'letter';
                     
                     if (guesses[i]) {
@@ -141,16 +147,16 @@
         }
 
         function createKeyboard() {
-            const keyboardEl = document.getElementById('keyboard');
+            var keyboardEl = document.getElementById('keyboard');
             keyboardEl.innerHTML = '';
-            const layout = keyboardLayout[currentLang] || keyboardLayout.en;
+            var layout = keyboardLayout[currentLang] || keyboardLayout.en;
             
-            layout.forEach(row => {
-                const rowEl = document.createElement('div');
+            layout.forEach(function(row){
+                var rowEl = document.createElement('div');
                 rowEl.className = 'keyboard-row';
                 
-                row.forEach(key => {
-                    const btn = document.createElement('button');
+                row.forEach(function(key){
+                    var btn = document.createElement('button');
                     btn.className = 'key';
                     btn.textContent = key;
                     
@@ -164,7 +170,7 @@
                         btn.dataset.role = 'delete';
                         btn.onclick = deleteLetter;
                     } else {
-                        btn.onclick = () => addLetter(key);
+                        btn.onclick = function(){ addLetter(key); };
                     }
                     
                     rowEl.appendChild(btn);
@@ -187,12 +193,12 @@
         }
 
         function updateCurrentRow() {
-            const rows = document.querySelectorAll('.row');
-            const currentRow = rows[guesses.length];
+            var rows = document.querySelectorAll('.row');
+            var currentRow = rows[guesses.length];
             if (!currentRow) return;
             
-            const cells = currentRow.querySelectorAll('.letter');
-            for (let i = 0; i < 5; i++) {
+            var cells = currentRow.querySelectorAll('.letter');
+            for (var i = 0; i < 5; i++) {
                 cells[i].textContent = currentGuess[i] || '';
             }
         }
@@ -203,11 +209,11 @@
                 return;
             }
             
-            const result = Array(5).fill('absent');
-            const targetLetters = target.split('');
-            const guessLetters = currentGuess.split('');
+            var result = absentArr(5);
+            var targetLetters = target.split('');
+            var guessLetters = currentGuess.split('');
             
-            for (let i = 0; i < 5; i++) {
+            for (var i = 0; i < 5; i++) {
                 if (guessLetters[i] === targetLetters[i]) {
                     result[i] = 'correct';
                     targetLetters[i] = null;
@@ -215,8 +221,8 @@
                 }
             }
             
-            for (let i = 0; i < 5; i++) {
-                if (guessLetters[i] && targetLetters.includes(guessLetters[i])) {
+            for (var i = 0; i < 5; i++) {
+                if (guessLetters[i] && targetLetters.indexOf(guessLetters[i]) !== -1) {
                     result[i] = 'present';
                     targetLetters[targetLetters.indexOf(guessLetters[i])] = null;
                 }
@@ -244,14 +250,14 @@
         }
 
         function updateKeyboard() {
-            const keys = document.querySelectorAll('.key');
-            keys.forEach(key => {
+            var keys = document.querySelectorAll('.key');
+            keys.forEach(function(key){
                 if (key.dataset && key.dataset.role) return;
-                const letter = key.textContent;
+                var letter = key.textContent;
                 
-                let status = '';
-                guesses.forEach(g => {
-                    for (let i = 0; i < 5; i++) {
+                var status = '';
+                guesses.forEach(function(g){
+                    for (var i = 0; i < 5; i++) {
                         if (g.word[i] === letter) {
                             if (g.result[i] === 'correct') status = 'correct';
                             else if (g.result[i] === 'present' && status !== 'correct') status = 'present';
@@ -266,17 +272,17 @@
 
         function saveGame() {
             try {
-                localStorage.setItem('wordle_save', JSON.stringify({
-                    target, guesses, gameOver, currentGuess, currentLang
-                }));
+                try{localStorage.setItem('wordle_save', JSON.stringify({
+                    target: target, guesses: guesses, gameOver: gameOver, currentGuess: currentGuess, currentLang: currentLang
+                }));}catch(e){}
             } catch(e) {}
         }
 
         function loadGame() {
             try {
-                const saved = localStorage.getItem('wordle_save');
+                var saved = localStorage.getItem('wordle_save');
                 if (saved) {
-                    const data = JSON.parse(saved);
+                    var data = JSON.parse(saved);
                     target = data.target;
                     guesses = data.guesses;
                     gameOver = data.gameOver;

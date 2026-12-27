@@ -24,7 +24,7 @@ a.btn{display:inline-block;margin-top:25px;padding:12px 25px;background:#ddd;bor
 <div id="statsblock"></div>
 <a href="index.html" class="btn" id="bb"></a>
 <script>
-const L={
+var L={
 en:{t:"Records & Player Stats",rec:"High Scores",st:"Player Statistics",bb:"Home",none:"No records yet - go play!",opened:"Games opened",fav:"Favorite game",recs:"Records set",plays:"Total game launches",
 games:{lightsout:"Lights Out (min moves)",simon:"Simon (level)",battleship:"Battleship (wins)",mastermind:"Mastermind (min tries)",checkers:"Checkers (wins)",bowling:"Bowling (best score)",melody:"Melody (level)",whack:"Whack-a-Mole (best score)",c4:"Connect 4 (wins)",reversi:"Reversi (wins)",pong:"Pong (wins)",yahtzee:"Dice (best score)",hanoi:"Hanoi (min moves)",rps:"Rock-Paper-Scissors (wins)"},
 names:{sudoku:"Sudoku",minesweeper:"Minesweeper",puzzle15:"Puzzle 15",game2048:"2048",tetris:"Tetris",lightsout:"Lights Out",mastermind:"Mastermind",solitaire:"Solitaire Golf",snake:"Snake",reaction:"Reaction Test",tictactoe:"Tic-Tac-Toe",memory:"Memory",simon:"Simon",pong:"Pong",bowling:"Bowling",melody:"Melody Memory",whack:"Whack-a-Mole",hangman:"Hangman",wordle:"Word Guess",quiz:"Quiz",chess:"Chess",connect4:"Connect 4",reversi:"Reversi",battleship:"Battleship",checkers:"Checkers",q_lighthouse:"Lighthouse Mystery",q_spacestation:"Space Station",q_castle:"Castle of Shadows",q_detective:"Detective Case #47",q_shipwreck:"Shipwreck Survival",q_train:"Train No. 7",capitals:"World Capitals",maze:"Maze",riddles:"Book of Riddles",q_mine:"The Forgotten Mine",q_radio:"The Radio Station 'Khvylya'",yahtzee:"Dice (Yahtzee)",hanoi:"Tower of Hanoi",rps:"Rock Paper Scissors",q_lodge:"The Mountain Lodge"}},
@@ -43,16 +43,17 @@ names:{sudoku:"Sudoku",minesweeper:"Buscaminas",puzzle15:"Puzzle 15",game2048:"2
 it:{t:"Record e statistiche",rec:"Punteggi migliori",st:"Statistiche del giocatore",bb:"Home",none:"Ancora nessun record: gioca!",opened:"Giochi aperti",fav:"Gioco preferito",recs:"Record stabiliti",plays:"Avvii totali dei giochi",
 games:{lightsout:"Lights Out (mosse min)",simon:"Simon (livello)",battleship:"Battaglia navale (vittorie)",mastermind:"Mastermind (tentativi min)",checkers:"Dama (vittorie)",bowling:"Bowling (punteggio migliore)",melody:"Melodia (livello)",whack:"Whack-a-Mole (punteggio migliore)",c4:"Forza 4 (vittorie)",reversi:"Reversi (vittorie)",pong:"Pong (vittorie)",yahtzee:"Dadi (punteggio migliore)",hanoi:"Torri di Hanoi (mosse min.)",rps:"Sasso Carta Forbici (vittorie)"},
 names:{sudoku:"Sudoku",minesweeper:"Campo minato",puzzle15:"Puzzle 15",game2048:"2048",tetris:"Tetris",lightsout:"Lights Out",mastermind:"Mastermind",solitaire:"Solitario Golf",snake:"Snake",reaction:"Test dei riflessi",tictactoe:"Tris",memory:"Memory",simon:"Simon",pong:"Pong",bowling:"Bowling",melody:"Memoria melodica",whack:"Whack-a-Mole",hangman:"Impiccato",wordle:"Indovina la parola",quiz:"Quiz",chess:"Scacchi",connect4:"Forza 4",reversi:"Reversi",battleship:"Battaglia navale",checkers:"Dama",q_lighthouse:"Il mistero del faro",q_spacestation:"Stazione spaziale",q_castle:"Il castello delle ombre",q_detective:"Caso del detective #47",q_shipwreck:"Sopravvissuto al naufragio",q_train:"Treno n. 7",capitals:"Capitali del mondo",maze:"Labirinto",riddles:"Libro degli indovinelli",q_mine:"La miniera dimenticata",q_radio:"La stazione radio «Khvylja»",yahtzee:"Dadi (Yahtzee)",hanoi:"Torri di Hanoi",rps:"Sasso Carta Forbici",q_lodge:"Il rifugio di montagna"}}};
-let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
-const KEYS={lightsout:'best_lightsout',simon:'best_simon',battleship:'stats_bs_wins',mastermind:'best_mastermind',checkers:'stats_ck_wins',bowling:'best_bowling',melody:'best_melody',whack:'best_whack',c4:'stats_c4_wins',reversi:'stats_reversi_wins',pong:'stats_pong_wins',yahtzee:'best_yahtzee',hanoi:'best_hanoi',rps:'stats_rps_wins'};
-let rows='';let recCount=0;
-for(const k in KEYS){const v=localStorage.getItem(KEYS[k]);
+function gLS(k){try{return localStorage.getItem(k)}catch(e){return null}}
+var lang=gLS('language')||'en';if(!L[lang])lang='en';
+var KEYS={lightsout:'best_lightsout',simon:'best_simon',battleship:'stats_bs_wins',mastermind:'best_mastermind',checkers:'stats_ck_wins',bowling:'best_bowling',melody:'best_melody',whack:'best_whack',c4:'stats_c4_wins',reversi:'stats_reversi_wins',pong:'stats_pong_wins',yahtzee:'best_yahtzee',hanoi:'best_hanoi',rps:'stats_rps_wins'};
+var rows='';var recCount=0;
+for(var k in KEYS){var v=gLS(KEYS[k]);
 if(v){recCount++;rows+='<tr><td>'+L[lang].games[k]+'</td><td><b>'+v+'</b></td></tr>';}}
 document.getElementById('rectable').innerHTML=rows?'<table><tr><th>'+L[lang].rec+'</th><th>★</th></tr>'+rows+'</table>':'<p class="none">'+L[lang].none+'</p>';
-let plays=0,opened=0,fav='',favN=0;
-for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
-if(k.indexOf('play_')===0){opened++;const n=+localStorage.getItem(k);plays+=n;if(n>favN){favN=n;fav=k.slice(5);}}}
-const favName=fav?(L[lang].names[fav]||fav):'-';
+var plays=0,opened=0,fav='',favN=0;
+try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+if(k&&k.indexOf('play_')===0){opened++;var n=+gLS(k);plays+=n;if(n>favN){favN=n;fav=k.slice(5);}}}}catch(e){}
+var favName=fav?(L[lang].names[fav]||fav):'-';
 document.getElementById('statsblock').innerHTML=
 '<div class="stat">'+L[lang].plays+': <b>'+plays+'</b></div>'+
 '<div class="stat">'+L[lang].opened+': <b>'+opened+'</b></div>'+

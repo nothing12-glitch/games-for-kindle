@@ -26,35 +26,35 @@ button.btn:active,a.btn:active{background:#000;color:#fff}
 <div class="msg" id="msg"></div>
 <div><button class="btn" id="bn"></button> <a class="btn" href="index.html" id="bb"></a></div>
 <script>
-const L={
+var L={
 en:{t:"Tower of Hanoi",d:"Move all 5 disks to another peg. Bigger disk cannot sit on a smaller one. Tap a peg to take the top disk, tap another to place it.",moves:"Moves",best:"Best",win:"You did it!",tooBig:"Too big disk - cannot place",empty:"No disks here",bn:"New Game",bb:"Menu",min:"Minimum is 31"},
 uk:{t:"Вежа Ганоя",d:"Перенесіть усі 5 дисків на іншу штангу. Більший диск не можна класти на менший. Торкніться штанги, щоб взяти верхній диск, іншої - щоб покласти.",moves:"Ходів",best:"Рекорд",win:"Ви зробили це!",tooBig:"Занадто великий диск",empty:"Тут немає дисків",bn:"Нова гра",bb:"Меню",min:"Мінімум - 31 хід"},
 de:{t:"Türme von Hanoi",d:"Alle 5 Scheiben auf einen anderen Stab bewegen. Große Scheibe darf nicht auf kleine liegen. Stab antippen zum Aufnehmen, anderen antippen zum Ablegen.",moves:"Züge",best:"Best",win:"Geschafft!",tooBig:"Scheibe zu groß",empty:"Keine Scheiben hier",bn:"Neues Spiel",bb:"Menü",min:"Minimum sind 31"},
 pl:{t:"Wieża Hanoi",d:"Przenieś wszystkie 5 krążków na inny słupek. Większy krążek nie może leżeć na mniejszym. Dotknij słupek, by zdjąć wierzch, inny - by założyć.",moves:"Ruchy",best:"Rekord",win:"Udało się!",tooBig:"Za duży krążek",empty:"Brak krążków",bn:"Nowa gra",bb:"Menu",min:"Minimum to 31"},
 es:{t:"Torres de Hanói",d:"Mueve los 5 discos a otra varilla. Un disco mayor no puede estar sobre uno menor. Toca una varilla para tomar el disco superior y otra para colocarlo.",moves:"Movimientos",best:"Mejor",win:"¡Lo lograste!",tooBig:"Disco demasiado grande",empty:"Sin discos aquí",bn:"Nueva partida",bb:"Menú",min:"El mínimo es 31"},
 it:{t:"Torri di Hanoi",d:"Sposta tutti i 5 dischi su un'altra asta. Un disco più grande non può stare su uno più piccolo. Tocca un'asta per prendere il disco sopra, un'altra per posarlo.",moves:"Mosse",best:"Record",win:"Ce l'hai fatta!",tooBig:"Disco troppo grande",empty:"Nessun disco qui",bn:"Nuova partita",bb:"Menu",min:"Il minimo è 31"}};
-let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';const S=L[lang];
-const N=5,W=[40,55,70,85,100];
-let pegs,sel=-1,moves,done;
+var lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';var S=L[lang];
+var N=5,W=[40,55,70,85,100];
+var pegs,sel=-1,moves,done;
 function init(){pegs=[[5,4,3,2,1],[],[]];sel=-1;moves=0;done=false;document.getElementById('msg').textContent='';render()}
 function tapPeg(i){if(done)return;
 if(sel===-1){if(!pegs[i].length){say(S.empty);return}sel=i;render();return}
 if(sel===i){sel=-1;render();return}
-const d=pegs[sel][pegs[sel].length-1];
+var d=pegs[sel][pegs[sel].length-1];
 if(pegs[i].length&&pegs[i][pegs[i].length-1]<d){say(S.tooBig);sel=-1;render();return}
 pegs[sel].pop();pegs[i].push(d);moves++;sel=-1;
 if(pegs[i].length===N&&i!==0){done=true;say(S.win+' '+S.min);
-const b=+(localStorage.getItem('best_hanoi')||0);
+var b=+(localStorage.getItem('best_hanoi')||0);
 if(!b||moves<b)try{localStorage.setItem('best_hanoi',''+moves)}catch(e){}}
 render()}
 function say(x){document.getElementById('msg').textContent=x}
 function render(){
 document.getElementById('t').textContent=S.t;
 document.getElementById('d').textContent=S.d;
-const b=+(localStorage.getItem('best_hanoi')||0);
+var b=+(localStorage.getItem('best_hanoi')||0);
 document.getElementById('info').textContent=S.moves+': '+moves+'  |  '+S.best+': '+(b||'-');
-let h='';for(let i=0;i<3;i++){h+='<div class="peg'+(sel===i?' sel':'')+'" onclick="tapPeg('+i+')">';
-for(const d of pegs[i])h+='<div class="dsk" style="width:'+W[d]+'px">'+d+'</div>';
+var h='';for(var i=0;i<3;i++){h+='<div class="peg'+(sel===i?' sel':'')+'" onclick="tapPeg('+i+')">';
+for(var pi=0;pi<pegs[i].length;pi++){var d=pegs[i][pi];h+='<div class="dsk" style="width:'+W[d-1]+'px">'+d+'</div>'}
 h+='</div>'}
 document.getElementById('pegs').innerHTML=h;
 document.getElementById('bn').textContent=S.bn;

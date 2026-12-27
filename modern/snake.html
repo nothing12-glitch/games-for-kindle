@@ -38,7 +38,7 @@
     <a href="index.html" id="back-btn">До меню</a>
 
     <script>
-        const L={
+        var L={
             en:{t:"Snake",d:"Steer the snake and eat the food!",score:"Score",over:"Game over! Score: ",best:"Best",bn:"New Game",bb:"Menu"},
             uk:{t:"Змійка",d:"Керуйте змійкою та їжте їжу!",score:"Рахунок",over:"Гра закінчена! Рахунок: ",best:"Рекорд",bn:"Нова гра",bb:"До меню"},
             de:{t:"Snake",d:"Steuere die Schlange und iss das Futter!",score:"Punkte",over:"Spiel vorbei! Punkte: ",best:"Rekord",bn:"Neues Spiel",bb:"Menü"},
@@ -46,7 +46,7 @@
             es:{t:"Serpiente",d:"¡Guía la serpiente y come la comida!",score:"Puntos",over:"¡Fin del juego! Puntos: ",best:"Récord",bn:"Nueva partida",bb:"Menú"},
             it:{t:"Serpente",d:"Guida il serpente e mangia il cibo!",score:"Punti",over:"Gioco finito! Punti: ",best:"Record",bn:"Nuova partita",bb:"Menu"}
         };
-        let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+        var lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
         document.documentElement.lang=lang;
         document.getElementById('t').textContent=L[lang].t;
         document.title=L[lang].t;
@@ -55,11 +55,11 @@
         document.getElementById('back-btn').textContent=L[lang].bb;
 
         function saveBest(key, val) {
-            if (val > +(localStorage.getItem(key) || 0)) localStorage.setItem(key, '' + val);
+            if (val > +(localStorage.getItem(key) || 0)) try{localStorage.setItem(key, '' + val);}catch(e){}
         }
 
-        const SIZE = 15;
-        let snake, food, direction, nextDirection, score, gameOver, gameLoop;
+        var SIZE = 15;
+        var snake, food, direction, nextDirection, score, gameOver, gameLoop;
 
         function initGame() {
             snake = [{x: 7, y: 7}];
@@ -80,20 +80,20 @@
                     x: Math.floor(Math.random() * SIZE),
                     y: Math.floor(Math.random() * SIZE)
                 };
-            } while (snake.some(s => s.x === food.x && s.y === food.y));
+            } while (snake.some(function(s){ return s.x === food.x && s.y === food.y; }));
         }
 
         function updateDisplay() {
-            const boardEl = document.getElementById('board');
+            var boardEl = document.getElementById('board');
             boardEl.innerHTML = '';
             document.getElementById('score').textContent = L[lang].score + ': ' + score;
             
-            for (let y = 0; y < SIZE; y++) {
-                for (let x = 0; x < SIZE; x++) {
-                    const cell = document.createElement('div');
+            for (var y = 0; y < SIZE; y++) {
+                for (var x = 0; x < SIZE; x++) {
+                    var cell = document.createElement('div');
                     cell.className = 'cell';
                     
-                    if (snake.some(s => s.x === x && s.y === y)) {
+                    if (snake.some(function(s){ return s.x === x && s.y === y; })) {
                         cell.classList.add('snake');
                     } else if (food.x === x && food.y === y) {
                         cell.classList.add('food');
@@ -105,7 +105,7 @@
         }
 
         function changeDirection(newDir) {
-            const opposites = {up: 'down', down: 'up', left: 'right', right: 'left'};
+            var opposites = {up: 'down', down: 'up', left: 'right', right: 'left'};
             // Compare against nextDirection: two taps inside one tick must not reverse the snake.
             if (opposites[newDir] !== nextDirection) {
                 nextDirection = newDir;
@@ -116,7 +116,7 @@
             if (gameOver) return;
             
             direction = nextDirection;
-            const head = {...snake[0]};
+            var head = {x: snake[0].x, y: snake[0].y};
             
             if (direction === 'up') head.y--;
             else if (direction === 'down') head.y++;
@@ -124,8 +124,14 @@
             else if (direction === 'right') head.x++;
             
             // Перевірка зіткнень
-            if (head.x < 0 || head.x >= SIZE || head.y < 0 || head.y >= SIZE || 
-                snake.some(s => s.x === head.x && s.y === head.y)) {
+            // The tail cell vacates this tick unless we eat, so ignore the last segment then.
+            var willEat = (head.x === food.x && head.y === food.y);
+            var hitsSelf = false;
+            for (var si = 0; si < snake.length; si++) {
+                if (!willEat && si === snake.length - 1) continue;
+                if (snake[si].x === head.x && snake[si].y === head.y) { hitsSelf = true; break; }
+            }
+            if (head.x < 0 || head.x >= SIZE || head.y < 0 || head.y >= SIZE || hitsSelf) {
                 gameOver = true;
                 clearInterval(gameLoop);
                 saveBest('best_snake', score);
@@ -145,7 +151,7 @@
             updateDisplay();
         }
 
-        document.addEventListener('keydown', (e) => {
+        document.addEventListener('keydown', function(e) {
             if (e.key === 'ArrowUp') changeDirection('up');
             else if (e.key === 'ArrowDown') changeDirection('down');
             else if (e.key === 'ArrowLeft') changeDirection('left');

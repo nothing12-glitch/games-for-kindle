@@ -186,10 +186,10 @@ function finish(win){
 over=true;turn='over';
 if(win){
 var wins=+(localStorage.getItem('stats_bs_wins')||0)+1;
-localStorage.setItem('stats_bs_wins',''+wins);
+try{localStorage.setItem('stats_bs_wins',''+wins);}catch(e){}
 }
 var games=+(localStorage.getItem('stats_bs_games')||0)+1;
-localStorage.setItem('stats_bs_games',''+games);
+try{localStorage.setItem('stats_bs_games',''+games);}catch(e){}
 for(var i=0;i<enShips.length;i++)for(var k=0;k<enShips[i].cells.length;k++){
 var idx=enShips[i].cells[k][0]*SIZE+enShips[i].cells[k][1];
 if(enGrid[idx]===0)enGrid[idx]=5;

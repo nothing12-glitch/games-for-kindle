@@ -36,7 +36,7 @@
     <a href="index.html" id="back-btn">До меню</a>
 
     <script>
-        const L={
+        var L={
             en:{t:"Minesweeper",d:"Tap a cell to open it. Turn on flag mode, then tap to place a flag.",mines:"Mines left",win:"You won!",lose:"You lost!",wins:"Wins",flagOn:"Flag mode: ON",flagOff:"Flag mode: OFF",bn:"New Game",bb:"Menu"},
             uk:{t:"Сапер",d:"Натисніть на клітинку, щоб відкрити. Увімкніть режим прапорця, потім тисніть, щоб поставити.",mines:"Мін залишилось",win:"Ви виграли!",lose:"Ви програли!",wins:"Перемог",flagOn:"Прапорець: увімкнено",flagOff:"Прапорець: вимкнено",bn:"Нова гра",bb:"До меню"},
             de:{t:"Minesweeper",d:"Tippe eine Zelle zum Öffnen an. Schalte den Flaggen-Modus ein und tippe zum Setzen.",mines:"Minen übrig",win:"Gewonnen!",lose:"Verloren!",wins:"Siege",flagOn:"Flaggen-Modus: AN",flagOff:"Flaggen-Modus: AUS",bn:"Neues Spiel",bb:"Menü"},
@@ -44,7 +44,7 @@
             es:{t:"Buscaminas",d:"Toca una casilla para abrirla. Activa el modo bandera y luego toca para colocar una bandera.",mines:"Minas restantes",win:"¡Ganaste!",lose:"¡Perdiste!",wins:"Victorias",flagOn:"Modo bandera: ON",flagOff:"Modo bandera: OFF",bn:"Nueva partida",bb:"Menú"},
             it:{t:"Campo minato",d:"Tocca una casella per aprirla. Attiva la modalità bandiera, poi tocca per mettere una bandiera.",mines:"Mine rimaste",win:"Hai vinto!",lose:"Hai perso!",wins:"Vittorie",flagOn:"Modalità bandiera: ON",flagOff:"Modalità bandiera: OFF",bn:"Nuova partita",bb:"Menu"}
         };
-        let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
+        var lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';
         document.documentElement.lang=lang;
         document.getElementById('t').textContent=L[lang].t;
         document.title=L[lang].t;
@@ -53,15 +53,15 @@
         document.getElementById('back-btn').textContent=L[lang].bb;
 
         function bump(key) {
-            localStorage.setItem(key, '' + (+(localStorage.getItem(key) || 0) + 1));
+            try{localStorage.setItem(key, '' + (+(localStorage.getItem(key) || 0) + 1));}catch(e){}
         }
 
-        const SIZE = 8;
-        const MINES = 10;
-        let board, revealed, flagged, gameOver, minesLeft, flagMode = false;
+        var SIZE = 8;
+        var MINES = 10;
+        var board, revealed, flagged, gameOver, minesLeft, flagMode = false;
 
         function updateFlagButton() {
-            const btn = document.getElementById('flag-btn');
+            var btn = document.getElementById('flag-btn');
             btn.textContent = flagMode ? L[lang].flagOn : L[lang].flagOff;
             btn.className = flagMode ? 'on' : '';
         }
@@ -75,20 +75,30 @@
             if (flagMode) toggleFlag(r, c); else revealCell(r, c);
         }
 
+        function makeMatrix(v) {
+            var m = [], r, c, row;
+            for (r = 0; r < SIZE; r++) {
+                row = [];
+                for (c = 0; c < SIZE; c++) row.push(v);
+                m.push(row);
+            }
+            return m;
+        }
+
         function initGame() {
-            board = Array(SIZE).fill(null).map(() => Array(SIZE).fill(0));
-            revealed = Array(SIZE).fill(null).map(() => Array(SIZE).fill(false));
-            flagged = Array(SIZE).fill(null).map(() => Array(SIZE).fill(false));
+            board = makeMatrix(0);
+            revealed = makeMatrix(false);
+            flagged = makeMatrix(false);
             gameOver = false;
             flagMode = false;
             updateFlagButton();
             minesLeft = MINES;
             
             // Розміщуємо міни
-            let placed = 0;
+            var placed = 0;
             while (placed < MINES) {
-                const r = Math.floor(Math.random() * SIZE);
-                const c = Math.floor(Math.random() * SIZE);
+                var r = Math.floor(Math.random() * SIZE);
+                var c = Math.floor(Math.random() * SIZE);
                 if (board[r][c] !== -1) {
                     board[r][c] = -1;
                     placed++;
@@ -96,13 +106,13 @@
             }
             
             // Рахуємо числа
-            for (let r = 0; r < SIZE; r++) {
-                for (let c = 0; c < SIZE; c++) {
+            for (var r = 0; r < SIZE; r++) {
+                for (var c = 0; c < SIZE; c++) {
                     if (board[r][c] === -1) continue;
-                    let count = 0;
-                    for (let dr = -1; dr <= 1; dr++) {
-                        for (let dc = -1; dc <= 1; dc++) {
-                            const nr = r + dr, nc = c + dc;
+                    var count = 0;
+                    for (var dr = -1; dr <= 1; dr++) {
+                        for (var dc = -1; dc <= 1; dc++) {
+                            var nr = r + dr, nc = c + dc;
                             if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE && board[nr][nc] === -1) {
                                 count++;
                             }
@@ -116,13 +126,13 @@
         }
 
         function updateDisplay() {
-            const boardEl = document.getElementById('board');
+            var boardEl = document.getElementById('board');
             boardEl.innerHTML = '';
             document.getElementById('info').textContent = L[lang].mines + ': ' + minesLeft;
             
-            for (let r = 0; r < SIZE; r++) {
-                for (let c = 0; c < SIZE; c++) {
-                    const cell = document.createElement('div');
+            for (var r = 0; r < SIZE; r++) {
+                for (var c = 0; c < SIZE; c++) {
+                    var cell = document.createElement('div');
                     cell.className = 'cell';
                     
                     if (revealed[r][c]) {
@@ -138,8 +148,8 @@
                         cell.textContent = 'F';
                     }
                     
-                    cell.onclick = () => clickCell(r, c);
-                    cell.oncontextmenu = (e) => { e.preventDefault(); toggleFlag(r, c); };
+                    cell.onclick = (function(rr, cc){ return function(){ clickCell(rr, cc); }; })(r, c);
+                    cell.oncontextmenu = (function(rr, cc){ return function(e){ e.preventDefault(); toggleFlag(rr, cc); }; })(r, c);
                     boardEl.appendChild(cell);
                 }
             }
@@ -150,8 +160,8 @@
             
             if (board[r][c] === -1) {
                 // Вибух!
-                for (let i = 0; i < SIZE; i++) {
-                    for (let j = 0; j < SIZE; j++) {
+                for (var i = 0; i < SIZE; i++) {
+                    for (var j = 0; j < SIZE; j++) {
                         if (board[i][j] === -1) revealed[i][j] = true;
                     }
                 }
@@ -172,8 +182,8 @@
             revealed[r][c] = true;
             
             if (board[r][c] === 0) {
-                for (let dr = -1; dr <= 1; dr++) {
-                    for (let dc = -1; dc <= 1; dc++) {
+                for (var dr = -1; dr <= 1; dr++) {
+                    for (var dc = -1; dc <= 1; dc++) {
                         reveal(r + dr, c + dc);
                     }
                 }
@@ -188,9 +198,9 @@
         }
 
         function checkWin() {
-            let revealedCount = 0;
-            for (let r = 0; r < SIZE; r++) {
-                for (let c = 0; c < SIZE; c++) {
+            var revealedCount = 0;
+            for (var r = 0; r < SIZE; r++) {
+                for (var c = 0; c < SIZE; c++) {
                     if (revealed[r][c]) revealedCount++;
                 }
             }

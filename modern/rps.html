@@ -34,20 +34,20 @@ button.btn:active,a.btn:active{background:#000;color:#fff}
 </div>
 <div><button class="btn" id="bn"></button> <a class="btn" href="index.html" id="bb"></a></div>
 <script>
-const L={
+var L={
 en:{t:"Rock Paper Scissors",d:"Beat the computer. Wins are saved between games.",rock:"Rock",paper:"Paper",scissors:"Scissors",you:"You",cpu:"Computer",win:"You win the round!",lose:"Computer wins!",draw:"Draw!",score:"Session",all:"All-time wins",bn:"Reset Session",bb:"Menu"},
 uk:{t:"Камінь-Ножиці-Папір",d:"Обіграй комп'ютер. Перемоги зберігаються між іграми.",rock:"Камінь",paper:"Папір",scissors:"Ножиці",you:"Ви",cpu:"Комп'ютер",win:"Ви виграли раунд!",lose:"Переміг комп'ютер!",draw:"Нічия!",score:"Сесія",all:"Перемог усього",bn:"Скинути сесію",bb:"Меню"},
 de:{t:"Schere Stein Papier",d:"Schlage den Computer. Siege werden gespeichert.",rock:"Stein",paper:"Papier",scissors:"Schere",you:"Du",cpu:"Computer",win:"Du gewinnst die Runde!",lose:"Computer gewinnt!",draw:"Unentschieden!",score:"Sitzung",all:"Siege gesamt",bn:"Sitzung zurücksetzen",bb:"Menü"},
 pl:{t:"Papier Kamień Nożyce",d:"Pokonaj komputer. Zwycięstwa są zapisywane.",rock:"Kamień",paper:"Papier",scissors:"Nożyce",you:"Ty",cpu:"Komputer",win:"Wygrałeś rundę!",lose:"Komputer wygrywa!",draw:"Remis!",score:"Sesja",all:"Zwycięstw razem",bn:"Resetuj sesję",bb:"Menu"},
 es:{t:"Piedra Papel Tijera",d:"Vence a la computadora. Las victorias se guardan.",rock:"Piedra",paper:"Papel",scissors:"Tijera",you:"Tú",cpu:"Computadora",win:"¡Ganas la ronda!",lose:"¡Gana la computadora!",draw:"¡Empate!",score:"Sesión",all:"Victorias totales",bn:"Reiniciar sesión",bb:"Menú"},
 it:{t:"Sasso Carta Forbici",d:"Batti il computer. Le vittorie vengono salvate.",rock:"Sasso",paper:"Carta",scissors:"Forbici",you:"Tu",cpu:"Computer",win:"Vinci il round!",lose:"Vince il computer!",draw:"Pareggio!",score:"Sessione",all:"Vittorie totali",bn:"Azzera sessione",bb:"Menu"}};
-let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';const S=L[lang];
-const NAMES=[S.rock,S.paper,S.scissors];
-let w=0,l=0,dr=0;
-function play(i){const c=Math.floor(Math.random()*3);
+var lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';var S=L[lang];
+var NAMES=[S.rock,S.paper,S.scissors];
+var w=0,l=0,dr=0;
+function play(i){var c=Math.floor(Math.random()*3);
 document.getElementById('cy').textContent=NAMES[i];
 document.getElementById('cc').textContent=NAMES[c];
-let m;
+var m;
 if(i===c){dr++;m=S.draw}
 else if((i+2)%3===c){w++;l1();m=S.win}
 else{l++;m=S.lose}

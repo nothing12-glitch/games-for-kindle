@@ -461,8 +461,8 @@ var challenges=[
 {url:"classic/radio/index.html",en:"Finish one chapter of The Radio Station",uk:"Прочитай розділ Радіостанції «Хвиля»",de:"Beende ein Kapitel der Radiostation",pl:"Przeczytaj rozdział Radiostacji",es:"Termina un capítulo de La estación de radio",it:"Leggi un capitolo della stazione radio"}
 ];
 var currentLang='en',startTime=Date.now(),uiReady=false,initialLoad=true,toastTimer=null,clockTimer=null;
-function todayStr(){return new Date().toISOString().slice(0,10)}
-function dayIndex(){return Math.floor(Date.now()/86400000)}
+function todayStr(d){d=d||new Date();var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function dayIndex(d){d=d||new Date();return Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/86400000)}
 function showToast(m){
   if(!uiReady)return;
   var t=$('toast');t.textContent=m;t.classList.add('show');
@@ -536,7 +536,7 @@ function updateDaily(){var g=pickDaily();$('daily-game').href=g.url;$('daily-gam
 function markDaily(){storage.setItem('played_daily','1')}
 function randomGame(){storage.setItem('used_random','1');location.href=allGames[Math.floor(Math.random()*allGames.length)].url}
 function updateStreak(){
-  var ds=todayStr(),y=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  var ds=todayStr(),y=todayStr(new Date(Date.now()-86400000));
   var last=storage.getItem('streak_last'),count=+(storage.getItem('streak_count')||0),best=+(storage.getItem('streak_best')||0);
   if(last!==ds){count=(last===y)?count+1:1;storage.setItem('streak_last',ds);storage.setItem('streak_count',''+count);if(count>best){best=count;storage.setItem('streak_best',''+best)}}
   var t=translations[currentLang];
@@ -608,7 +608,7 @@ function init(){
   changeLanguage(savedLang);
   bumpVisitCounter();
   updateTimeOnSite();
-  $('quote-text').textContent=quotes[dayIndex()%quotes.length][savedLang];
+  $('quote-text').textContent=quotes[dayIndex()%quotes.length][currentLang];
   initialLoad=false;uiReady=true;
   if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 }

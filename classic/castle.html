@@ -34,14 +34,14 @@ p{font-size:18px;margin-bottom:15px}
 <a href="index.html" id="b-back"></a>
 </div>
 <script>
-const UI={
+var UI={
 en:{title:"Castle of Shadows",back:"Back to Menu",restart:"From the beginning",saved:"Progress restored (chapter %s)."},
 uk:{title:"Замок Тіней",back:"До меню",restart:"Спочатку",saved:"Прогрес відновлено (розділ %s)."},
 de:{title:"Schloss der Schatten",back:"Zum Menü",restart:"Von vorn",saved:"Fortschritt wiederhergestellt (Kapitel %s)."},
 pl:{title:"Zamek Cieni",back:"Do menu",restart:"Od początku",saved:"Przywrócono postęp (rozdział %s)."},
 es:{title:"El castillo de las sombras",back:"Volver al menú",restart:"Empezar de nuevo",saved:"Progreso restaurado (capítulo %s)."},
 it:{title:"Il castello delle ombre",back:"Torna al menu",restart:"Ricominciare",saved:"Progresso ripristinato (capitolo %s)."}};
-const S={
+var S={
 en:{
 1:{st:"Chapter 1: The Gate",tx:["You are a knight sent by the king to rescue the princess kidnapped by the black sorcerer. The castle towers before you, wrapped in fog.","The great oak gate is closed. Beside it, a small wicket door stands half-open. On the wall, written in blood: \"Who enters shall not leave.\""],ch:[["Try to open the main gate",2],["Slip through the wicket",3]]},
 2:{st:"Chapter 2: The Guardian",tx:["You push the gate. It opens with a terrible creak. Before you stands a ghost in knight's armor.","\"To pass, answer my riddle,\" he says. \"What has roots but does not grow? Has a trunk but is not a tree?\""],ch:[["Answer: \"A family tree\"",4],["Answer: \"A ship\"",5]]},
@@ -78,26 +78,27 @@ it:{
 3:{st:"Capitolo 2: Il passaggio segreto",tx:["Ti infili in un corridoio buio. Una torcia illumina antichi affreschi sulle pareti.","Il corridoio si dirama. A destra - si sente musica. A sinistra - odore di cibo."],ch:[["Andare verso la musica",4],["Seguire l'odore di cibo",5]]},
 4:{st:"Finale: La verità",tx:["Il fantasma annuisce e svanisce. Entri nella sala del trono. Il mago nero siede sul trono, ma la principessa è in piedi accanto a lui - non prigioniera, bensì sua allieva!","\"Non l'ho rapita\", dice il mago. \"È fuggita da un matrimonio forzato con il re. Io la proteggo.\"","Capisci che il re è il cattivo. Decidi di aiutare la principessa a fuggire."],fin:"HAI TROVATO LA VERITÀ!"},
 5:{st:"Finale: La trappola",tx:["Risposta sbagliata! Il pavimento cede e cadi in una segreta buia. La porta si chiude.","Nel buio senti dei passi. Qualcuno si avvicina..."],fin:"SEI CADUTO IN UNA TRAPPOLA"}}};
-let lang=localStorage.getItem('language')||'en';if(!S[lang])lang='en';
-let cur=1;
-function setLang(l){lang=l;localStorage.setItem('language',l);render(cur,true);}
-function restart(){localStorage.removeItem('quest_castle');render(1);}
-function go(n){cur=n;localStorage.setItem('quest_castle',''+n);render(n);}
+function gLS(k){try{return localStorage.getItem(k)}catch(e){return null}}
+var lang=gLS('language')||'en';if(!S[lang])lang='en';
+var cur=1;
+function setLang(l){lang=l;try{localStorage.setItem('language',l);}catch(e){}render(cur,true);}
+function restart(){try{localStorage.removeItem('quest_castle')}catch(e){}render(1);}
+function go(n){cur=n;try{localStorage.setItem('quest_castle',''+n);}catch(e){}render(n);}
 function render(n,keep){cur=n;
-const u=UI[lang],sc=S[lang][n];
+var u=UI[lang],sc=S[lang][n];
 document.getElementById('qtitle').textContent=u.title;
 document.getElementById('b-back').textContent=u.back;
 document.getElementById('b-restart').textContent=u.restart;
-const saved=+(localStorage.getItem('quest_castle')||0);
+var saved=+(gLS('quest_castle')||0);
 document.getElementById('savednote').textContent=(!keep&&saved>1&&n===saved)?u.saved.replace('%s',saved):'';
-let h='<div class="status">'+sc.st+'</div>';
+var h='<div class="status">'+sc.st+'</div>';
 sc.tx.forEach(function(p){h+='<p>'+p+'</p>';});
-if(sc.fin){h+='<div class="final">'+sc.fin+'</div>';localStorage.setItem('castle_done','1');}
+if(sc.fin){h+='<div class="final">'+sc.fin+'</div>';try{localStorage.setItem('castle_done','1');}catch(e){}}
 else{sc.ch.forEach(function(c){h+='<button class="choice" onclick="go('+c[1]+')">'+c[0]+'</button>';});}
 document.getElementById('scene').innerHTML=h;
 document.querySelector('.langsel select').value=lang;
 window.scrollTo(0,0);}
-const saved=+(localStorage.getItem('quest_castle')||0);
+var saved=+(gLS('quest_castle')||0);
 render(saved>1?saved:1,true);
 if(saved>1)document.getElementById('savednote').textContent=UI[lang].saved.replace('%s',saved);
 </script>

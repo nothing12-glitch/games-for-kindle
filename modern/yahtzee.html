@@ -34,7 +34,7 @@ button.btn:disabled{color:#999;border-color:#999;cursor:default}
 <table id="card"></table>
 <div id="total"></div>
 <script>
-const L={
+var L={
 en:{t:"Dice (Yahtzee)",d:"Roll 5 dice, tap a die to hold it, then score a category. 13 rounds.",roll:"Roll dice",held:"tap die to hold/release",best:"Best",total:"Total",over:"Game over!",bn:"New Game",bb:"Menu",
 ones:"Ones (sum of 1s)",twos:"Twos (sum of 2s)",threes:"Threes (sum of 3s)",fours:"Fours (sum of 4s)",fives:"Fives (sum of 5s)",sixes:"Sixes (sum of 6s)",
 three:"Three of a kind (all dice)",four:"Four of a kind (all dice)",full:"Full house (25)",small:"Small straight (30)",large:"Large straight (40)",yzt:"Yahtzee (50)",chance:"Chance (all dice)",
@@ -59,34 +59,35 @@ it:{t:"Dadi (Yahtzee)",d:"Lancia 5 dadi, tocca un dado per tenerlo, scegli una c
 ones:"Assi (somma degli 1)",twos:"Binali (somma dei 2)",threes:"Ternari (somma dei 3)",fours:"Quaternari (somma dei 4)",fives:"Cinquine (somma dei 5)",sixes:"Sestine (somma dei 6)",
 three:"Tris (tutti i dadi)",four:"Poker (tutti i dadi)",full:"Full (25)",small:"Scala piccola (30)",large:"Scala grande (40)",yzt:"Yahtzee (50)",chance:"Occhio (tutti i dadi)",
 rollsN:"Lanci rimasti",pick:"Scegli una categoria o lancia",used:"Già usata"}};
-let lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';const S=L[lang];
-const CATS=['ones','twos','threes','fours','fives','sixes','three','four','full','small','large','yzt','chance'];
-let dice=[0,0,0,0,0],held=[0,0,0,0,0],rollsLeft=3,scores={},rolled=false;
-function counts(){const c=[0,0,0,0,0,0,0];dice.forEach(v=>c[v]++);return c}
-function sumOf(f){return dice.reduce((a,v)=>a+(v===f?v:0),0)}
-function total(){return dice.reduce((a,v)=>a+v,0)}
-function calc(cat){const c=counts();
+var lang=localStorage.getItem('language')||'en';if(!L[lang])lang='en';var S=L[lang];
+var CATS=['ones','twos','threes','fours','fives','sixes','three','four','full','small','large','yzt','chance'];
+var dice=[0,0,0,0,0],held=[0,0,0,0,0],rollsLeft=3,scores={},rolled=false;
+function counts(){var c=[0,0,0,0,0,0,0];dice.forEach(function(v){c[v]++});return c}
+function sumOf(f){return dice.reduce(function(a,v){return a+(v===f?v:0)},0)}
+function total(){return dice.reduce(function(a,v){return a+v},0)}
+function has5(c){return c.some(function(x){return x===5})}
+function calc(cat){var c=counts();
 switch(cat){
 case'ones':return sumOf(1);case'twos':return sumOf(2);case'threes':return sumOf(3);
 case'fours':return sumOf(4);case'fives':return sumOf(5);case'sixes':return sumOf(6);
-case'three':return c.some(x=>x>=3)?total():0;
-case'four':return c.some(x=>x>=4)?total():0;
-case'full':return(c.some(x=>x===3)&&c.some(x=>x===2))?25:0;
-case'small':for(let s=1;s<=3;s++){let ok=true;for(let v=s;v<s+4;v++)if(c[v]<1){ok=false;break}if(ok)return 30}return 0;
-case'large':for(let s=1;s<=2;s++){let ok=true;for(let v=s;v<s+5;v++)if(c[v]<1){ok=false;break}if(ok)return 40}return 0;
-case'yzt':return c.some(x=>x===5)?50:0;
+case'three':return c.some(function(x){return x>=3})?total():0;
+case'four':return c.some(function(x){return x>=4})?total():0;
+case'full':return(has5(c)||(c.some(function(x){return x===3})&&c.some(function(x){return x===2})))?25:0;
+case'small':if(has5(c))return 30;for(var s=1;s<=3;s++){var ok=true;for(var v=s;v<s+4;v++)if(c[v]<1){ok=false;break}if(ok)return 30}return 0;
+case'large':if(has5(c))return 40;for(var s=1;s<=2;s++){var ok=true;for(var v=s;v<s+5;v++)if(c[v]<1){ok=false;break}if(ok)return 40}return 0;
+case'yzt':return has5(c)?50:0;
 default:return total();}}
 function init(){dice=[0,0,0,0,0];held=[0,0,0,0,0];rollsLeft=3;scores={};rolled=false;
-CATS.forEach(k=>scores[k]=-1);render()}
+CATS.forEach(function(k){scores[k]=-1});render()}
 function roll(){if(rollsLeft<=0)return;
-for(let i=0;i<5;i++)if(!held[i])dice[i]=1+Math.floor(Math.random()*6);
+for(var i=0;i<5;i++)if(!held[i])dice[i]=1+Math.floor(Math.random()*6);
 rollsLeft--;rolled=true;render()}
 function tapDie(i){if(!rolled)return;held[i]=held[i]?0:1;render()}
 function pick(cat){if(!rolled){alertText(S.pick);return}
 if(scores[cat]!==-1){alertText(S.used);return}
 scores[cat]=calc(cat);held=[0,0,0,0,0];rollsLeft=3;rolled=false;
-if(CATS.every(k=>scores[k]!==-1)){let t=0;CATS.forEach(k=>t+=scores[k]);
-const b=+(localStorage.getItem('best_yahtzee')||0);
+if(CATS.every(function(k){return scores[k]!==-1})){var t=0;CATS.forEach(function(k){t+=scores[k]});
+var b=+(localStorage.getItem('best_yahtzee')||0);
 if(t>b)try{localStorage.setItem('best_yahtzee',''+t)}catch(e){}
 alertText(S.over)}
 render()}
@@ -99,13 +100,13 @@ document.getElementById('broll').disabled=rollsLeft<=0;
 document.getElementById('bn').textContent=S.bn;
 document.getElementById('bb').textContent=S.bb;
 document.getElementById('rolls').textContent=S.rollsN+': '+rollsLeft;
-let dh='';for(let i=0;i<5;i++){dh+='<button class="die'+(held[i]?' held':'')+'" onclick="tapDie('+i+')">'+(dice[i]||'-')+'</button>'}
+var dh='';for(var i=0;i<5;i++){dh+='<button class="die'+(held[i]?' held':'')+'" onclick="tapDie('+i+')">'+(dice[i]||'-')+'</button>'}
 document.getElementById('dice').innerHTML=dh;
-let rows='';let sum=0;
-CATS.forEach(k=>{const v=scores[k];if(v!==-1)sum+=v;
+var rows='';var sum=0;
+CATS.forEach(function(k){var v=scores[k];if(v!==-1)sum+=v;
 rows+='<tr><td class="lab">'+S[k]+'</td><td>'+(v===-1?'<button class="cat" onclick="pick(\''+k+'\')">'+(rolled?calc(k):'?')+'</button>':'<b>'+v+'</b>')+'</td></tr>'});
 document.getElementById('card').innerHTML=rows;
-const b=+(localStorage.getItem('best_yahtzee')||0);
+var b=+(localStorage.getItem('best_yahtzee')||0);
 document.getElementById('total').textContent=S.total+': '+sum+' | '+S.best+': '+(b>sum?b:sum);
 }
 document.getElementById('bn').onclick=init;

@@ -165,10 +165,10 @@ else if(n.me<n.ai){msg=L[lang].lose;key=null;}
 else {msg=L[lang].draw;key=null;}
 if(key){
 var w=+(localStorage.getItem(key)||0)+1;
-localStorage.setItem(key,''+w);
+try{localStorage.setItem(key,''+w);}catch(e){}
 }
 var g=+(localStorage.getItem('stats_reversi_games')||0)+1;
-localStorage.setItem('stats_reversi_games',''+g);
+try{localStorage.setItem('stats_reversi_games',''+g);}catch(e){}
 info(msg+' ● '+n.me+' — ○ '+n.ai);
 }
 

@@ -313,7 +313,7 @@
         }
 
         function bump(key) {
-            localStorage.setItem(key, '' + ((+(localStorage.getItem(key) || 0)) + 1));
+            try{localStorage.setItem(key, '' + ((+(localStorage.getItem(key) || 0)) + 1));}catch(e){}
         }
 
         function finish(winner) {

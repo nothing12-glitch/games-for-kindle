@@ -34,14 +34,14 @@ p{font-size:18px;margin-bottom:15px}
 <a href="index.html" id="b-back"></a>
 </div>
 <script>
-const UI={
+var UI={
 en:{title:"Detective Case #47",back:"Back to Menu",restart:"From the beginning",saved:"Progress restored (chapter %s)."},
 uk:{title:"Справа №47",back:"До меню",restart:"Спочатку",saved:"Прогрес відновлено (розділ %s)."},
 de:{title:"Detektivfall #47",back:"Zum Menü",restart:"Von vorn",saved:"Fortschritt wiederhergestellt (Kapitel %s)."},
 pl:{title:"Sprawa #47",back:"Do menu",restart:"Od początku",saved:"Przywrócono postęp (rozdział %s)."},
 es:{title:"Caso del detective #47",back:"Volver al menú",restart:"Empezar de nuevo",saved:"Progreso restaurado (capítulo %s)."},
 it:{title:"Caso del detective #47",back:"Torna al menu",restart:"Ricominciare",saved:"Progresso ripristinato (capitolo %s)."}};
-const S={
+var S={
 en:{
 1:{st:"Chapter 1: Crime Scene",tx:["You are a police detective. Last night the museum's diamond 'Ocean Tears' worth $2 million was stolen.","The case is broken but the alarm never fired - the thief had the code. Three suspects: the guard, the curator, the cleaner."],ch:[["Question the guard",2],["Question the curator",3],["Question the cleaner",4]]},
 2:{st:"Chapter 2: The Guard",tx:["Guard Ivan Petrenko smokes nervously: 'I saw nothing. My shift was 22:00-06:00. At 03:00 I walked the perimeter; all quiet.'","The logs show motion at the display at 03:15 - but he claims he was at the far end of the building."],ch:[["Check the curator's alibi",3],["Check the cleaner's alibi",4],["Accuse the guard",6]]},
@@ -102,26 +102,27 @@ it:{
 7:{st:"Finale: Giustizia",tx:["Arresti la curatrice Olena Koval. Confessa: 'Avevo bisogno di denaro. Mio marito era malato; le cure costavano milioni.'","Usò il suo codice, ruppe la teca, prese il diamante. Il marito le diede un alibi, ma le telecamere hanno registrato tutto. Il diamante viene trovato nella sua cassaforte."],fin:"CASO RISOLTO!"},
 8:{st:"Finale: Svista",tx:["Arresti la donna delle pulizie. È innocente - la tessera le è stata messa nella borsa. La vera ladra fugge col diamante.","Un mese dopo viene trovata all'estero. Il caso viene archiviato."],fin:"CASO IRRESO"},
 9:{st:"Finale: Clemenza",tx:["Scopri che il marito della curatrice aveva un tumore; le cure costavano milioni. Rubò per salvarlo.","Lui è morto una settimana fa. Olena piange: 'L'ho fatto per lui.' Consegni il caso al tribunale; viene condannata con mitezza. Il diamante torna al museo."],fin:"RISOLTO CON CLEMENZA"}}};
-let lang=localStorage.getItem('language')||'en';if(!S[lang])lang='en';
-let cur=1;
-function setLang(l){lang=l;localStorage.setItem('language',l);render(cur,true);}
-function restart(){localStorage.removeItem('quest_detective');render(1);}
-function go(n){cur=n;localStorage.setItem('quest_detective',''+n);render(n);}
+function gLS(k){try{return localStorage.getItem(k)}catch(e){return null}}
+var lang=gLS('language')||'en';if(!S[lang])lang='en';
+var cur=1;
+function setLang(l){lang=l;try{localStorage.setItem('language',l);}catch(e){}render(cur,true);}
+function restart(){try{localStorage.removeItem('quest_detective')}catch(e){}render(1);}
+function go(n){cur=n;try{localStorage.setItem('quest_detective',''+n);}catch(e){}render(n);}
 function render(n,keep){cur=n;
-const u=UI[lang],sc=S[lang][n];
+var u=UI[lang],sc=S[lang][n];
 document.getElementById('qtitle').textContent=u.title;
 document.getElementById('b-back').textContent=u.back;
 document.getElementById('b-restart').textContent=u.restart;
-const saved=+(localStorage.getItem('quest_detective')||0);
+var saved=+(gLS('quest_detective')||0);
 document.getElementById('savednote').textContent=(!keep&&saved>1&&n===saved)?u.saved.replace('%s',saved):'';
-let h='<div class="status">'+sc.st+'</div>';
+var h='<div class="status">'+sc.st+'</div>';
 sc.tx.forEach(function(p){h+='<p>'+p+'</p>';});
-if(sc.fin){h+='<div class="final">'+sc.fin+'</div>';localStorage.setItem('detective_done','1');}
+if(sc.fin){h+='<div class="final">'+sc.fin+'</div>';try{localStorage.setItem('detective_done','1');}catch(e){}}
 else{sc.ch.forEach(function(c){h+='<button class="choice" onclick="go('+c[1]+')">'+c[0]+'</button>';});}
 document.getElementById('scene').innerHTML=h;
 document.querySelector('.langsel select').value=lang;
 window.scrollTo(0,0);}
-const saved=+(localStorage.getItem('quest_detective')||0);
+var saved=+(gLS('quest_detective')||0);
 render(saved>1?saved:1,true);
 if(saved>1)document.getElementById('savednote').textContent=UI[lang].saved.replace('%s',saved);
 </script>
