@@ -34,7 +34,7 @@ button:active,a.btn:active{background:#000;color:#fff}
 <button id="bhint"></button>
 </div>
 <div><button id="bskip"></button> <a class="btn" href="index.html" id="bb"></a></div>
-<script>
+<script src="sound.js"></script><script>
 var L={
 en:{t:"Anagram",d:"Unscramble the hidden word. Keep the streak alive!",hint:"Hint",sub:"Check",del:"Back",clr:"Clear",skip:"Skip",right:"Correct! Streak",wrong:"Not yet - try again",used:"Hint used - streak resets",best:"Best streak",streak:"Streak",bb:"Menu",
 words:[["BRICK","A piece you build walls from"],["CANDLE","It gives light and gets shorter"],["GARDEN","Where flowers grow"],["MARKET","A place full of sellers"],["PIANO","88 keys you can play"],["ROCKET","It flies to space"],["SILVER","A shiny metal between gold"],["WINDOW","You look through it"],["CASTLE","A king lives here"],["LIBRARY","Rows and rows of books"],["VOLCANO","A mountain that can erupt"],["ORANGE","A fruit and a colour"]]},
@@ -68,8 +68,8 @@ function del(){var g=guess?guess.split('|'):[];if(!g.length)return;g.pop();guess
 function markUsed(){var g={};for(var i=0;i<guess.split('|').length;i++)g[guess.split('|')[i]]=1;var bs=document.getElementById('word').children,i;for(i=0;i<bs.length;i++)bs[i].className=g[i]?'ltr used':'ltr';}
 function clr(){guess='';red();markUsed();}
 function sub(){if(!guess){return;}var g=guess.split('|');var s='';for(var i=0;i<g.length;i++)s+=scram[+g[i]];
-if(s===cur[0]){streak++;if(streak>(+gLS('best_anagram')||0))sLS('best_anagram',''+streak);document.getElementById('msg').textContent=S.right+': '+streak;if(usedHint)streak=0;}
-else document.getElementById('msg').textContent=S.wrong;sc();}
+if(s===cur[0]){streak++;if(streak>(+gLS('best_anagram')||0))sLS('best_anagram',''+streak);document.getElementById('msg').textContent=S.right+': '+streak;if(window.KBSnd)KBSnd.win();if(usedHint)streak=0;}
+else{document.getElementById('msg').textContent=S.wrong;if(window.KBSnd)KBSnd.bad();}sc();}
 function sc(){document.getElementById('score').textContent=S.streak+': '+streak+'  |  '+S.best+': '+(+gLS('best_anagram')||0);}
 function init(){document.getElementById('t').textContent=S.t;document.getElementById('d').textContent=S.d;
 document.getElementById('bsub').textContent=S.sub;document.getElementById('bdel').textContent=S.del;

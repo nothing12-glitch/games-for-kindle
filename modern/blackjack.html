@@ -33,7 +33,7 @@ button:disabled{opacity:.35;cursor:default}
 <button id="bnew"></button>
 <a class="btn" href="index.html" id="bb"></a>
 </div>
-<script>
+<script src="sound.js"></script><script>
 var L={
 en:{t:"Blackjack 21",d:"Get closer to 21 than the dealer without busting. Blackjack pays 3:2.",you:"You",cpu:"Dealer",chips:"Chips",bet:"Bet 10",hit:"Hit",stand:"Stand",double:"Double",newr:"New Round",win:"You win +",lose:"Dealer wins",push:"Push - bets back",bust:"Bust! Dealer wins",bj:"Blackjack! You win",dbust:"Double bust - you lose",bb:"Menu",hidden:"?"},
 uk:{t:"Блекджек 21",d:"Наберіть ближче до 21, ніж дилер, не перевищивши. Блекджек платить 3:2.",you:"Ви",cpu:"Дилер",chips:"Фішки",bet:"Ставка 10",hit:"Ще",stand:"Хватить",double:"Подвоїти",newr:"Новий раунд",win:"Ви виграли +",lose:"Дилер виграв",push:"Нічия - ставку повернуто",bust:"Перебір! Дилер виграв",bj:"Блекджек! Ви виграли",dbust:"Подвоєння з перебором - програш",bb:"Меню",hidden:"?"},
@@ -59,11 +59,11 @@ function newRound(){if(over&&chips<10){chips=100;sLS('bj_chips','100');}bet=10;c
 if(isBJ(ph)){var db=isBJ(dh);if(!db){chips+=Math.floor(bet*2.5);win();document.getElementById('msg').textContent=S.bj+' +'+Math.floor(bet*1.5);over=true;}else push();}
 render(true);setBtns(!over);}
 function push(){chips+=bet;document.getElementById('msg').textContent=S.push;over=true;}
-function win(){sLS('stats_bj_wins',''+((+gLS('stats_bj_wins')||0)+1));}
+function win(){sLS('stats_bj_wins',''+((+gLS('stats_bj_wins')||0)+1));if(window.KBSnd)KBSnd.win();}
 function finish(){over=true;render(false);setBtns(false);}
 function decide(){var pt=total(ph),dt=total(dh);
 if(dt>21||pt>dt){chips+=bet*2;win();document.getElementById('msg').textContent=S.win+bet;finish();}
-else if(pt===dt)finishBeforePush();else{document.getElementById('msg').textContent=S.lose;finish();}}
+else if(pt===dt)finishBeforePush();else{document.getElementById('msg').textContent=S.lose;if(window.KBSnd)KBSnd.bad();finish();}}
 function finishBeforePush(){push();finish();}
 function hit(){if(over)return;ph.push(draw());render(total(dh)<17?true:false);if(total(ph)>21){document.getElementById('msg').textContent=S.bust;finish();return;}if(total(ph)===21){while(total(dh)<17)dh.push(draw());decide();return;}setBtns(true);}
 function stand(){if(over)return;render(false);while(total(dh)<17)dh.push(draw());decide();}

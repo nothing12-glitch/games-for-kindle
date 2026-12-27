@@ -48,7 +48,7 @@
     <br>
     <a href="index.html" id="back-btn">До меню</a>
 
-    <script>
+    <script src="sound.js"></script><script>
         var L={
             en:{t:"2048",d:"Merge equal numbers to reach 2048!",score:"Score",over:"Game over! Score: ",best:"Best",won:"You reached 2048! Keep going.",bn:"New Game",bb:"Menu"},
             uk:{t:"2048",d:"З'єднуйте однакові числа, щоб отримати 2048!",score:"Рахунок",over:"Гра закінчена! Рахунок: ",best:"Рекорд",won:"Ви дійшли до 2048! Грайте далі.",bn:"Нова гра",bb:"До меню"},
@@ -197,7 +197,7 @@
                 }
             }
             
-            if (moved) {
+            if (moved) {if(window.KBSnd)KBSnd.click();
                 grid = newGrid;
                 if (!reached2048 && hasTile(2048)) {
                     reached2048 = true;
@@ -219,7 +219,7 @@
                     if (r < 3 && grid[r][c] === grid[r + 1][c]) return;
                 }
             }
-            document.getElementById('score').textContent = L[lang].over + score + ' | ' + L[lang].best + ': ' + (localStorage.getItem('best_2048') || 0);
+            if(window.KBSnd)KBSnd.bad();document.getElementById('score').textContent = L[lang].over + score + ' | ' + L[lang].best + ': ' + (localStorage.getItem('best_2048') || 0);
         }
 
         document.addEventListener('keydown', function(e) {

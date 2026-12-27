@@ -26,7 +26,7 @@
     <br>
     <a href="index.html" id="back-btn">До меню</a>
 
-    <script>
+    <script src="sound.js"></script><script>
         var L={
             en:{t:"Tic-Tac-Toe",d:"You play X. The computer plays O.",your:"Your turn",ai:"Computer is thinking...",win:"You won!",lose:"Computer won!",draw:"Draw!",bn:"New Game",bb:"Menu"},
             uk:{t:"Хрестики-нулики",d:"Ви граєте за X. Комп'ютер грає за O.",your:"Ваш хід",ai:"Хід комп'ютера...",win:"Ви виграли!",lose:"Комп'ютер виграв!",draw:"Нічия!",bn:"Нова гра",bb:"До меню"},
@@ -80,11 +80,11 @@
         function makeMove(index) {
             if (gameOver || board[index] || currentPlayer !== 'X') return;
             
-            board[index] = 'X';
+            board[index] = 'X';if(window.KBSnd)KBSnd.click();
             renderBoard();
             
             if (checkWin('X')) {
-                bump('stats_ttt_wins');
+                bump('stats_ttt_wins');if(window.KBSnd)KBSnd.win();
                 document.getElementById('status').textContent = L[lang].win;
                 gameOver = true;
                 return;
@@ -169,7 +169,7 @@
             renderBoard();
             
             if (checkWin('O')) {
-                bump('stats_ttt_losses');
+                bump('stats_ttt_losses');if(window.KBSnd)KBSnd.bad();
                 document.getElementById('status').textContent = L[lang].lose;
                 gameOver = true;
                 return;
